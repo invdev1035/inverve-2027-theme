@@ -6,12 +6,15 @@ Sources: module inventory doc ("Module inventory", "Page-by-page section map", "
 
 ## Shared conventions
 
+See `docs/theme-architecture.md` for how theme settings, module style fields and prebuilt sections fit together.
+
 - **Files:** `src/modules/<slug>.module/` with `meta.json`, `fields.json`, `module.html`, `module.css`, `module.js` (only when interactive).
 - **Prefix:** `iv-`. Wrapper is `<section class="iv-<slug>" data-iv-module="<slug>" data-module-instance="{{ name }}">`; BEM inside (`iv-<slug>__item`).
 - **IDs:** `{{ name }}-<part>-{{ loop.index }}`.
 - **Headings:** every module with a heading has `heading_level` (choice h2, h3, h4; default h2) so the page keeps its order. Only hero-banner can output an `h1`.
 - **Headline period:** modules with a display headline get `show_period` (boolean, default true) and append `<span class="iv-period" aria-hidden="true">.</span>`. Editors never type it.
-- **Surface:** a `style.surface` choice (light, mist, tint, dark) where the drafts show more than one background.
+- **Styles tab:** every module that renders a visible panel carries the standard Styles tab from `docs/theme-architecture.md` (surface and colors, corners, typography, spacing, position, motion). Each field inherits the theme setting by default, so the module looks like the InVerve drafts out of the box and can be restyled per instance or re-skinned site-wide for a client.
+- **Content defaults:** short neutral placeholders only. InVerve copy lives in prebuilt sections and pages, never in module defaults.
 - **Motion:** all animation sits behind `@media (prefers-reduced-motion: no-preference)`.
 - **HubDB:** table IDs come from a `hubdbtable` field (default `TODO: <table> table id`), never a hard-coded number. Every query filters `status=Live` (Jobs: `status=Open`) and guards empty results by hiding the section.
 - **Tags:** filter fields use choice fields whose options match the HubDB option names in `hubdb/spec.py`.

@@ -54,6 +54,7 @@ Sources: module inventory doc (sections "Page-by-page section map", "System temp
 | `sections/hero-section.html` | New | Hero wrapper with the right surface for each hero variant |
 | `sections/content-band.html` | New | Surface and padding wrapper: `light`, `muted` (mist), `tint` (teal tint), `dark` (ink) |
 | `sections/cta-band.html` | New | Full-width callout wrapper for page-level CTAs other than the global banner |
+| `sections/iv-*.html` | New | One prebuilt section per draft band (for example home hero, work bento, results bars, service process, case study rows, team grid, careers listing), with InVerve copy and settings, saved as reusable starters for client sites |
 | Boilerplate `sections/*.html` (call-to-action, cards, hero-banner, multi-column-content, multi-row-content, pricing) | Boilerplate | Keep; they reference Boilerplate modules. Hide pricing from editors. |
 
 ## Deferred templates (not built at launch)
