@@ -14,6 +14,7 @@ See `docs/theme-architecture.md` for how theme settings, module style fields and
 - **Headings:** every module with a heading has `heading_level` (choice h2, h3, h4; default h2) so the page keeps its order. Only hero-banner can output an `h1`.
 - **Headline period:** modules with a display headline get `show_period` (boolean, default true) and append `<span class="iv-period" aria-hidden="true">.</span>`. Editors never type it.
 - **Styles tab:** every module that renders a visible panel carries the standard Styles tab from `docs/theme-architecture.md` (surface and colors, corners, typography, spacing, position, motion). Each field inherits the theme setting by default, so the module looks like the InVerve drafts out of the box and can be restyled per instance or re-skinned site-wide for a client.
+- **SEO tab:** modules with structured content get an SEO tab with schema toggles and AEO fields, per `docs/seo-aeo-geo.md`. A new `iv-page-seo` module (no visible output) holds Open Graph, page schema type and freshness fields.
 - **Content defaults:** short neutral placeholders only. InVerve copy lives in prebuilt sections and pages, never in module defaults.
 - **Motion:** all animation sits behind `@media (prefers-reduced-motion: no-preference)`.
 - **HubDB:** table IDs come from a `hubdbtable` field (default `TODO: <table> table id`), never a hard-coded number. Every query filters `status=Live` (Jobs: `status=Open`) and guards empty results by hiding the section.

@@ -1,6 +1,6 @@
 # Structured data plan
 
-JSON-LD the theme outputs, where it comes from and which template or module prints it. All of it is generated from fields, HubDB rows or blog data, never typed by hand per page, and never with invented values: when a source field is empty the property is left out.
+Editor-facing SEO, AEO, GEO and Open Graph settings (theme defaults, the page SEO module and the SEO tab on modules) are in `docs/seo-aeo-geo.md`. This file covers the JSON-LD the theme outputs, where it comes from and which template or module prints it. All of it is generated from fields, HubDB rows or blog data, never typed by hand per page, and never with invented values: when a source field is empty the property is left out.
 
 Output rule: one `<script type="application/ld+json">` per entity, printed in `{% block head %}` or at the end of the module. Values pass through `|tojson` (or `|escapejs` inside strings) so quotes and line breaks cannot break the script.
 
