@@ -1,0 +1,92 @@
+{
+  "name": "case_stats",
+  "label": "Case Stats",
+  "useForPages": false,
+  "allowPublicApiAccess": false,
+  "allowChildTables": false,
+  "enableChildTablePages": false,
+  "dynamicMetaTags": {},
+  "columns": [
+    {
+      "id": 1,
+      "name": "label",
+      "label": "Label",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 2,
+      "name": "display_value",
+      "label": "Display value",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 3,
+      "name": "before_value",
+      "label": "Before",
+      "type": "NUMBER",
+      "options": []
+    },
+    {
+      "id": 4,
+      "name": "after_value",
+      "label": "After",
+      "type": "NUMBER",
+      "options": []
+    },
+    {
+      "id": 5,
+      "name": "unit",
+      "label": "Unit",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "%",
+          "label": "%",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "$",
+          "label": "$",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Count",
+          "label": "Count",
+          "type": "option",
+          "order": 2
+        },
+        {
+          "name": "x",
+          "label": "x",
+          "type": "option",
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "source_note",
+      "label": "Source or date",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 7,
+      "name": "highlight",
+      "label": "Hero stat",
+      "type": "BOOLEAN",
+      "options": []
+    },
+    {
+      "id": 8,
+      "name": "sort_order",
+      "label": "Sort order",
+      "type": "NUMBER",
+      "options": []
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "name": "clients",
+  "label": "Clients",
+  "useForPages": false,
+  "allowPublicApiAccess": false,
+  "allowChildTables": false,
+  "enableChildTablePages": false,
+  "dynamicMetaTags": {},
+  "columns": [
+    {
+      "id": 1,
+      "name": "name",
+      "label": "Client name",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 2,
+      "name": "short_name",
+      "label": "Short name",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 3,
+      "name": "logo",
+      "label": "Logo",
+      "type": "IMAGE",
+      "options": []
+    },
+    {
+      "id": 4,
+      "name": "show_logo",
+      "label": "Logo permission",
+      "type": "BOOLEAN",
+      "options": []
+    },
+    {
+      "id": 5,
+      "name": "industry",
+      "label": "Default industry",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Transit",
+          "label": "Transit",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Higher ed",
+          "label": "Higher ed",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Business",
+          "label": "Business",
+          "type": "option",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "website",
+      "label": "Website",
+      "type": "URL",
+      "options": []
+    },
+    {
+      "id": 7,
+      "name": "notes",
+      "label": "Content rules",
+      "type": "TEXT",
+      "options": []
+    }
+  ]
+}

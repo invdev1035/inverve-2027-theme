@@ -1,0 +1,272 @@
+{
+  "name": "team_members",
+  "label": "Team",
+  "useForPages": true,
+  "allowPublicApiAccess": false,
+  "allowChildTables": false,
+  "enableChildTablePages": false,
+  "dynamicMetaTags": {
+    "DESCRIPTION": 18,
+    "FEATURED_IMAGE_URL": 3
+  },
+  "columns": [
+    {
+      "id": 1,
+      "name": "job_title",
+      "label": "Title",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 2,
+      "name": "department",
+      "label": "Department",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Leadership",
+          "label": "Leadership",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Strategy",
+          "label": "Strategy",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Creative",
+          "label": "Creative",
+          "type": "option",
+          "order": 2
+        },
+        {
+          "name": "Technology",
+          "label": "Technology",
+          "type": "option",
+          "order": 3
+        },
+        {
+          "name": "Operations",
+          "label": "Operations",
+          "type": "option",
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "photo",
+      "label": "Photo",
+      "type": "IMAGE",
+      "options": []
+    },
+    {
+      "id": 4,
+      "name": "short_bio",
+      "label": "Card line",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 5,
+      "name": "bio",
+      "label": "Full bio",
+      "type": "RICHTEXT",
+      "options": []
+    },
+    {
+      "id": 6,
+      "name": "expertise",
+      "label": "Expertise",
+      "type": "MULTISELECT",
+      "options": [
+        {
+          "name": "SEO and AEO",
+          "label": "SEO and AEO",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Content",
+          "label": "Content",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Design",
+          "label": "Design",
+          "type": "option",
+          "order": 2
+        },
+        {
+          "name": "Strategy",
+          "label": "Strategy",
+          "type": "option",
+          "order": 3
+        },
+        {
+          "name": "Websites",
+          "label": "Websites",
+          "type": "option",
+          "order": 4
+        },
+        {
+          "name": "HubSpot",
+          "label": "HubSpot",
+          "type": "option",
+          "order": 5
+        },
+        {
+          "name": "Paid media",
+          "label": "Paid media",
+          "type": "option",
+          "order": 6
+        },
+        {
+          "name": "Branding",
+          "label": "Branding",
+          "type": "option",
+          "order": 7
+        },
+        {
+          "name": "Transit",
+          "label": "Transit",
+          "type": "option",
+          "order": 8
+        },
+        {
+          "name": "Higher ed",
+          "label": "Higher ed",
+          "type": "option",
+          "order": 9
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "industries",
+      "label": "Industries",
+      "type": "MULTISELECT",
+      "options": [
+        {
+          "name": "Transit",
+          "label": "Transit",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Higher ed",
+          "label": "Higher ed",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Business",
+          "label": "Business",
+          "type": "option",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "certifications",
+      "label": "Certifications",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 9,
+      "name": "linkedin_url",
+      "label": "LinkedIn",
+      "type": "URL",
+      "options": []
+    },
+    {
+      "id": 10,
+      "name": "other_profile_url",
+      "label": "Other profile",
+      "type": "URL",
+      "options": []
+    },
+    {
+      "id": 11,
+      "name": "booking_url",
+      "label": "Booking link",
+      "type": "URL",
+      "options": []
+    },
+    {
+      "id": 12,
+      "name": "featured_case_study",
+      "label": "Featured case study",
+      "type": "FOREIGN_ID",
+      "options": [],
+      "foreignTableId": "TODO: id of case_studies",
+      "foreignColumnId": 1
+    },
+    {
+      "id": 13,
+      "name": "blog_author_slug",
+      "label": "Blog author slug",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 14,
+      "name": "featured_post_1",
+      "label": "Featured post 1",
+      "type": "URL",
+      "options": []
+    },
+    {
+      "id": 15,
+      "name": "featured_post_2",
+      "label": "Featured post 2",
+      "type": "URL",
+      "options": []
+    },
+    {
+      "id": 16,
+      "name": "status",
+      "label": "Status",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Draft",
+          "label": "Draft",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "In review",
+          "label": "In review",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Live",
+          "label": "Live",
+          "type": "option",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "sort_order",
+      "label": "Sort order",
+      "type": "NUMBER",
+      "options": []
+    },
+    {
+      "id": 18,
+      "name": "meta_description",
+      "label": "Meta description",
+      "type": "TEXT",
+      "options": []
+    }
+  ]
+}

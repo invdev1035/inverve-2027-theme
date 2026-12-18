@@ -1,0 +1,536 @@
+{
+  "name": "portfolio",
+  "label": "Portfolio",
+  "useForPages": true,
+  "allowPublicApiAccess": false,
+  "allowChildTables": false,
+  "enableChildTablePages": false,
+  "dynamicMetaTags": {
+    "DESCRIPTION": 25,
+    "FEATURED_IMAGE_URL": 12
+  },
+  "columns": [
+    {
+      "id": 1,
+      "name": "client",
+      "label": "Client",
+      "type": "FOREIGN_ID",
+      "options": [],
+      "foreignTableId": "TODO: id of clients",
+      "foreignColumnId": 1
+    },
+    {
+      "id": 2,
+      "name": "summary",
+      "label": "Summary",
+      "type": "RICHTEXT",
+      "options": []
+    },
+    {
+      "id": 3,
+      "name": "status",
+      "label": "Status",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Draft",
+          "label": "Draft",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "In review",
+          "label": "In review",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Live",
+          "label": "Live",
+          "type": "option",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "launch_wave",
+      "label": "Launch wave",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Launch",
+          "label": "Launch",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "After launch",
+          "label": "After launch",
+          "type": "option",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "industry",
+      "label": "Industry",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Transit",
+          "label": "Transit",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Higher ed",
+          "label": "Higher ed",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Business",
+          "label": "Business",
+          "type": "option",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "services",
+      "label": "Services",
+      "type": "MULTISELECT",
+      "options": [
+        {
+          "name": "Strategy",
+          "label": "Strategy",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Creative",
+          "label": "Creative",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Technology",
+          "label": "Technology",
+          "type": "option",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "capabilities",
+      "label": "Capabilities",
+      "type": "MULTISELECT",
+      "options": [
+        {
+          "name": "Campaigns",
+          "label": "Campaigns",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Branding",
+          "label": "Branding",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Websites",
+          "label": "Websites",
+          "type": "option",
+          "order": 2
+        },
+        {
+          "name": "Video",
+          "label": "Video",
+          "type": "option",
+          "order": 3
+        },
+        {
+          "name": "Paid media",
+          "label": "Paid media",
+          "type": "option",
+          "order": 4
+        },
+        {
+          "name": "Social media",
+          "label": "Social media",
+          "type": "option",
+          "order": 5
+        },
+        {
+          "name": "Email and newsletters",
+          "label": "Email and newsletters",
+          "type": "option",
+          "order": 6
+        },
+        {
+          "name": "Content and SEO",
+          "label": "Content and SEO",
+          "type": "option",
+          "order": 7
+        },
+        {
+          "name": "HubSpot",
+          "label": "HubSpot",
+          "type": "option",
+          "order": 8
+        },
+        {
+          "name": "Print and collateral",
+          "label": "Print and collateral",
+          "type": "option",
+          "order": 9
+        },
+        {
+          "name": "Vehicle wraps",
+          "label": "Vehicle wraps",
+          "type": "option",
+          "order": 10
+        },
+        {
+          "name": "Recruitment",
+          "label": "Recruitment",
+          "type": "option",
+          "order": 11
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "main_capability",
+      "label": "Main capability",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Campaigns",
+          "label": "Campaigns",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Branding",
+          "label": "Branding",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Websites",
+          "label": "Websites",
+          "type": "option",
+          "order": 2
+        },
+        {
+          "name": "Video",
+          "label": "Video",
+          "type": "option",
+          "order": 3
+        },
+        {
+          "name": "Paid media",
+          "label": "Paid media",
+          "type": "option",
+          "order": 4
+        },
+        {
+          "name": "Social media",
+          "label": "Social media",
+          "type": "option",
+          "order": 5
+        },
+        {
+          "name": "Email and newsletters",
+          "label": "Email and newsletters",
+          "type": "option",
+          "order": 6
+        },
+        {
+          "name": "Content and SEO",
+          "label": "Content and SEO",
+          "type": "option",
+          "order": 7
+        },
+        {
+          "name": "HubSpot",
+          "label": "HubSpot",
+          "type": "option",
+          "order": 8
+        },
+        {
+          "name": "Print and collateral",
+          "label": "Print and collateral",
+          "type": "option",
+          "order": 9
+        },
+        {
+          "name": "Vehicle wraps",
+          "label": "Vehicle wraps",
+          "type": "option",
+          "order": 10
+        },
+        {
+          "name": "Recruitment",
+          "label": "Recruitment",
+          "type": "option",
+          "order": 11
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "topics",
+      "label": "Topics",
+      "type": "MULTISELECT",
+      "options": [
+        {
+          "name": "SEO and AEO",
+          "label": "SEO and AEO",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Content",
+          "label": "Content",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Design",
+          "label": "Design",
+          "type": "option",
+          "order": 2
+        },
+        {
+          "name": "Strategy",
+          "label": "Strategy",
+          "type": "option",
+          "order": 3
+        },
+        {
+          "name": "Websites",
+          "label": "Websites",
+          "type": "option",
+          "order": 4
+        },
+        {
+          "name": "HubSpot",
+          "label": "HubSpot",
+          "type": "option",
+          "order": 5
+        },
+        {
+          "name": "Paid media",
+          "label": "Paid media",
+          "type": "option",
+          "order": 6
+        },
+        {
+          "name": "Branding",
+          "label": "Branding",
+          "type": "option",
+          "order": 7
+        },
+        {
+          "name": "Transit",
+          "label": "Transit",
+          "type": "option",
+          "order": 8
+        },
+        {
+          "name": "Higher ed",
+          "label": "Higher ed",
+          "type": "option",
+          "order": 9
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "case_study",
+      "label": "Case study",
+      "type": "FOREIGN_ID",
+      "options": [],
+      "foreignTableId": "TODO: id of case_studies",
+      "foreignColumnId": 1
+    },
+    {
+      "id": 11,
+      "name": "team",
+      "label": "Team",
+      "type": "FOREIGN_ID",
+      "options": [],
+      "foreignTableId": "TODO: id of team_members",
+      "foreignColumnId": 1
+    },
+    {
+      "id": 12,
+      "name": "card_image",
+      "label": "Card image",
+      "type": "IMAGE",
+      "options": []
+    },
+    {
+      "id": 13,
+      "name": "hero_image",
+      "label": "Hero image",
+      "type": "IMAGE",
+      "options": []
+    },
+    {
+      "id": 14,
+      "name": "media",
+      "label": "Gallery",
+      "type": "FOREIGN_ID",
+      "options": [],
+      "foreignTableId": "TODO: id of case_media",
+      "foreignColumnId": 1
+    },
+    {
+      "id": 15,
+      "name": "video",
+      "label": "Video",
+      "type": "VIDEO",
+      "options": []
+    },
+    {
+      "id": 16,
+      "name": "external_url",
+      "label": "Live link",
+      "type": "URL",
+      "options": []
+    },
+    {
+      "id": 17,
+      "name": "result_value",
+      "label": "Result value",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 18,
+      "name": "result_line",
+      "label": "Result line",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 19,
+      "name": "year",
+      "label": "Year",
+      "type": "NUMBER",
+      "options": []
+    },
+    {
+      "id": 20,
+      "name": "publish_date",
+      "label": "Publish date",
+      "type": "DATE",
+      "options": []
+    },
+    {
+      "id": 21,
+      "name": "sort_order",
+      "label": "Sort order",
+      "type": "NUMBER",
+      "options": []
+    },
+    {
+      "id": 22,
+      "name": "wall_size",
+      "label": "Wall size",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Large",
+          "label": "Large",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Tall",
+          "label": "Tall",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Standard",
+          "label": "Standard",
+          "type": "option",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "card_color",
+      "label": "Card color",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Deep teal",
+          "label": "Deep teal",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Teal",
+          "label": "Teal",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Aqua",
+          "label": "Aqua",
+          "type": "option",
+          "order": 2
+        },
+        {
+          "name": "Chartreuse",
+          "label": "Chartreuse",
+          "type": "option",
+          "order": 3
+        },
+        {
+          "name": "Mist",
+          "label": "Mist",
+          "type": "option",
+          "order": 4
+        },
+        {
+          "name": "Teal tint",
+          "label": "Teal tint",
+          "type": "option",
+          "order": 5
+        },
+        {
+          "name": "Purple",
+          "label": "Purple",
+          "type": "option",
+          "order": 6
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "legacy_url",
+      "label": "Old URL",
+      "type": "URL",
+      "options": []
+    },
+    {
+      "id": 25,
+      "name": "meta_description",
+      "label": "Meta description",
+      "type": "TEXT",
+      "options": []
+    }
+  ]
+}

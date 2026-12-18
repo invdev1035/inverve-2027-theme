@@ -1,0 +1,71 @@
+source,target,type,status,note
+/lansing-marketing-firm,/about,301,Ready,From December sitemap
+/careers-with-inverve-marketing-current-job-openings,/careers,301,Confirm,Sitemap keeps the old URL; the plan puts the Jobs listing at /careers with roles at /careers/{slug}
+/digital-marketing-solutions,/strategy,301,Ready,From December sitemap
+/media-campaigns,/strategy,301,Ready,From December sitemap
+/proven-digital-marketing-process,/strategy,301,Ready,From December sitemap
+/michigan-graphic-design,/creative,301,Ready,From December sitemap
+/custom-content-creation,/creative,301,Ready,From December sitemap
+/brand-strategy-and-development,/creative,301,Interim,"Service subpage deferred; point to parent until /creative/brand is built, then change target"
+/hubspot-certified-inbound-marketing-agency,/technology,301,Interim,"Service subpage deferred; point to parent until /technology/hubspot is built, then change target"
+/website-design-michigan,/technology,301,Interim,"Service subpage deferred; point to parent until /technology/website is built, then change target"
+/professional-web-development,/technology,301,Interim,"Service subpage deferred; point to parent until /technology/website is built, then change target"
+/transit/video,/transit,301,Decision,Industry subpages deferred: keep the old page live or send to /transit (deferred too)
+/transit/vehicle-wraps,/transit,301,Decision,Industry subpages deferred: keep the old page live or send to /transit (deferred too)
+/transit/websites,/transit,301,Decision,Industry subpages deferred: keep the old page live or send to /transit (deferred too)
+/transit/recruitment,/transit,301,Decision,Industry subpages deferred: keep the old page live or send to /transit (deferred too)
+/transit/branding,/transit,301,Decision,Industry subpages deferred: keep the old page live or send to /transit (deferred too)
+/transit/media-advertising-campaigns,/transit,301,Decision,Industry subpages deferred: keep the old page live or send to /transit (deferred too)
+/transit/email,/transit,301,Decision,Industry subpages deferred: keep the old page live or send to /transit (deferred too)
+/transit/collateral,/transit,301,Decision,Industry subpages deferred: keep the old page live or send to /transit (deferred too)
+/transit/customer-service,/transit,301,Decision,Industry subpages deferred: keep the old page live or send to /transit (deferred too)
+/transit/process,/transit,301,Decision,Industry subpages deferred: keep the old page live or send to /transit (deferred too)
+/our-work,/portfolio/,301,Ready,From December sitemap
+/portfolio/campaign/cata-dear-rider,/portfolio/cata-dear-rider,301,Ready,From December sitemap
+/portfolio/branding/hytch,/portfolio/hytch-brand,301,Ready,From December sitemap
+/portfolio/campaign/hytch,/portfolio/hytch-campaign,301,Ready,From December sitemap
+/portfolio/campaign/cata-community-report-2023,/portfolio/cata-community-report,301,Ready,From December sitemap
+/portfolio/video/becker-furniture-ad,/portfolio/becker-furniture-video-ad,301,Ready,From December sitemap
+/portfolio/branding/nogag,/portfolio/no-gag,301,Ready,From December sitemap
+/portfolio/website/michigan-flyer,/portfolio/michigan-flyer-website,301,Ready,From December sitemap
+/portfolio/print/talsma,/portfolio/talsma-catalog,301,Ready,From December sitemap
+/portfolio/video/vicinity-motor-corporation,/portfolio/vmc-video,301,Ready,From December sitemap
+/portfolio/branding/comfort-zone,/portfolio/comfort-zone-brand,301,Ready,From December sitemap
+/portfolio/campaign/medlite-id,/portfolio/medlite-id-product-promotion,301,Ready,From December sitemap
+/portfolio/website/michigan-construction,/portfolio/michigan-construction-website,301,Ready,From December sitemap
+/portfolio/branding/cata-ambussador,/portfolio/cata-ambussador,301,Ready,From December sitemap
+/portfolio/campaign/maxq,/portfolio/maxq-ai-brochure,301,Ready,From December sitemap
+/portfolio/campaign/indian-trails-come-on-lets-go,/portfolio/indian-trails-come-on-lets-go,301,Ready,From December sitemap
+/portfolio/website/indian-trails,/portfolio/indian-trails-website,301,Ready,From December sitemap
+/portfolio/video/cooley-law,/portfolio/cooley-law-school-video,301,Ready,From December sitemap
+/portfolio/branding/d2a2,TODO: /case-studies/<slug for D2A2 branding>,301,Needs slug,"Row has a case study, so no portfolio page"
+/portfolio/campaign/independent-bank,/portfolio/independent-bank-ad-campaign,301,Ready,From December sitemap
+/portfolio/campaign/classic-stone,/portfolio/classic-stone-catalog,301,Ready,From December sitemap
+/portfolio/video/therapy-today-ad,/portfolio/therapy-today-video-ad,301,Ready,From December sitemap
+/portfolio/website/cooley-law-school,/portfolio/cooley-law-school-website,301,Ready,From December sitemap
+/portfolio/video/cata-social-media-video,/portfolio/cata-social-video,301,Ready,From December sitemap
+/portfolio/branding/grab-and-go,/portfolio/cata-grab-and-go,301,Ready,From December sitemap
+/portfolio/campaign/cata-be-counted,/portfolio/cata-be-counted,301,Ready,From December sitemap
+/portfolio/branding/drm,/portfolio/drm-international-learning-center,301,Ready,From December sitemap
+/portfolio/print/by-the-numbers,/portfolio/michigan-construction-by-the-numbers,301,Ready,From December sitemap
+/portfolio/campaign/indian-trails,/portfolio/indian-trails-bus-driver-recruitment,301,Ready,From December sitemap
+/portfolio/video/ingham-county-9-1-1,/portfolio/ingham-county-9-1-1,301,Ready,From December sitemap
+/portfolio/branding/imagine-the-avenue,/portfolio/imagine-the-avenue,301,Ready,From December sitemap
+/portfolio/print/choiceone,/portfolio/choice-one-annual-report,301,Ready,From December sitemap
+/portfolio/video/mi-flyer-going-your-way-spot,/portfolio/michigan-flyer-going-your-way,301,Ready,From December sitemap
+/portfolio/campaign/cata_msu,/portfolio/cata-msu,301,Ready,From December sitemap
+/portfolio/website/lansingrotary,/portfolio/lansing-rotary-website,301,Ready,From December sitemap
+/portfolio/branding/dewpoint,/portfolio/dewpoint-branding,301,Ready,From December sitemap
+/portfolio/campaign/sbam,/portfolio/sbam-ebook,301,Ready,From December sitemap
+/portfolio/campaign/cata-snap-and-win,/portfolio/cata-snap-and-win,301,Ready,From December sitemap
+/portfolio/campaign/dart-container,/portfolio/dart-container-hr-brand,301,Ready,From December sitemap
+/blog,/insights,301,Ready,Blog renamed Insights
+/blog/:slug,/insights/:slug,301 (flexible pattern),Ready,All posts; culled posts get their own rows later
+/blog/page/:n,/insights/page/:n,301 (flexible pattern),Ready,Listing pagination
+/blog/tag/:tag,/insights/tag/:tag,301 (flexible pattern),Confirm,Only if tag slugs stay the same
+/blog/author/:author,/insights/author/:author,301 (flexible pattern),Confirm,Only if author slugs stay the same
+/website-grader,/,301,Confirm target,Sitemap marks Remove; nearest live page proposed
+/focus-on-business,/,301,Confirm target,Sitemap marks Remove; nearest live page proposed
+/portfolio/video/inverve-marketing,/portfolio/,301,Confirm target,Sitemap marks Remove; nearest live page proposed
+/portfolio/website/delta-dental-foundation,/portfolio/,301,Confirm target,Sitemap marks Remove; nearest live page proposed
+/transit/media-advertising-campaigns-case-studies,TODO: target,301,Decision,"On the live site, not in the December sitemap"

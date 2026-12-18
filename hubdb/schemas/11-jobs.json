@@ -1,0 +1,213 @@
+{
+  "name": "jobs",
+  "label": "Jobs",
+  "useForPages": true,
+  "allowPublicApiAccess": false,
+  "allowChildTables": false,
+  "enableChildTablePages": false,
+  "dynamicMetaTags": {
+    "DESCRIPTION": 15
+  },
+  "columns": [
+    {
+      "id": 1,
+      "name": "department",
+      "label": "Department",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Strategy",
+          "label": "Strategy",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Creative",
+          "label": "Creative",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Technology",
+          "label": "Technology",
+          "type": "option",
+          "order": 2
+        },
+        {
+          "name": "Operations",
+          "label": "Operations",
+          "type": "option",
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "location",
+      "label": "Location",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 3,
+      "name": "workplace",
+      "label": "Workplace",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "On-site",
+          "label": "On-site",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Hybrid",
+          "label": "Hybrid",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Remote",
+          "label": "Remote",
+          "type": "option",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "employment_type",
+      "label": "Employment type",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Full time",
+          "label": "Full time",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Part time",
+          "label": "Part time",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Contract",
+          "label": "Contract",
+          "type": "option",
+          "order": 2
+        },
+        {
+          "name": "Internship",
+          "label": "Internship",
+          "type": "option",
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "salary_min",
+      "label": "Salary minimum",
+      "type": "NUMBER",
+      "options": []
+    },
+    {
+      "id": 6,
+      "name": "salary_max",
+      "label": "Salary maximum",
+      "type": "NUMBER",
+      "options": []
+    },
+    {
+      "id": 7,
+      "name": "salary_unit",
+      "label": "Salary unit",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Year",
+          "label": "Year",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Hour",
+          "label": "Hour",
+          "type": "option",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "summary",
+      "label": "Summary",
+      "type": "RICHTEXT",
+      "options": []
+    },
+    {
+      "id": 9,
+      "name": "responsibilities",
+      "label": "Responsibilities",
+      "type": "RICHTEXT",
+      "options": []
+    },
+    {
+      "id": 10,
+      "name": "qualifications",
+      "label": "Qualifications",
+      "type": "RICHTEXT",
+      "options": []
+    },
+    {
+      "id": 11,
+      "name": "date_posted",
+      "label": "Date posted",
+      "type": "DATE",
+      "options": []
+    },
+    {
+      "id": 12,
+      "name": "valid_through",
+      "label": "Closes",
+      "type": "DATE",
+      "options": []
+    },
+    {
+      "id": 13,
+      "name": "indeed_url",
+      "label": "Indeed link",
+      "type": "URL",
+      "options": []
+    },
+    {
+      "id": 14,
+      "name": "status",
+      "label": "Status",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Open",
+          "label": "Open",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Closed",
+          "label": "Closed",
+          "type": "option",
+          "order": 1
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "meta_description",
+      "label": "Meta description",
+      "type": "TEXT",
+      "options": []
+    }
+  ]
+}

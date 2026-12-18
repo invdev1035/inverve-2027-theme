@@ -1,0 +1,168 @@
+{
+  "name": "case_media",
+  "label": "Case Media",
+  "useForPages": false,
+  "allowPublicApiAccess": false,
+  "allowChildTables": false,
+  "enableChildTablePages": false,
+  "dynamicMetaTags": {},
+  "columns": [
+    {
+      "id": 1,
+      "name": "name",
+      "label": "Internal name",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 2,
+      "name": "media_type",
+      "label": "Type",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Image",
+          "label": "Image",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Video",
+          "label": "Video",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Embed",
+          "label": "Embed",
+          "type": "option",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "image",
+      "label": "Image",
+      "type": "IMAGE",
+      "options": []
+    },
+    {
+      "id": 4,
+      "name": "video",
+      "label": "Video",
+      "type": "VIDEO",
+      "options": []
+    },
+    {
+      "id": 5,
+      "name": "embed_url",
+      "label": "Embed URL",
+      "type": "URL",
+      "options": []
+    },
+    {
+      "id": 6,
+      "name": "caption",
+      "label": "Caption",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 7,
+      "name": "chip",
+      "label": "Chip label",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 8,
+      "name": "section",
+      "label": "Section",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Creative",
+          "label": "Creative",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Channels",
+          "label": "Channels",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Print",
+          "label": "Print",
+          "type": "option",
+          "order": 2
+        },
+        {
+          "name": "Social",
+          "label": "Social",
+          "type": "option",
+          "order": 3
+        },
+        {
+          "name": "On the road",
+          "label": "On the road",
+          "type": "option",
+          "order": 4
+        },
+        {
+          "name": "Landing page",
+          "label": "Landing page",
+          "type": "option",
+          "order": 5
+        },
+        {
+          "name": "Before",
+          "label": "Before",
+          "type": "option",
+          "order": 6
+        },
+        {
+          "name": "After",
+          "label": "After",
+          "type": "option",
+          "order": 7
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "layout",
+      "label": "Layout",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Wide",
+          "label": "Wide",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Tall",
+          "label": "Tall",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Square",
+          "label": "Square",
+          "type": "option",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "sort_order",
+      "label": "Sort order",
+      "type": "NUMBER",
+      "options": []
+    }
+  ]
+}

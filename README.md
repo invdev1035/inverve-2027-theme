@@ -67,3 +67,14 @@ You can stay up to date with HubSpot CMS Boilerplate updates and discussions in 
 ## License
 
 The code is available under the [Apache License, Version 2.0](https://github.com/HubSpot/cms-theme-boilerplate/blob/main/LICENSE)
+
+---
+
+## InVerve 2027 theme
+
+This repository is the InVerve 2027 website theme, built on the HubSpot CMS Boilerplate (baseline commit imported unchanged, Apache 2.0).
+
+- `CLAUDE.md`: coding rules for this theme (zero assumptions, plan before code, additive edits, `iv-` prefix, WCAG 2.1 AA).
+- `docs/`: build plans and specs. Start with `docs/README.md`.
+- `hubdb/`: HubDB table spec (`spec.py`), API schema JSON in creation order, and import CSVs.
+- `redirects/`: launch 301 map.

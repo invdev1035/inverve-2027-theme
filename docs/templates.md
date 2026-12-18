@@ -1,0 +1,67 @@
+# Template list
+
+Every template the theme needs at launch, mapped to the Boilerplate file it starts from. Paths are relative to `src/`.
+"Boilerplate" means the file exists in the baseline commit and is changed in place (additive edits only).
+"New" means the file is added. Nothing here is built yet; each template still needs its file, field and selector plan approved before code (see `CLAUDE.md`).
+
+Sources: module inventory doc (sections "Page-by-page section map", "System templates and global partials", "Sitemap to templates"), `Theme Scaffolding for Boilerplate.md`, the December 2026 sitemap.
+
+## Layout and partials
+
+| File | Status | Holds | Notes |
+|---|---|---|---|
+| `templates/layouts/base.html` | Boilerplate | `<head>`, skip link, header partial, `main#main-content`, global cta-banner, footer partial | Add a `hide_cta_banner` switch per template (off on Contact, Careers role pages and system templates). Add the JSON-LD block (see `structured-data.md`). |
+| `templates/partials/header.html` | Boilerplate | Global `site-header` module | Replaces the Boilerplate header markup with the global module. |
+| `templates/partials/header-no-navigation.html` | Boilerplate | Logo only | Used by landing-report and system templates that should not offer navigation. |
+| `templates/partials/footer.html` | Boilerplate | Global `site-footer` module | No LinkedIn link (client request). |
+| `templates/partials/breadcrumbs.html` | New | Breadcrumb trail plus BreadcrumbList JSON-LD | Global partial named in the foundations doc. Labels: "Work" for /portfolio/ and /case-studies/, "Insights" for /insights/. |
+| `templates/partials/portfolio-card.html` | New | One portfolio card | Shared by `work-grid` and `portfolio-cards` so both render the same card. |
+| `templates/partials/case-card.html` | New | The full dark case study card | Shared by `team-grid` pop-out, `team-profile.html`, `case-study-rows` promo and portfolio item promo. |
+
+## Page templates
+
+| File | Status | Type | Used by (launch pages) | Locked sections | Mockup |
+|---|---|---|---|---|---|
+| `templates/home.html` | Boilerplate | Page, drag and drop | / | hero-banner (home) | Draft_Home |
+| `templates/page.html` | New (Boilerplate has none by this name; start from `about.html`) | Page, drag and drop | /strategy, /creative, /technology, /about, /contact, /portfolio/, /careers, /privacy-policy, /accessibility | none | Draft_Strategy, Creative, Technology, About, Contact, Work |
+| `templates/case-study.html` | New | HubDB dynamic page, Case Studies table | /case-studies/{slug} | Whole page is data driven; sections render only when their columns or child rows have data | Five case study drafts |
+| `templates/portfolio-item.html` | New | HubDB dynamic page, Portfolio table | /portfolio/{slug} (20 at launch, 67 total) | Content inside `[data-portfolio-item]` is what the pop-out loads | None; layout in the inventory doc |
+| `templates/team-profile.html` | New | HubDB dynamic page, Team table | /about/team/{slug} | Content inside `[data-team-profile]` is what the pop-out loads | Team profiles mockup |
+| `templates/job-posting.html` | New | HubDB dynamic page, Jobs table | /careers/{slug} | Sticky apply card, application form | Careers mockup |
+| `templates/blog/blog-index.html` | Boilerplate (`templates/blog-index.html`, moved into `blog/` only if the team agrees; see question 1) | Blog listing, also renders tag and author views | /insights, /insights/tag/{tag}, /insights/author/{slug} | Listing modules | Draft_Insights; author view has no mockup (see `pages-without-mockups.md`) |
+| `templates/blog/blog-post.html` | Boilerplate (`templates/blog-post.html`, same note) | Blog post | /insights/{slug} | Post header, body, author card | Draft_InsightsPost |
+| `templates/landing-report.html` | New | Page, drag and drop | Client report pages (noindex) | Report header and closing CTA band | Report templates mockups |
+| `templates/hubdb.html` | Boilerplate | Sample | Not used | Keep in the repo, mark `isAvailableForNewContent: false` | n/a |
+| `templates/landing-page.html`, `pricing.html`, `qa-test.html`, `about.html`, `contact.html` | Boilerplate | Samples | Not used at launch | Same: keep, hide from new content | n/a |
+
+## System templates
+
+| File | Status | Holds | Mockup |
+|---|---|---|---|
+| `templates/system/404.html` | Boilerplate | Kicker, h1, lead, site search, Home and Work buttons, four link cards | System templates mockup |
+| `templates/system/500.html` | Boilerplate | Static markup only: dark panel, h1, lead, Try again and Home, phone and email | Same |
+| `templates/system/search-results.html` | Boilerplate | Search field, type chips with counts, live-region count, results, pagination, empty state | Same |
+| `templates/system/subscription-preferences.html` | Boilerplate | Email, checkboxes, unsubscribe from all, Update, Insights side card | Same |
+| `templates/system/subscriptions-confirmation.html` | Boilerplate | "You're all set" message, two buttons, four link cards | Same |
+| `templates/system/backup-unsubscribe.html` | Boilerplate | Email field with error, Send | Same |
+| `templates/system/password-prompt.html` | Boilerplate | Lock icon, h1, lead, password field with error, submit | Same |
+| `templates/system/membership-*.html` | Boilerplate | Not used (no member content planned) | Restyle only if memberships are turned on |
+
+## Sections (drag and drop presets)
+
+| File | Status | Purpose |
+|---|---|---|
+| `sections/hero-section.html` | New | Hero wrapper with the right surface for each hero variant |
+| `sections/content-band.html` | New | Surface and padding wrapper: `light`, `muted` (mist), `tint` (teal tint), `dark` (ink) |
+| `sections/cta-band.html` | New | Full-width callout wrapper for page-level CTAs other than the global banner |
+| Boilerplate `sections/*.html` (call-to-action, cards, hero-banner, multi-column-content, multi-row-content, pricing) | Boilerplate | Keep; they reference Boilerplate modules. Hide pricing from editors. |
+
+## Deferred templates (not built at launch)
+
+Service subpages (/creative/brand, /creative/video, /technology/hubspot, /technology/website) and industry pages (/transit and 10 subpages, /higher-ed, /business) are not carried over at launch. When built, they use `page.html` with the service hero, `case-study-rows`, `portfolio-cards` and `related-insights` filtered by tag. No separate template is planned.
+
+## Open questions
+
+1. The scaffold spec puts blog templates under `templates/blog/`; the Boilerplate keeps them at `templates/blog-index.html` and `templates/blog-post.html`. Moving them changes the path HubSpot stores for the blog's assigned template. Recommendation: leave them where the Boilerplate has them and update the scaffold spec.
+2. Careers: the sitemap keeps `/careers-with-inverve-marketing-current-job-openings`; the plan uses `/careers` with roles at `/careers/{slug}`. See `redirects/redirects.csv`.
+3. HubDB dynamic pages need the template's `templateType: page` with `dynamic_pages` data source set per page in the editor. Confirm in the Demo portal that one template can be bound to each table.

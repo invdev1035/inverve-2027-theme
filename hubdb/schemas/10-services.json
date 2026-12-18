@@ -1,0 +1,222 @@
+{
+  "name": "services",
+  "label": "Services",
+  "useForPages": false,
+  "allowPublicApiAccess": false,
+  "allowChildTables": false,
+  "enableChildTablePages": false,
+  "dynamicMetaTags": {},
+  "columns": [
+    {
+      "id": 1,
+      "name": "name",
+      "label": "Service",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Strategy",
+          "label": "Strategy",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Creative",
+          "label": "Creative",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Technology",
+          "label": "Technology",
+          "type": "option",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "page_url",
+      "label": "Service page",
+      "type": "URL",
+      "options": []
+    },
+    {
+      "id": 3,
+      "name": "kicker",
+      "label": "Kicker",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 4,
+      "name": "summary",
+      "label": "Summary",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 5,
+      "name": "card_image",
+      "label": "Card image",
+      "type": "IMAGE",
+      "options": []
+    },
+    {
+      "id": 6,
+      "name": "card_color",
+      "label": "Card color",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Deep teal",
+          "label": "Deep teal",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Teal",
+          "label": "Teal",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Aqua",
+          "label": "Aqua",
+          "type": "option",
+          "order": 2
+        },
+        {
+          "name": "Chartreuse",
+          "label": "Chartreuse",
+          "type": "option",
+          "order": 3
+        },
+        {
+          "name": "Mist",
+          "label": "Mist",
+          "type": "option",
+          "order": 4
+        },
+        {
+          "name": "Teal tint",
+          "label": "Teal tint",
+          "type": "option",
+          "order": 5
+        },
+        {
+          "name": "Purple",
+          "label": "Purple",
+          "type": "option",
+          "order": 6
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "capabilities",
+      "label": "Capabilities",
+      "type": "MULTISELECT",
+      "options": [
+        {
+          "name": "Campaigns",
+          "label": "Campaigns",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Branding",
+          "label": "Branding",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Websites",
+          "label": "Websites",
+          "type": "option",
+          "order": 2
+        },
+        {
+          "name": "Video",
+          "label": "Video",
+          "type": "option",
+          "order": 3
+        },
+        {
+          "name": "Paid media",
+          "label": "Paid media",
+          "type": "option",
+          "order": 4
+        },
+        {
+          "name": "Social media",
+          "label": "Social media",
+          "type": "option",
+          "order": 5
+        },
+        {
+          "name": "Email and newsletters",
+          "label": "Email and newsletters",
+          "type": "option",
+          "order": 6
+        },
+        {
+          "name": "Content and SEO",
+          "label": "Content and SEO",
+          "type": "option",
+          "order": 7
+        },
+        {
+          "name": "HubSpot",
+          "label": "HubSpot",
+          "type": "option",
+          "order": 8
+        },
+        {
+          "name": "Print and collateral",
+          "label": "Print and collateral",
+          "type": "option",
+          "order": 9
+        },
+        {
+          "name": "Vehicle wraps",
+          "label": "Vehicle wraps",
+          "type": "option",
+          "order": 10
+        },
+        {
+          "name": "Recruitment",
+          "label": "Recruitment",
+          "type": "option",
+          "order": 11
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "sort_order",
+      "label": "Sort order",
+      "type": "NUMBER",
+      "options": []
+    },
+    {
+      "id": 9,
+      "name": "status",
+      "label": "Status",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Draft",
+          "label": "Draft",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Live",
+          "label": "Live",
+          "type": "option",
+          "order": 1
+        }
+      ]
+    }
+  ]
+}

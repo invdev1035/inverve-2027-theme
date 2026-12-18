@@ -1,0 +1,88 @@
+{
+  "name": "testimonials",
+  "label": "Testimonials",
+  "useForPages": false,
+  "allowPublicApiAccess": false,
+  "allowChildTables": false,
+  "enableChildTablePages": false,
+  "dynamicMetaTags": {},
+  "columns": [
+    {
+      "id": 1,
+      "name": "quote",
+      "label": "Quote",
+      "type": "RICHTEXT",
+      "options": []
+    },
+    {
+      "id": 2,
+      "name": "person_name",
+      "label": "Name",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 3,
+      "name": "person_title",
+      "label": "Title",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 4,
+      "name": "client",
+      "label": "Client",
+      "type": "FOREIGN_ID",
+      "options": [],
+      "foreignTableId": "TODO: id of clients",
+      "foreignColumnId": 1
+    },
+    {
+      "id": 5,
+      "name": "services",
+      "label": "Services",
+      "type": "MULTISELECT",
+      "options": [
+        {
+          "name": "Strategy",
+          "label": "Strategy",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Creative",
+          "label": "Creative",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Technology",
+          "label": "Technology",
+          "type": "option",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "approved",
+      "label": "Approved for web",
+      "type": "BOOLEAN",
+      "options": []
+    },
+    {
+      "id": 7,
+      "name": "show_on_home",
+      "label": "Show on homepage",
+      "type": "BOOLEAN",
+      "options": []
+    },
+    {
+      "id": 8,
+      "name": "video",
+      "label": "Video",
+      "type": "VIDEO",
+      "options": []
+    }
+  ]
+}
