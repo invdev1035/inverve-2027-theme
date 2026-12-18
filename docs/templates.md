@@ -15,6 +15,7 @@ Sources: module inventory doc (sections "Page-by-page section map", "System temp
 | `templates/partials/header-no-navigation.html` | Boilerplate | Logo only | Used by landing-report and system templates that should not offer navigation. |
 | `templates/partials/footer.html` | Boilerplate | Global `site-footer` module | No LinkedIn link (client request). |
 | `templates/partials/breadcrumbs.html` | New | Breadcrumb trail plus BreadcrumbList JSON-LD | Global partial named in the foundations doc. Labels: "Work" for /portfolio/ and /case-studies/, "Insights" for /insights/. |
+| `templates/partials/seo-head.html` | New | All Open Graph, Twitter and robots tags, plus Organization JSON-LD | The one source for social metadata (see `seo-aeo-geo.md`). Included in base.html's head block. |
 | `templates/partials/portfolio-card.html` | New | One portfolio card | Shared by `work-grid` and `portfolio-cards` so both render the same card. |
 | `templates/partials/case-card.html` | New | The full dark case study card | Shared by `team-grid` pop-out, `team-profile.html`, `case-study-rows` promo and portfolio item promo. |
 

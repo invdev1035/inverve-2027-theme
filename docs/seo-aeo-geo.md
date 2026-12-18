@@ -6,7 +6,7 @@ Rules that apply everywhere:
 - Schema only describes what is visible on the page. Hidden or invented values are never output (`CLAUDE.md` section 1).
 - Every JSON-LD block is built from field values with `|tojson`, so editors never type code (the one exception is the optional advanced JSON-LD field).
 - Every schema toggle has help text saying what it outputs and when to leave it off.
-- Markup goes into `<head>` with HubL's `require_head` tag ([HubSpot changelog](https://developers.hubspot.com/changelog/module-fields-can-be-nested-4-levels-deep-and-new-require_head-tag)), so modules placed anywhere on the page can add head tags. It adds tags; it never replaces HubSpot's own.
+- Social metadata is printed only by `partials/seo-head.html` (section 2). Module JSON-LD uses HubL's `require_head` tag ([HubSpot changelog](https://developers.hubspot.com/changelog/module-fields-can-be-nested-4-levels-deep-and-new-require_head-tag)) so schema from any module lands in the head; it adds tags and never replaces HubSpot's own.
 
 ## 1. Theme settings: site-wide defaults (new `seo` group in `fields.json`)
 
@@ -23,11 +23,13 @@ Rules that apply everywhere:
 
 For a client site these are the first settings to change, alongside the brand tokens.
 
-## 2. SEO and social metadata module (`iv-page-seo`)
+## 2. Social metadata: one source in `base.html`, settings in `iv-page-seo`
 
-Decided Dec 18, 2026, after the user's research: the core Open Graph and Twitter tags stay tied to HubSpot's native page settings. HubSpot already prints `og:title`, `og:description`, `og:url`, `og:image` (from the featured image), `og:image:alt` and the matching `twitter:*` tags. `require_head` adds markup to the head but does not replace HubSpot's tags, so this module never prints those core tags. That avoids duplicates.
+Decided Dec 18, 2026, after the user's research: all Open Graph and Twitter output comes from one partial, `templates/partials/seo-head.html`, included in the `{% block head %}` of `layouts/base.html`. Modules never print social tags themselves, because duplicate OG properties make platforms pick the first or last occurrence unpredictably.
 
-Editors set the title, meta description and featured image in HubSpot's page settings, and the module's help text says so. The module is placed once per page (locked into `page.html`, `home.html` and `landing-report.html`; HubDB and blog templates fill the same tags from their own data) and renders nothing visible.
+- **Core tags** (`og:title`, `og:description`, `og:url`, `og:type`, `og:image`): HubSpot generates these from page settings. The partial prints a core tag only when HubSpot's own head output does not already contain it (website pages, landing pages, blog posts and HubDB pages may differ). Values come from `page_meta.html_title`, `page_meta.meta_description`, `content.absolute_url`, and `og:type` = article on blog posts and website elsewhere. TODO: view the page source of each page type in the Demo portal and record which core tags HubSpot prints, then set the partial's rules.
+- **Supplemental tags** (`og:site_name`, `og:locale`, `og:image:alt`, `og:image:width`, `og:image:height`, `article:*`, `twitter:site`, `twitter:creator`): always printed by the partial, from theme settings and page data.
+- **Editor settings:** the `iv-page-seo` module holds the fields below. It sits in each template with `export_to_template_context=True`, so the partial reads its values and the module renders nothing itself. Title, meta description and featured image stay in HubSpot's page settings, and the module's help text points there.
 
 | Group | Field | Type | Output |
 |---|---|---|---|
@@ -45,8 +47,6 @@ Editors set the title, meta description and featured image in HubSpot's page set
 | Advanced | `robots` | choice: index, noindex, noindex nofollow | Robots meta tag (report and thank-you pages) |
 | Advanced | `custom_meta` | repeater: name or property, content | Extra meta tags, for example verification tags |
 | Advanced | `custom_json_ld` | text area, off by default | For one-off schema; help text warns it must describe visible content and pass the Rich Results Test |
-
-Where full control over order matters (for example a page that must change a core tag), the template's `{% block head %}` handles it, not the module.
 
 ## 3. SEO tab on structured modules
 
