@@ -63,5 +63,6 @@ Service subpages (/creative/brand, /creative/video, /technology/hubspot, /techno
 ## Open questions
 
 1. The scaffold spec puts blog templates under `templates/blog/`; the Boilerplate keeps them at `templates/blog-index.html` and `templates/blog-post.html`. Moving them changes the path HubSpot stores for the blog's assigned template. Recommendation: leave them where the Boilerplate has them and update the scaffold spec.
-2. Careers: the sitemap keeps `/careers-with-inverve-marketing-current-job-openings`; the plan uses `/careers` with roles at `/careers/{slug}`. See `redirects/redirects.csv`.
+2. Careers: decided Dec 18, 2026. The listing moves to `/careers` with roles at `/careers/{slug}`; the old URL redirects.
+4. Transit: recommended to consolidate the 10 transit subpages into one `/transit` hub on `page.html` (service hero, case-study-rows and portfolio-cards filtered to Industry = Transit, related-insights, faq-accordion). Awaiting the team's call on launching it.
 3. HubDB dynamic pages need the template's `templateType: page` with `dynamic_pages` data source set per page in the editor. Confirm in the Demo portal that one template can be bound to each table.

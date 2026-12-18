@@ -23,7 +23,7 @@ for r in rows:
         continue
     if not new: continue
     if new.startswith('/transit/'):
-        for o in r['old']: add(o,'/transit','301','Decision','Industry subpages deferred: keep the old page live or send to /transit (deferred too)')
+        for o in r['old']: add(o,'/transit','301','Recommended','Consolidate the 10 transit subpages into one /transit hub; needs /transit live at launch, else keep the old page live until it is')
         continue
     if new=='/transit':
         continue
@@ -31,10 +31,10 @@ for r in rows:
         for o in r['old']: add(o,DEFER[new],'301','Interim','Service subpage deferred; point to parent until '+new+' is built, then change target')
         continue
     if new=='/portfolio/d2a2-brand':
-        for o in r['old']: add(o,'TODO: /case-studies/<slug for D2A2 branding>','301','Needs slug','Row has a case study, so no portfolio page')
+        for o in r['old']: add(o,'/case-studies/d2a2-transit-branding','301','Proposed slug','Row has a case study, so no portfolio page; slug pattern client-niche-work')
         continue
     if new.startswith('/careers'):
-        for o in r['old']: add(o,'/careers','301','Confirm','Sitemap keeps the old URL; the plan puts the Jobs listing at /careers with roles at /careers/{slug}')
+        for o in r['old']: add(o,'/careers','301','Ready','Decided Dec 18, 2026: listing at /careers, roles at /careers/{slug}')
         continue
     if new=='/insights':
         add('/blog','/insights','301','Ready','Blog renamed Insights')
@@ -44,6 +44,7 @@ for r in rows:
         add('/blog/author/:author','/insights/author/:author','301 (flexible pattern)','Confirm','Only if author slugs stay the same')
         continue
     for o in r['old']: add(o,new,'301','Ready','From December sitemap')
+add('/transit/media-advertising-campaigns-case-studies','/transit','301','Recommended','Folds into the /transit hub with the other transit subpages')
 # current URLs not covered
 for u in current:
     if u.startswith('/blog') or u.startswith('/hubfs/') or u in seen or u=='/': continue

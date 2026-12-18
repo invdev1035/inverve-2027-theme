@@ -8,6 +8,7 @@ Work through it in order. Every HubSpot change happens in the Demo portal (26601
 - [ ] Theme settings map approved (`docs/theme-settings.md`)
 - [ ] Module field specs approved, module by module (`docs/module-specs.md`)
 - [ ] Demo portal checks: HubDB dynamic pages per template, foreign ID limits, theme.json breakpoint value, blog tag order
+- [ ] Full alignment on every module, field and template before anything is uploaded (the live theme must not change)
 - [ ] HubSpot CLI access for the theme upload (runs on the user's device or by the site builder; this environment can't reach the HubSpot API)
 
 ## 2. Build (Demo portal)

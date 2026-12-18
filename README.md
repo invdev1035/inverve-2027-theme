@@ -78,3 +78,5 @@ This repository is the InVerve 2027 website theme, built on the HubSpot CMS Boil
 - `docs/`: build plans and specs. Start with `docs/README.md`.
 - `hubdb/`: HubDB table spec (`spec.py`), API schema JSON in creation order, and import CSVs.
 - `redirects/`: launch 301 map.
+
+**No automatic deploys.** Nothing in this repository uploads to HubSpot. The Boilerplate's `deploy.yml` workflow was removed on purpose because a live site and theme already run in the portal. Uploads happen by hand, to the Demo portal first, only after the module and field plans are fully aligned and the site builder signs off.
