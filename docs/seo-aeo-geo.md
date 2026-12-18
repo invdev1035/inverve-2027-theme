@@ -4,7 +4,7 @@ User request, Dec 18, 2026: schema markup, SEO, AEO and GEO elements and Open Gr
 
 Rules that apply everywhere:
 - Schema only describes what is visible on the page. Hidden or invented values are never output (`CLAUDE.md` section 1).
-- Every JSON-LD block is built from field values with `|tojson`, so editors never type code.
+- Every JSON-LD block is built from field values with `|tojson`, so editors never type code (the one exception is the optional advanced JSON-LD field).
 - Every schema toggle has help text saying what it outputs and when to leave it off.
 - Markup goes into `<head>` with HubL's `require_head` tag ([HubSpot changelog](https://developers.hubspot.com/changelog/module-fields-can-be-nested-4-levels-deep-and-new-require_head-tag)), so modules placed anywhere on the page can add head tags. It adds tags; it never replaces HubSpot's own.
 
@@ -16,7 +16,7 @@ Rules that apply everywhere:
 | `organization_type` | choice: Organization, ProfessionalService, LocalBusiness | ProfessionalService | Organization JSON-LD |
 | `logo` | image | TODO: final logo file | Organization logo |
 | `same_as` | url, repeater | TODO: social profile URLs (company LinkedIn may appear here even though it is not in the footer: confirm) | Organization sameAs |
-| `default_share_image` | image | TODO: 1200 x 630 brand image | og:image fallback when a page has none |
+| `default_share_image` | image | TODO: 1200 x 630 brand image | og:image, printed only when a page has no featured image (so HubSpot prints none) |
 | `twitter_handle` | text | TODO, optional | twitter:site |
 | `knows_about` | text, repeater | Strategy, Creative, Technology, Transit marketing, Higher ed marketing, HubSpot (TODO: confirm list) | Organization knowsAbout, a strong GEO entity signal |
 | `area_served` | text, repeater | TODO: for example Michigan, United States | Organization areaServed |
