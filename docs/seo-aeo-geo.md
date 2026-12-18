@@ -6,7 +6,7 @@ Rules that apply everywhere:
 - Schema only describes what is visible on the page. Hidden or invented values are never output (`CLAUDE.md` section 1).
 - Every JSON-LD block is built from field values with `|tojson`, so editors never type code.
 - Every schema toggle has help text saying what it outputs and when to leave it off.
-- Markup goes into `<head>` with HubL's `require_head` tag ([HubSpot changelog](https://developers.hubspot.com/changelog/module-fields-can-be-nested-4-levels-deep-and-new-require_head-tag)), so modules placed anywhere on the page can still add head tags. TODO: confirm `require_head` works inside drag-and-drop modules in the Demo portal.
+- Markup goes into `<head>` with HubL's `require_head` tag ([HubSpot changelog](https://developers.hubspot.com/changelog/module-fields-can-be-nested-4-levels-deep-and-new-require_head-tag)), so modules placed anywhere on the page can add head tags. It adds tags; it never replaces HubSpot's own.
 
 ## 1. Theme settings: site-wide defaults (new `seo` group in `fields.json`)
 
@@ -23,25 +23,30 @@ Rules that apply everywhere:
 
 For a client site these are the first settings to change, alongside the brand tokens.
 
-## 2. Page SEO module (`iv-page-seo`)
+## 2. SEO and social metadata module (`iv-page-seo`)
 
-A module placed once per page (locked into `page.html`, `home.html` and `landing-report.html`; HubDB and blog templates fill the same tags from their own data). It renders nothing visible; editors use its fields.
+Decided Dec 18, 2026, after the user's research: the core Open Graph and Twitter tags stay tied to HubSpot's native page settings. HubSpot already prints `og:title`, `og:description`, `og:url`, `og:image` (from the featured image), `og:image:alt` and the matching `twitter:*` tags. `require_head` adds markup to the head but does not replace HubSpot's tags, so this module never prints those core tags. That avoids duplicates.
 
-| Field | Type | Notes |
-|---|---|---|
-| `og_title` | text | Defaults to the page title |
-| `og_description` | text, 200 characters | Defaults to the meta description |
-| `og_image` | image, 1200 x 630 | Defaults to the featured image, then the theme default |
-| `og_type` | choice: website, article, profile | website |
-| `twitter_card` | choice: summary_large_image, summary | summary_large_image |
-| `page_schema_type` | choice: None, WebPage, AboutPage, ContactPage, CollectionPage, Service | Per template (service pages = Service) |
-| `service_name`, `service_description`, `service_type` | text | Shown when type = Service |
-| `about_entities` | text, repeater | Topics the page is about; outputs `about` and `mentions` (GEO) |
-| `last_reviewed` | date | Shows a visible "Last updated" line when set, and outputs dateModified (AEO freshness signal) |
-| `speakable` | boolean | Marks the page's key-takeaways answer as speakable (off by default) |
-| `noindex` | boolean | Adds a robots noindex tag (report pages, thank-you pages) |
+Editors set the title, meta description and featured image in HubSpot's page settings, and the module's help text says so. The module is placed once per page (locked into `page.html`, `home.html` and `landing-report.html`; HubDB and blog templates fill the same tags from their own data) and renders nothing visible.
 
-HubSpot already prints a title, meta description and canonical from page settings, so this module never duplicates them. TODO: check in the Demo portal which og tags HubSpot's `standard_header_includes` already prints, and only add the missing ones or override with the editor's values.
+| Group | Field | Type | Output |
+|---|---|---|---|
+| Social | `og_type` | choice: website, article, profile | `og:type` where HubSpot doesn't set it (TODO: check pages in the Demo portal) |
+| Social | `site_name` | text, inherits theme `organization_name` | `og:site_name` |
+| Social | `locale` | text, default en_US | `og:locale` |
+| Social | `image_size` | boolean, default on | `og:image:width` and `og:image:height` from the featured image |
+| Social | `twitter_site`, `twitter_creator` | text, site inherits theme `twitter_handle` | `twitter:site`, `twitter:creator` if HubSpot leaves them empty |
+| Article | `author`, `section`, `tags`, `published`, `modified` | text, text, text repeater, date, date | `article:*` tags (blog and case study templates fill these from data) |
+| Page schema | `page_schema_type` | choice: None, WebPage, AboutPage, ContactPage, CollectionPage, Service | JSON-LD; per template default (service pages = Service) |
+| Page schema | `service_name`, `service_description`, `service_type` | text | Shown when type = Service |
+| Page schema | `about_entities` | text, repeater | `about` and `mentions` (GEO) |
+| Freshness | `last_reviewed` | date | Visible "Last updated" line plus `dateModified` (AEO) |
+| Freshness | `speakable` | boolean, off | Marks the key-takeaways answer as speakable |
+| Advanced | `robots` | choice: index, noindex, noindex nofollow | Robots meta tag (report and thank-you pages) |
+| Advanced | `custom_meta` | repeater: name or property, content | Extra meta tags, for example verification tags |
+| Advanced | `custom_json_ld` | text area, off by default | For one-off schema; help text warns it must describe visible content and pass the Rich Results Test |
+
+Where full control over order matters (for example a page that must change a core tag), the template's `{% block head %}` handles it, not the module.
 
 ## 3. SEO tab on structured modules
 
