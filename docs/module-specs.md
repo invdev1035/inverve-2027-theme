@@ -11,7 +11,7 @@ See `docs/theme-architecture.md` for how theme settings, module style fields and
 - **Files:** `src/modules/<slug>.module/` with `meta.json`, `fields.json`, `module.html`, `module.css`, `module.js` (only when interactive).
 - **Prefix:** `iv-`. Wrapper is `<section class="iv-<slug>" data-iv-module="<slug>" data-module-instance="{{ name }}">`; BEM inside (`iv-<slug>__item`).
 - **IDs:** `{{ name }}-<part>-{{ loop.index }}`.
-- **Headings:** every module with a heading has `heading_level` (choice h2, h3, h4; default h2) so the page keeps its order. Only hero-banner can output an `h1`.
+- **Headings:** every module with a headline uses the standard heading group in `docs/heading-structure.md`: a keyworded `heading` that carries the tag, a branded `statement` rendered as a paragraph, and tag level (`heading_level`) set separately from visual size (`heading_size`, `statement_size`). Only hero-banner and template heroes output an `h1`.
 - **Headline period:** modules with a display headline get `show_period` (boolean, default true) and append `<span class="iv-period" aria-hidden="true">.</span>`. Editors never type it.
 - **Styles tab:** every module that renders a visible panel carries the standard Styles tab from `docs/theme-architecture.md` (surface and colors, corners, typography, spacing, position, motion). Each field inherits the theme setting by default, so the module looks like the InVerve drafts out of the box and can be restyled per instance or re-skinned site-wide for a client.
 - **SEO tab:** modules with structured content get an SEO tab with schema toggles and AEO fields, per `docs/seo-aeo-geo.md`. A new `iv-page-seo` module (no visible output) holds Open Graph, page schema type and freshness fields.
@@ -51,16 +51,14 @@ Behavior: active page bold with lime underline (`aria-current="page"`). Below 90
 Open question: the scaffold spec plans link columns and a newsletter slot; the drafts have neither. Plan follows the drafts.
 
 ### cta-banner (global, placed in base.html)
-Fields: `kicker` text, `headline` text, `show_period` boolean, `body` richtext, `button` group (label, link), `heading_level` choice. Dark panel with the diagonal teal split, 32px radius. Headline size matches the hero (`--iv-fs-h2-lg`).
+Fields: the standard heading group (`heading`, `heading_level`, `heading_size`, `statement`, `statement_size`, `statement_position`, `show_period`), `body` richtext, `button` group (label, link). Dark panel with the diagonal teal split, 32px radius. Headline size matches the hero (`--iv-fs-h2-lg`).
 
 ### hero-banner
 | Field | Type | Notes |
 |---|---|---|
 | `variant` | choice: home, service, case, simple | Drives markup |
-| `heading_tag` | choice: h1, h2, p | Default h1 |
-| `keyword_line` | text | Visible SEO line inside the h1, above the big headline (decided Dec 18, 2026) |
-| `headline` | text | Big display line |
-| `rotating_words` | text, repeater | Service variant; one static word for reduced motion, with all words listed for screen readers |
+| heading group | `heading`, `heading_level` (default h1), `heading_size`, `statement`, `statement_size`, `statement_position`, `show_period` | Keyword line is the h1; the branded line is the statement paragraph (decided Dec 22, 2026; replaces both lines inside the h1). See `docs/heading-structure.md` |
+| `rotating_words` | text, repeater | Service variant; part of the statement, not the heading. One static word for reduced motion, with all words listed for screen readers |
 | `show_period` | boolean | |
 | `lead` | richtext | |
 | `buttons` | group repeater (max 2): `label`, `link`, `style` (primary, secondary) | |
@@ -142,7 +140,7 @@ Reads `next_case`; falls back to the next newest Live row. Output: thumbnail, "N
 Hover reveals the client; on touch and keyboard the client shows on focus or all the time (hover-only content is an open question). Mobile: bars plus a stat list.
 
 ### tabbed-showcase
-Fields: `items` group repeater: `label`, `title`, `body` richtext, `image`, `link`. `heading`, `surface` (dark default). ARIA tabs pattern: `role=tablist`, arrow keys, `aria-selected`, panels `aria-labelledby`. Below 900px it becomes a stacked accordion with the same content (no `display:none` on content).
+Fields: heading group, `items` group repeater: `label`, `title`, `body` richtext, `specs` repeater (`term`, `detail`, rendered as a description list, not headings), `image`, `link`. `surface` (dark default). ARIA tabs pattern: `role=tablist`, arrow keys, `aria-selected`, panels `aria-labelledby`. Below 900px it becomes a stacked accordion with the same content (no `display:none` on content).
 
 ### process-cycle (Strategy)
 Fields: `steps` group repeater (4): `label`, `title`, `body`. Buttons in a loop diagram swap the detail panel; same tabs pattern as tabbed-showcase. Diagram is decorative SVG with `aria-hidden`; the buttons carry the names.

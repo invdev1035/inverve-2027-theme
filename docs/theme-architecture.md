@@ -25,7 +25,7 @@ One shared set of style fields, in the same order on every module, so editors le
 | Shape | `corner_style` | choice: Theme panel (32), Theme card (18), Square, Custom | Per module |
 | Shape | `corner_radius` | number (px) | Shown only when Custom |
 | Shape | `border` | border | None |
-| Typography | `heading_size` | choice: Display, H1, H2 large, H2, H3, H4 (visual size only; the tag comes from `heading_level`) | Per module |
+| Typography | `heading_size`, `statement_size` | choice: Kicker, Small, H4, H3, H2, H2 large, H1, Display (visual size only; the tag comes from `heading_level`) | Per module; see `docs/heading-structure.md` |
 | Typography | `heading_font` | font, inherits `theme.global_fonts.primary` | Archivo 800 |
 | Typography | `text_align` | text alignment | Left |
 | Typography | `show_period` | boolean | On (InVerve signature; clients can turn it off) |
