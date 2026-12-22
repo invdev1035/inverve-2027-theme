@@ -18,7 +18,7 @@ The one settled change is transit: the core /transit page keeps its 10 subpages.
 | Topic | What changes | Recommendation |
 |---|---|---|
 | Template | None needed. The subpages use `page.html` in the same order as the service subpages, with work filtered to Transit plus the matching capability | One quick mockup of the subpage layout covers 14 pages: the 4 service subpages and the 10 transit subpages |
-| Launch timing | The sitemap leaves the 10 subpages without a Launch flag | Rebuild all 10 in the new template at launch with today's copy moved over, then refresh the copy after launch. Old pages left on the old theme would show the old header and footer next to the new site |
+| Launch timing | The sitemap leaves the 10 subpages without a Launch flag | Answered Dec 22: revised copy is coming for the subpages. Rebuild all 10 in the new template at launch with that copy. Old pages left on the old theme would show the old header and footer next to the new site |
 | Menu | The approved menu (Strategy, Creative, Technology, Work, About, Insights, Contact) has no Transit link | Add an industries column to the footer with Transit, Higher ed and Business, and keep the homepage niche cards. /transit links to all 10 subpages |
 | Internal links | Subpages need a way back and across | Breadcrumb Home / Transit / page, a row of "other transit services" links, and a link to the matching service page (for example /transit/video to /creative/video) |
 | Overlap | /transit/video, /transit/websites and /transit/branding sit next to /creative/video, /technology/website and /creative/brand. The core page can also repeat the subpages | Each page targets its own search: service pages for the general service, transit subpages for the transit version. The core page summarizes and links rather than repeating detail. Split the transit Word doc into core page and subpage copy |
@@ -44,7 +44,7 @@ The one settled change is transit: the core /transit page keeps its 10 subpages.
 
 ## Questions for the team
 
-1. Do the 10 transit subpages launch in the new template with today's copy, or wait for new copy?
+1. Answered: revised copy is coming for the 10 transit subpages. Who is writing it, and will it arrive in time for launch?
 2. Where does Transit appear in navigation: footer industries column, a menu item, or homepage cards only?
 3. Do /transit/process and /transit/customer-service stay as pages?
 4. Is a millage subpage wanted?
