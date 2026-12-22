@@ -63,11 +63,12 @@ Sources: module inventory doc (sections "Page-by-page section map", "System temp
 Brand (/creative/brand), Video (/creative/video), HubSpot (/technology/hubspot), Website (/technology/website), Transit (/transit), Higher ed (/higher-ed) and Business (/business) join the launch. None has a mockup. All use `page.html` with existing modules, so no new template is needed:
 
 - Service subpages: hero-banner (service variant) → rich-text-block → case-study-rows (pick mode) → portfolio-cards filtered by the page's Capability tag → related-insights → cta-banner. No FAQ for now (content meeting, Dec 22).
-- Niche pages: the same order, filtered by Industry tag. Transit keeps a short FAQ as pending, to absorb the questions from the 10 old transit subpages; the team is deciding.
+- Niche pages: the same order, filtered by Industry tag. No FAQ is planned for now; see the sitemap review for the open question.
+- Transit subpages (decided Dec 22, 2026: the core /transit page keeps its 10 subpages at their current URLs): `page.html` in the service subpage order, with portfolio-cards filtered by Industry = Transit plus the matching Capability, and a breadcrumb Home / Transit / page. Whether they are rebuilt at launch is an open question.
 
 ## Open questions
 
 1. The scaffold spec puts blog templates under `templates/blog/`; the Boilerplate keeps them at `templates/blog-index.html` and `templates/blog-post.html`. Moving them changes the path HubSpot stores for the blog's assigned template. Recommendation: leave them where the Boilerplate has them and update the scaffold spec.
 2. Careers: decided Dec 18, 2026. The listing moves to `/careers` with roles at `/careers/{slug}`; the old URL redirects.
-4. Transit: recommended to consolidate the 10 transit subpages into one `/transit` hub on `page.html` (service hero, case-study-rows and portfolio-cards filtered to Industry = Transit, related-insights, faq-accordion). Awaiting the team's call on launching it.
+4. Transit: decided Dec 22, 2026. The core /transit page and its 10 subpages stay at their current URLs. This replaces the Dec 18 plan to fold them into one hub.
 3. HubDB dynamic pages need the template's `templateType: page` with `dynamic_pages` data source set per page in the editor. Confirm in the Demo portal that one template can be bound to each table.

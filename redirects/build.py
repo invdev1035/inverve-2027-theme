@@ -23,8 +23,7 @@ for r in rows:
         continue
     if not new: continue
     if new.startswith('/transit/'):
-        for o in r['old']: add(o,'/transit','301','Ready','Consolidated into the /transit hub, which launches (decided Dec 22, 2026)')
-        continue
+        continue  # Dec 22, 2026: core /transit page plus subpages kept at their current URLs, so no redirect
     if new=='/transit':
         continue
     if new in DEFER:
@@ -44,7 +43,7 @@ for r in rows:
         add('/blog/author/:author','/insights/author/:author','301 (flexible pattern)','Confirm','Only if author slugs stay the same')
         continue
     for o in r['old']: add(o,new,'301','Ready','From December sitemap')
-add('/transit/media-advertising-campaigns-case-studies','/transit','301','Ready','Folds into the /transit hub with the other transit subpages')
+add('/transit/media-advertising-campaigns-case-studies','/transit/media-advertising-campaigns','301','Confirm target','Not in the December sitemap; nearest kept transit subpage proposed')
 # current URLs not covered
 for u in current:
     if u.startswith('/blog') or u.startswith('/hubfs/') or u in seen or u=='/': continue

@@ -18,3 +18,4 @@ Plans and specs for building the InVerve 2027 site on the HubSpot CMS Boilerplat
 | [../redirects/](../redirects/README.md) | 301 map from the December sitemap |
 
 Related design references (outside the repo): module inventory, style guide, HubDB architecture, team profiles, careers, system templates and responsive review mockups, all linked from the gaps doc.
+- `sitemap-review.md`: December sitemap checked against the plan; transit subpages decision; questions for the team

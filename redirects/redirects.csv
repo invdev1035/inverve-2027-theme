@@ -10,16 +10,6 @@ source,target,type,status,note
 /hubspot-certified-inbound-marketing-agency,/technology/hubspot,301,Ready,"Service subpage joins launch (decided Dec 22, 2026)"
 /website-design-michigan,/technology/website,301,Ready,"Service subpage joins launch (decided Dec 22, 2026)"
 /professional-web-development,/technology/website,301,Ready,"Service subpage joins launch (decided Dec 22, 2026)"
-/transit/video,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
-/transit/vehicle-wraps,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
-/transit/websites,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
-/transit/recruitment,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
-/transit/branding,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
-/transit/media-advertising-campaigns,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
-/transit/email,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
-/transit/collateral,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
-/transit/customer-service,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
-/transit/process,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
 /our-work,/portfolio/,301,Ready,From December sitemap
 /portfolio/campaign/cata-dear-rider,/portfolio/cata-dear-rider,301,Ready,From December sitemap
 /portfolio/branding/hytch,/portfolio/hytch-brand,301,Ready,From December sitemap
@@ -68,4 +58,4 @@ source,target,type,status,note
 /focus-on-business,/business,301,Confirm target,Sitemap marks Remove; nearest live page proposed
 /portfolio/video/inverve-marketing,/portfolio/,301,Confirm target,Sitemap marks Remove; nearest live page proposed
 /portfolio/website/delta-dental-foundation,/portfolio/,301,Confirm target,Sitemap marks Remove; nearest live page proposed
-/transit/media-advertising-campaigns-case-studies,/transit,301,Ready,Folds into the /transit hub with the other transit subpages
+/transit/media-advertising-campaigns-case-studies,/transit/media-advertising-campaigns,301,Confirm target,Not in the December sitemap; nearest kept transit subpage proposed

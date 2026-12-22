@@ -55,4 +55,4 @@ Portfolio-only picks show the work without stats. Any of them can be upgraded to
 
 ## Still open
 
-- Whether the niche pages get FAQs. The user is taking it to the team. The /transit plan keeps a short FAQ as pending, because it is where the questions from the 10 old transit subpages get consolidated.
+- Whether the niche pages get FAQs. The Dec 22 reason for a Transit FAQ (absorbing the 10 subpages) no longer applies, because the subpages stay. See docs/sitemap-review.md.
