@@ -107,3 +107,14 @@ The drafts were written with branded statements as the headings. Each line below
 | Careers | Hero and section statements | h1, h2 | Yes (no approved draft yet) |
 
 Count: 29 keyword lines to write, plus the careers page. The three service pages each need their own line for the shared section types, so each page keeps unique headings.
+
+## Mockup check, Dec 22, 2026
+
+The responsive review mockups were converted to this structure (script: `eyebrow.py` in the project files copy of the review). Checked at 390, 820 and 1440px:
+
+- No horizontal overflow, one h1 per page, no skipped heading levels.
+- Every eyebrow renders at 13px, weight 600 or 700, uppercase. Contrast is 4.5:1 or better wherever it can be measured. On photo heroes, white eyebrows rely on the dark overlay and text shadow; they read clearly in screenshots but can't be measured automatically.
+- Case study pages: the hero eyebrow is "client · service", so it would become the h1. Recommendation: the case study eyebrow shows the Title field (client name first plus the work), so the h1 is keyworded.
+- Generic eyebrows now act as headings: "The work", "In their words", "FAQ", "How we think", "We listen first". They need keyword lines. "Digital advertising" over "Start to finish, under one roof" is the wrong label on all three service pages.
+- Sections with no eyebrow at all: Home "The work." and "In their words.", Work h1, Insights featured post and "All articles.", Contact "Your new marketing partner...".
+- Long keyword lines in uppercase wrap on phones (the Home h1 eyebrow takes two lines at 390px). Recommendation: keep keyword lines under about 45 characters.
