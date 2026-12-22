@@ -39,3 +39,7 @@ Launch pages the full-site drafts do not show. Each spec uses only modules and s
 ## Portfolio item page (/portfolio/{slug})
 
 - No mockup; layout specified in the inventory doc. A quick visual mockup is recommended before the template is built, since 20 launch pages use it.
+
+## Service subpages and niche pages (launch)
+
+Brand, Video, HubSpot, Website, Transit, Higher ed and Business have no mockup. Layout is in `templates.md`. A quick mockup of one service subpage and one niche page is recommended before build, since seven launch pages depend on them. Copy is being written by Gina, with Angie reviewing.

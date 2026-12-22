@@ -6,11 +6,9 @@ Columns: `source`, `target`, `type`, `status`, `note`.
 
 | Status | Meaning | Rows |
 |---|---|---|
-| Ready | Straight from the sitemap pairs, plus the decided /careers move | 48 |
-| Recommended | The 10 transit subpages and the old transit case studies page fold into one /transit hub. Import only if /transit launches; otherwise the old pages stay live until it does | 11 |
-| Interim | Old service subpage URL sent to its parent service page until the deferred subpage is built | 4 |
-| Proposed slug | Old D2A2 portfolio URL to `/case-studies/d2a2-transit-branding` (slug pattern: client, then niche or audience, then the work) | 1 |
-| Confirm / Confirm target | Blog tag and author patterns, and the 4 removed pages | 6 |
+| Ready | Sitemap pairs, the /careers move, the four service subpages and the 11 transit URLs folded into /transit (launch scope decided Dec 22, 2026) | 63 |
+| Proposed slug | Old D2A2 portfolio URL to `/case-studies/d2a2-transit-branding` | 1 |
+| Confirm / Confirm target | Blog tag and author patterns, and the 4 removed pages (/focus-on-business now proposed to /business) | 6 |
 
 Rows with `:slug`, `:n`, `:tag` or `:author` are HubSpot flexible pattern redirects.
 Not included: the 313 old blog URLs on the "Blogs - Later" sheet (handled by the `/blog/:slug` pattern now, with individual rows added during the blog cull) and `/hubfs/` file URLs (files stay in the file manager, so they keep working).

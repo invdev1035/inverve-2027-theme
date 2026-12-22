@@ -30,7 +30,9 @@ Work through it in order. Every HubSpot change happens in the Demo portal (26601
 - [ ] 20 launch portfolio rows Live, the rest loaded as Draft
 - [ ] Team rows, photos, bios, who worked on what, certifications
 - [ ] Blog authors set up and assigned (separate thread)
-- [ ] Privacy policy and accessibility statement copy
+- [ ] Privacy policy, terms of use, cookie policy and accessibility statement copy (attorney reviewed)
+- [ ] Copy for Brand, Video, HubSpot, Website, Transit, Higher ed and Business pages
+- [ ] Keyword eyebrow lines for every H1 and H2 (docs/heading-structure.md)
 - [ ] Alt text on every meaningful image
 - [ ] AP style, no Oxford comma, no exclamation points; headline periods come from the module
 

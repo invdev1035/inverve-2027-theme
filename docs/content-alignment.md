@@ -48,8 +48,11 @@ Portfolio-only picks show the work without stats. Any of them can be upgraded to
 - New Word docs: Higher ed, Transit, Business. Angie reviews, then the copy comes into Claude.
 - Josh, with Gina, decides which headlines are H1 and H2.
 
-## Waiting on a decision (asked Dec 22)
+## Decided Dec 22
 
-- Does the gold period go on the large statement or the small keyword line? Recommendation: the statement.
-- Do Brand, Video, HubSpot, Website, Higher ed, Transit and Business join the launch, now that copy is being written? They were deferred on Dec 18.
-- Does "no FAQs for now" also cover the niche pages? The /transit plan included an FAQ that absorbed the old transit subpages.
+- The gold period goes on the large branded statement, never on the eyebrow keyword line. The team will check the structure and style against the mockups.
+- Brand, Video, HubSpot, Website and Business join the launch, along with Transit and Higher ed.
+
+## Still open
+
+- Whether the niche pages get FAQs. The user is taking it to the team. The /transit plan keeps a short FAQ as pending, because it is where the questions from the 10 old transit subpages get consolidated.

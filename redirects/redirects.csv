@@ -6,20 +6,20 @@ source,target,type,status,note
 /proven-digital-marketing-process,/strategy,301,Ready,From December sitemap
 /michigan-graphic-design,/creative,301,Ready,From December sitemap
 /custom-content-creation,/creative,301,Ready,From December sitemap
-/brand-strategy-and-development,/creative,301,Interim,"Service subpage deferred; point to parent until /creative/brand is built, then change target"
-/hubspot-certified-inbound-marketing-agency,/technology,301,Interim,"Service subpage deferred; point to parent until /technology/hubspot is built, then change target"
-/website-design-michigan,/technology,301,Interim,"Service subpage deferred; point to parent until /technology/website is built, then change target"
-/professional-web-development,/technology,301,Interim,"Service subpage deferred; point to parent until /technology/website is built, then change target"
-/transit/video,/transit,301,Recommended,"Consolidate the 10 transit subpages into one /transit hub; needs /transit live at launch, else keep the old page live until it is"
-/transit/vehicle-wraps,/transit,301,Recommended,"Consolidate the 10 transit subpages into one /transit hub; needs /transit live at launch, else keep the old page live until it is"
-/transit/websites,/transit,301,Recommended,"Consolidate the 10 transit subpages into one /transit hub; needs /transit live at launch, else keep the old page live until it is"
-/transit/recruitment,/transit,301,Recommended,"Consolidate the 10 transit subpages into one /transit hub; needs /transit live at launch, else keep the old page live until it is"
-/transit/branding,/transit,301,Recommended,"Consolidate the 10 transit subpages into one /transit hub; needs /transit live at launch, else keep the old page live until it is"
-/transit/media-advertising-campaigns,/transit,301,Recommended,"Consolidate the 10 transit subpages into one /transit hub; needs /transit live at launch, else keep the old page live until it is"
-/transit/email,/transit,301,Recommended,"Consolidate the 10 transit subpages into one /transit hub; needs /transit live at launch, else keep the old page live until it is"
-/transit/collateral,/transit,301,Recommended,"Consolidate the 10 transit subpages into one /transit hub; needs /transit live at launch, else keep the old page live until it is"
-/transit/customer-service,/transit,301,Recommended,"Consolidate the 10 transit subpages into one /transit hub; needs /transit live at launch, else keep the old page live until it is"
-/transit/process,/transit,301,Recommended,"Consolidate the 10 transit subpages into one /transit hub; needs /transit live at launch, else keep the old page live until it is"
+/brand-strategy-and-development,/creative/brand,301,Ready,"Service subpage joins launch (decided Dec 22, 2026)"
+/hubspot-certified-inbound-marketing-agency,/technology/hubspot,301,Ready,"Service subpage joins launch (decided Dec 22, 2026)"
+/website-design-michigan,/technology/website,301,Ready,"Service subpage joins launch (decided Dec 22, 2026)"
+/professional-web-development,/technology/website,301,Ready,"Service subpage joins launch (decided Dec 22, 2026)"
+/transit/video,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
+/transit/vehicle-wraps,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
+/transit/websites,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
+/transit/recruitment,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
+/transit/branding,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
+/transit/media-advertising-campaigns,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
+/transit/email,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
+/transit/collateral,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
+/transit/customer-service,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
+/transit/process,/transit,301,Ready,"Consolidated into the /transit hub, which launches (decided Dec 22, 2026)"
 /our-work,/portfolio/,301,Ready,From December sitemap
 /portfolio/campaign/cata-dear-rider,/portfolio/cata-dear-rider,301,Ready,From December sitemap
 /portfolio/branding/hytch,/portfolio/hytch-brand,301,Ready,From December sitemap
@@ -65,7 +65,7 @@ source,target,type,status,note
 /blog/tag/:tag,/insights/tag/:tag,301 (flexible pattern),Confirm,Only if tag slugs stay the same
 /blog/author/:author,/insights/author/:author,301 (flexible pattern),Confirm,Only if author slugs stay the same
 /website-grader,/,301,Confirm target,Sitemap marks Remove; nearest live page proposed
-/focus-on-business,/,301,Confirm target,Sitemap marks Remove; nearest live page proposed
+/focus-on-business,/business,301,Confirm target,Sitemap marks Remove; nearest live page proposed
 /portfolio/video/inverve-marketing,/portfolio/,301,Confirm target,Sitemap marks Remove; nearest live page proposed
 /portfolio/website/delta-dental-foundation,/portfolio/,301,Confirm target,Sitemap marks Remove; nearest live page proposed
-/transit/media-advertising-campaigns-case-studies,/transit,301,Recommended,Folds into the /transit hub with the other transit subpages
+/transit/media-advertising-campaigns-case-studies,/transit,301,Ready,Folds into the /transit hub with the other transit subpages

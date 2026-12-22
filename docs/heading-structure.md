@@ -32,7 +32,7 @@ When only `heading` is set, the module prints the heading alone at `heading_size
 - The gold (chartreuse) period is added only to H1 and H2 headlines of more than one word. The module adds it; nobody types it.
 - Other punctuation is never gold: a headline ending in a question mark or exclamation point keeps its own mark in the text color and gets no gold period.
 - Auto mode applies this: the period is added when the module's `heading_level` is h1 or h2, the line has two or more words, and it does not already end in ? or !.
-- Open question (asked Dec 22): with the keyword heading now carrying the tag, does the period go on the large statement or on the small keyword line? Recommendation: the large statement, since that is the headline people see, and the eyebrow keyword line stays plain. The spec assumes this until the team decides.
+- Decided Dec 22, 2026: the period goes on the large branded statement. The eyebrow keyword line never gets a period. Auto mode therefore checks the level of the heading the statement belongs to (h1 or h2), and puts the period on the statement.
 
 ## Eyebrow keyword style
 

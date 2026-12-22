@@ -58,11 +58,12 @@ Sources: module inventory doc (sections "Page-by-page section map", "System temp
 | `sections/iv-*.html` | New | One prebuilt section per draft band (for example home hero, work bento, results bars, service process, case study rows, team grid, careers listing), with InVerve copy and settings, saved as reusable starters for client sites |
 | Boilerplate `sections/*.html` (call-to-action, cards, hero-banner, multi-column-content, multi-row-content, pricing) | Boilerplate | Keep; they reference Boilerplate modules. Hide pricing from editors. |
 
-## Deferred templates (not built at launch)
+## Service subpages and niche pages (launch, decided Dec 22, 2026)
 
-Update Dec 22, 2026: copy is now being written for Brand, Video, HubSpot, Website, Higher ed, Transit and Business. Whether they join the launch is waiting on a decision (see `content-alignment.md`). Either way they use `page.html`, so no new template is needed.
+Brand (/creative/brand), Video (/creative/video), HubSpot (/technology/hubspot), Website (/technology/website), Transit (/transit), Higher ed (/higher-ed) and Business (/business) join the launch. None has a mockup. All use `page.html` with existing modules, so no new template is needed:
 
-Service subpages (/creative/brand, /creative/video, /technology/hubspot, /technology/website) and industry pages (/transit and 10 subpages, /higher-ed, /business) are not carried over at launch. When built, they use `page.html` with the service hero, `case-study-rows`, `portfolio-cards` and `related-insights` filtered by tag. No separate template is planned.
+- Service subpages: hero-banner (service variant) → rich-text-block → case-study-rows (pick mode) → portfolio-cards filtered by the page's Capability tag → related-insights → cta-banner. No FAQ for now (content meeting, Dec 22).
+- Niche pages: the same order, filtered by Industry tag. Transit keeps a short FAQ as pending, to absorb the questions from the 10 old transit subpages; the team is deciding.
 
 ## Open questions
 

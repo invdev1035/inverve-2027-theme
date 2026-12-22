@@ -18,17 +18,17 @@ for r in rows:
     new=r['new']
     if r['type']=='No Longer Needed':
         for o in r['old']:
-            dst='/portfolio/' if o.startswith('/portfolio/') else '/'
+            dst='/portfolio/' if o.startswith('/portfolio/') else ('/business' if o=='/focus-on-business' else '/')
             add(o,dst,'301','Confirm target','Sitemap marks Remove; nearest live page proposed')
         continue
     if not new: continue
     if new.startswith('/transit/'):
-        for o in r['old']: add(o,'/transit','301','Recommended','Consolidate the 10 transit subpages into one /transit hub; needs /transit live at launch, else keep the old page live until it is')
+        for o in r['old']: add(o,'/transit','301','Ready','Consolidated into the /transit hub, which launches (decided Dec 22, 2026)')
         continue
     if new=='/transit':
         continue
     if new in DEFER:
-        for o in r['old']: add(o,DEFER[new],'301','Interim','Service subpage deferred; point to parent until '+new+' is built, then change target')
+        for o in r['old']: add(o,new,'301','Ready','Service subpage joins launch (decided Dec 22, 2026)')
         continue
     if new=='/portfolio/d2a2-brand':
         for o in r['old']: add(o,'/case-studies/d2a2-transit-branding','301','Proposed slug','Row has a case study, so no portfolio page; slug pattern client-niche-work')
@@ -44,7 +44,7 @@ for r in rows:
         add('/blog/author/:author','/insights/author/:author','301 (flexible pattern)','Confirm','Only if author slugs stay the same')
         continue
     for o in r['old']: add(o,new,'301','Ready','From December sitemap')
-add('/transit/media-advertising-campaigns-case-studies','/transit','301','Recommended','Folds into the /transit hub with the other transit subpages')
+add('/transit/media-advertising-campaigns-case-studies','/transit','301','Ready','Folds into the /transit hub with the other transit subpages')
 # current URLs not covered
 for u in current:
     if u.startswith('/blog') or u.startswith('/hubfs/') or u in seen or u=='/': continue
