@@ -1,0 +1,55 @@
+# Content alignment with the team's meeting notes
+
+Reconciles the build plan with the content meetings of Dec 21 and Dec 22, 2026 (Lisa, Josh, Michele, Gina, Angie). Copy rewrites stay with the people the notes assign them to. This file tracks only what changes in the theme plan and data.
+
+## Changes made to the plan
+
+| Topic | Notes say | Plan change | File |
+|---|---|---|---|
+| Keyword headings | The small eyebrow tag carries the H1, H2 and H3 keywords | Standard heading group: keyword heading plus branded statement | heading-structure.md |
+| Gold period | Only on H1 and H2 headlines of more than one word; never on ? or ! | `show_period` Auto rule | heading-structure.md, module-specs.md |
+| Featured work on service pages | Hand-picked lists for Strategy, Creative and Technology | case-study-rows gets a pick mode that takes Case Studies or Portfolio rows | module-specs.md |
+| FAQs | None for now on Jobs, Brand, Video, HubSpot and Website pages | faq-accordion is optional on every page; those pages are planned without it | this file |
+| About page | Lead with InVerve info; update leaders; awards section; drop "See yourself on our team?" | New section order below; recruit tile has no default copy | this file |
+| Launch data | Featured pieces must be live at launch | Independent Bank, CATA RYDZ and Cooley website portfolio rows moved to the Launch wave | hubdb/csv/portfolio.csv |
+
+## Featured work per service page (Josh and Lisa, Dec 21)
+
+| Page | Featured | Row in the data | Status |
+|---|---|---|---|
+| Strategy | D2A2 | Case study "D2A2 branding" | Ready. Tagged Creative only, so pick mode is needed to show it on Strategy |
+| Strategy | MSU College of Arts and Letters | Case study "MSU nonprofit leadership program branding and ads" | TODO: confirm this is the same project; rename if so |
+| Strategy | Independent Bank | Portfolio "Independent Bank account acquisition" (/portfolio/independent-bank-ad-campaign) | Portfolio only, no case study. Moved to Launch |
+| Creative | CATA Rydz | Portfolio "CATA RYDZ launch" (/portfolio/cata-rydz-launch) | Portfolio only. Moved to Launch |
+| Creative | National Food Group website | Portfolio "National Food Group website" | Portfolio only, already Launch |
+| Creative | VMC video | Portfolio "Vicinity Motor Corporation video" (/portfolio/vmc-video) | Portfolio only, already Launch |
+| Technology | Cooley Law School website | Portfolio "Cooley Law School website" | Portfolio only. Moved to Launch |
+| Technology | Momentum Health lead generation system architecture | None | TODO: new Clients row, a Portfolio or Case Studies row, copy and images |
+| Technology | The Rapid Service Hub ticketing system | Case study "The Rapid HubSpot work" and portfolio "the-rapid-customer-support" | TODO: retitle to name the Service Hub ticketing work |
+| Technology | Michigan Chamber of Commerce website (future) | None | Future: add as a Draft row when work starts |
+| Technology | TARTA (future) | None | Future: add as a Draft row when work starts |
+
+Portfolio-only picks show the work without stats. Any of them can be upgraded to a full case study later without changing the page.
+
+## About page section order (Angie, Dec 22)
+
+1. hero-banner (simple): lead with who InVerve is, concise, drawn from the approved copy. The "verve" definition stays only if the copy keeps it.
+2. Awards: a short section or paragraph about awards and recognition (rich-text-block, or feature-grid if there are several). Replaces or follows the awards ticker; whether the ticker goes is still open.
+3. team-grid (leadership): updated leader copy (Gina is pulling older copy from the current homepage).
+4. team-grid (team) with the recruiting tile; tile copy TODO, not "See yourself on our team?".
+5. feature-grid: three kinds of smart.
+6. cta-banner.
+
+## Copy in progress (owned by the team)
+
+- Homepage: header video (one more scene, slower, Capitol and building fronts), strategy pillar copy, "integrate it" for technology, "graphics" under creatives, geeks copy, Know Your Business and Marketing with Purpose edits (Josh swapping one D2A2 example), "deepest" in the niches copy.
+- Technology hero rotating line: "integrate tracking and reporting".
+- Revisions from the Word doc: Jobs, Brand, Video, HubSpot, Website. About the same length as the current site, keyword headlines, no FAQs.
+- New Word docs: Higher ed, Transit, Business. Angie reviews, then the copy comes into Claude.
+- Josh, with Gina, decides which headlines are H1 and H2.
+
+## Waiting on a decision (asked Dec 22)
+
+- Does the gold period go on the large statement or the small keyword line? Recommendation: the statement.
+- Do Brand, Video, HubSpot, Website, Higher ed, Transit and Business join the launch, now that copy is being written? They were deferred on Dec 18.
+- Does "no FAQs for now" also cover the niche pages? The /transit plan included an FAQ that absorbed the old transit subpages.

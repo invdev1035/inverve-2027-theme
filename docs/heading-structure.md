@@ -14,7 +14,7 @@ Every module with a headline uses the same heading group.
 | `statement` | text | none | The branded line, such as "Hello, Insight. Meet Impact." Rendered as a paragraph, never a heading |
 | `statement_size` | choice: H3, H2, H2 large, H1, Display | The module's draft size | Visual size only |
 | `statement_position` | choice: Below the heading, Above the heading | Below | The source order follows the visual order, so screen readers read what sighted users see, in the same order |
-| `show_period` | boolean | On | The chartreuse period goes on the statement when there is one, otherwise on the heading |
+| `show_period` | choice: Auto, On, Off | Auto | Auto follows the team's rule below. On and Off override it for one module |
 
 Markup when both are set:
 
@@ -26,6 +26,17 @@ Markup when both are set:
 ```
 
 When only `heading` is set, the module prints the heading alone at `heading_size`, so a descriptive heading can still be the big line where the team wants it.
+
+## Gold period rule (content meeting, Dec 21, 2026)
+
+- The gold (chartreuse) period is added only to H1 and H2 headlines of more than one word. The module adds it; nobody types it.
+- Other punctuation is never gold: a headline ending in a question mark or exclamation point keeps its own mark in the text color and gets no gold period.
+- Auto mode applies this: the period is added when the module's `heading_level` is h1 or h2, the line has two or more words, and it does not already end in ? or !.
+- Open question (asked Dec 22): with the keyword heading now carrying the tag, does the period go on the large statement or on the small keyword line? Recommendation: the large statement, since that is the headline people see, and the eyebrow keyword line stays plain. The spec assumes this until the team decides.
+
+## Eyebrow keyword style
+
+The team agreed on Dec 21 that the small eyebrow tag is the keyword heading, for example the Strategy H1 "MARKETING STRATEGY SERVICES" above the rotating headline (Gina, Angie and Josh; Lee and Michele still to weigh in). Editors type it in sentence case ("Marketing strategy services") and the kicker style shows it in capitals with CSS, so search results and screen readers get normal text.
 
 ## Rules
 

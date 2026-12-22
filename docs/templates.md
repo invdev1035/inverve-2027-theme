@@ -60,6 +60,8 @@ Sources: module inventory doc (sections "Page-by-page section map", "System temp
 
 ## Deferred templates (not built at launch)
 
+Update Dec 22, 2026: copy is now being written for Brand, Video, HubSpot, Website, Higher ed, Transit and Business. Whether they join the launch is waiting on a decision (see `content-alignment.md`). Either way they use `page.html`, so no new template is needed.
+
 Service subpages (/creative/brand, /creative/video, /technology/hubspot, /technology/website) and industry pages (/transit and 10 subpages, /higher-ed, /business) are not carried over at launch. When built, they use `page.html` with the service hero, `case-study-rows`, `portfolio-cards` and `related-insights` filtered by tag. No separate template is planned.
 
 ## Open questions

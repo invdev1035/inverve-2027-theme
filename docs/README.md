@@ -5,6 +5,7 @@ Plans and specs for building the InVerve 2027 site on the HubSpot CMS Boilerplat
 | File | What it covers |
 |---|---|
 | [theme-architecture.md](theme-architecture.md) | How the theme stays on-brand by default and reusable for clients: theme settings, module Styles tab, prebuilt sections |
+| [content-alignment.md](content-alignment.md) | Plan changes from the team's content meetings: featured work per service page, About page order, open decisions |
 | [heading-structure.md](heading-structure.md) | Keyword headings carry the tags; branded statements carry the visual impact. Fields, markup and the draft sections that need keyword lines |
 | [templates.md](templates.md) | Every template, partial and section, mapped to Boilerplate files |
 | [theme-settings.md](theme-settings.md) | Style guide tokens mapped to `fields.json`, `theme.json` and CSS custom properties |

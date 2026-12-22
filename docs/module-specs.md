@@ -12,7 +12,7 @@ See `docs/theme-architecture.md` for how theme settings, module style fields and
 - **Prefix:** `iv-`. Wrapper is `<section class="iv-<slug>" data-iv-module="<slug>" data-module-instance="{{ name }}">`; BEM inside (`iv-<slug>__item`).
 - **IDs:** `{{ name }}-<part>-{{ loop.index }}`.
 - **Headings:** every module with a headline uses the standard heading group in `docs/heading-structure.md`: a keyworded `heading` that carries the tag, a branded `statement` rendered as a paragraph, and tag level (`heading_level`) set separately from visual size (`heading_size`, `statement_size`). Only hero-banner and template heroes output an `h1`.
-- **Headline period:** modules with a display headline get `show_period` (boolean, default true) and append `<span class="iv-period" aria-hidden="true">.</span>`. Editors never type it.
+- **Headline period:** modules append `<span class="iv-period" aria-hidden="true">.</span>`; editors never type it. `show_period` (Auto, On, Off) follows the team's rule: gold period only on H1 and H2 headlines of more than one word, never on other punctuation (see `docs/heading-structure.md`).
 - **Styles tab:** every module that renders a visible panel carries the standard Styles tab from `docs/theme-architecture.md` (surface and colors, corners, typography, spacing, position, motion). Each field inherits the theme setting by default, so the module looks like the InVerve drafts out of the box and can be restyled per instance or re-skinned site-wide for a client.
 - **SEO tab:** modules with structured content get an SEO tab with schema toggles and AEO fields, per `docs/seo-aeo-geo.md`. A new `iv-page-seo` module (no visible output) holds Open Graph, page schema type and freshness fields.
 - **Content defaults:** short neutral placeholders only. InVerve copy lives in prebuilt sections and pages, never in module defaults.
@@ -126,7 +126,9 @@ Skips Hidden rows and the row being viewed. Hides the whole section when nothing
 **Pop-out script (shared by work-grid and portfolio-cards):** card is a real link; plain click fetches the item page, extracts `[data-portfolio-item]`, shows a native `<dialog aria-labelledby>`, `history.pushState`, logs `_hsq.push(['setPath', path]); _hsq.push(['trackPageView'])`. Esc, close button, backdrop and Back close it and return focus. Prev and next step through the visible cards. Full-screen sheet below 600px.
 
 ### case-study-rows (service pages)
-Fields: `table`, `filter_facet` choice (services, capabilities, industry), `filter_value` choice, `show_chips` boolean, `limit`, `heading`. Row: media collage (first 3 Case Media rows), client, title, summary, up to 3 stats, capability chips, read link. Optional `subcards` group repeater (title, text) for the research and plan cards in the Strategy draft.
+Fields: `source` choice (pick, filter), `picks` repeater (max 6) of `row` from either the Case Studies or the Portfolio table, `table`, `filter_facet` choice (services, capabilities, industry), `filter_value` choice, `show_chips` boolean, `limit`, heading group.
+
+Pick mode is the default for service pages, because the team chooses the featured work by hand (Dec 21, 2026) and several picks are portfolio pieces or are tagged to another service. A picked Portfolio row renders the same row layout without stats; a picked row that is not Live is skipped, so future work can be loaded early. Row: media collage (first 3 Case Media rows), client, title, summary, up to 3 stats, capability chips, read link. Optional `subcards` group repeater (title, text) for the research and plan cards in the Strategy draft.
 
 ### next-case-link
 Reads `next_case`; falls back to the next newest Live row. Output: thumbnail, "Next case study" label, title, arrow link. No fields beyond `label` (text, default "Next case study").
