@@ -97,3 +97,21 @@ Not in the template, but every case study needs them:
 - **Card image and hero image or video.**
 
 The template's example confirms that the MSU College of Arts and Letters piece and the "MSU nonprofit leadership program" case study are the same project.
+
+## Proposed layouts (pending the user's approval)
+
+The case study layout mockups (https://claude.ai/artifact/DqXbW6wY2Sfe6WzoiG6T8h, files in `/mnt/project-files/case-study-layouts/`) propose the section order below. Nothing here is in the specs until the user approves.
+
+- Fixed top, from HubDB: hero (client and industry, statement, image, one stat, no award), optional opening line, challenge, goal and solution (each with a headline, main text and optional detail), tactics pills.
+- Marketing: media-mosaic, two-card approach, split-feature video quote, social media-carousel, print media-mosaic, deliverables-summary, results, percentage bars, testimonial.
+- Website: before-after (desktop), before-after (phone frame), store screenshot with platform cards, media-mosaic, deliverables-summary, results, percentage bars, testimonial.
+- Brand: brand system (logo, meaning, colors, type), before-after, media-mosaic, results, percentage bars.
+- Fixed bottom: awards, next-case-link, cta-banner. Timeline stays available but is in no starter.
+
+Changes to the specs if approved:
+1. before-after: add a frame choice (none, phone) to the slider spec.
+2. progress-bars: add an optional marker for a before value or a benchmark. Growth figures over 100% stay in the stats strip.
+3. New `tactics-pills` module reading the row's `tactics`.
+4. New `brand-system` module: logo, letter meanings, swatches and type.
+5. Results: a summary text field above the stats.
+6. Case Studies table: an `opening_line` column, and a headline column each for challenge, goal and solution.
