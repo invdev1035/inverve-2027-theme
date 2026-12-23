@@ -68,16 +68,15 @@ Portfolio-only picks show the work without stats. Any of them can be upgraded to
 
 ## Launch picks (Josh's Priority column, confirmed by the user Dec 23)
 
-19 pieces. The layout for each is a proposal sorted by name; the team confirms.
+19 pieces. The layout for each is a proposal sorted by name, except D2A2 (Marketing, decided by the user Dec 23); the team confirms the rest.
 
 | Proposed as | Pieces |
 |---|---|
 | Case study, Website layout | Mr. Leslie's Cheesecakes website, Michigan Flyer website, National Food Group website |
-| Case study, Brand layout | D2A2, Hytch, Imagine the Avenue, Ladybug Communities, Ionia I-Go, Buckeye Southeast Transit |
-| Case study, Marketing layout | DATA millage, MSU program ads, Cooley recruiting results, CATA "Dear Rider", Indian Trails "Come On, Let's Go!" |
+| Case study, Brand layout | Hytch, Imagine the Avenue, Ladybug Communities, Ionia I-Go, Buckeye Southeast Transit |
+| Case study, Marketing layout | D2A2 (decided by the user Dec 23), DATA millage, MSU program ads, Cooley recruiting results, CATA "Dear Rider", Indian Trails "Come On, Let's Go!" |
 | Short portfolio page, case study later | VMC video, Cooley video, CATA community report, CATA Rosa Parks tribute, The Rapid customer support |
 
-- D2A2: its draft tells a long story (brand, launch, social, events, ongoing growth), so the Marketing layout may fit better than Brand. Ask the team.
 - Nine of the 14 proposed case studies had only a portfolio row; they now have Draft Case Studies rows too.
 
 Questions for Josh:
