@@ -23,7 +23,8 @@ Work through it in order. Every HubSpot change happens in the Demo portal (26601
 
 ## 3. Content
 
-- [ ] 17 case studies drafted from the 2027 template; Cooley reviews its case before publishing (results as percentages only)
+- [ ] Launch case study pages built from the three starter layouts, with their Case Studies rows Live (set: TODO, Josh's sitemap column). DATA and D2A2 first, as the most complete. Cooley reviews its case before publishing (results as percentages only)
+- [ ] Work that isn't a case study yet: launches as short portfolio pages or waits (TODO: team answer)
 - [ ] Mr. Leslie's: no costs, hours or rates
 - [ ] WYWH 10% foot traffic marked anecdotal or left out
 - [ ] No rider names anywhere

@@ -25,7 +25,7 @@ Sources: module inventory doc (sections "Page-by-page section map", "System temp
 |---|---|---|---|---|---|
 | `templates/home.html` | Boilerplate | Page, drag and drop | / | hero-banner (home) | Draft_Home |
 | `templates/page.html` | New (Boilerplate has none by this name; start from `about.html`) | Page, drag and drop | /strategy, /creative, /technology, /about, /contact, /portfolio/, /careers, /privacy-policy, /terms-of-use, /cookie-policy, /accessibility | none | Draft_Strategy, Creative, Technology, About, Contact, Work |
-| `templates/case-study.html` | New | HubDB dynamic page, Case Studies table | /case-studies/{slug} | Whole page is data driven; sections render only when their columns or child rows have data | Five case study drafts |
+| `templates/case-study.html` | New | Page, drag and drop (decided Dec 23, 2026; replaces the Dec 18 HubDB dynamic page plan) | /case-studies/{slug}, one page per case study | Editors add, remove and move modules per page. The fixed parts (hero with the hero stat, challenge, goal and solution) read the Case Studies row whose `page_url` matches the page, so those facts are typed once in HubDB. The template prints CreativeWork and Review schema from the same row. New pages start from one of three sections below | Five case study drafts; final section order from the case study layouts mockup (TODO) |
 | `templates/portfolio-item.html` | New | HubDB dynamic page, Portfolio table | /portfolio/{slug} (20 at launch, 67 total) | Content inside `[data-portfolio-item]` is what the pop-out loads | None; layout in the inventory doc |
 | `templates/team-profile.html` | New | HubDB dynamic page, Team table | /about/team/{slug} | Content inside `[data-team-profile]` is what the pop-out loads | Team profiles mockup |
 | `templates/job-posting.html` | New | HubDB dynamic page, Jobs table | /careers/{slug} | Sticky apply card, application form | Careers mockup |
@@ -56,6 +56,7 @@ Sources: module inventory doc (sections "Page-by-page section map", "System temp
 | `sections/content-band.html` | New | Surface and padding wrapper: `light`, `muted` (mist), `tint` (teal tint), `dark` (ink) |
 | `sections/cta-band.html` | New | Full-width callout wrapper for page-level CTAs other than the global banner |
 | `sections/iv-*.html` | New | One prebuilt section per draft band (for example home hero, work bento, results bars, service process, case study rows, team grid, careers listing), with InVerve copy and settings, saved as reusable starters for client sites |
+| `sections/iv-case-marketing.html`, `sections/iv-case-website.html`, `sections/iv-case-brand.html` | New (Dec 23, 2026) | Three starter layouts for case study pages: Marketing (heavy storytelling, most modules; DATA and D2A2 are the models), Website (before and after) and Brand (less copy, fewer modules). All three open with the same hero and challenge, goal and solution area; awards sit at the bottom, never in the hero. Section order: TODO from the case study layouts mockup thread |
 | Boilerplate `sections/*.html` (call-to-action, cards, hero-banner, multi-column-content, multi-row-content, pricing) | Boilerplate | Keep; they reference Boilerplate modules. Hide pricing from editors. |
 
 ## Service subpages and niche pages (launch, decided Dec 22, 2026)

@@ -1,0 +1,76 @@
+{
+  "name": "awards",
+  "label": "Awards",
+  "useForPages": false,
+  "allowPublicApiAccess": false,
+  "allowChildTables": false,
+  "enableChildTablePages": false,
+  "dynamicMetaTags": {},
+  "columns": [
+    {
+      "id": 1,
+      "name": "name",
+      "label": "Award",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 2,
+      "name": "issuer",
+      "label": "Given by",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 3,
+      "name": "year",
+      "label": "Year",
+      "type": "NUMBER",
+      "options": []
+    },
+    {
+      "id": 4,
+      "name": "category",
+      "label": "Category or entry",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 5,
+      "name": "url",
+      "label": "Award link",
+      "type": "URL",
+      "options": []
+    },
+    {
+      "id": 6,
+      "name": "badge",
+      "label": "Badge image",
+      "type": "IMAGE",
+      "options": []
+    },
+    {
+      "id": 7,
+      "name": "client",
+      "label": "Client",
+      "type": "FOREIGN_ID",
+      "options": [],
+      "foreignTableId": "TODO: id of clients",
+      "foreignColumnId": 1
+    },
+    {
+      "id": 8,
+      "name": "show_on_about",
+      "label": "Show on About",
+      "type": "BOOLEAN",
+      "options": []
+    },
+    {
+      "id": 9,
+      "name": "sort_order",
+      "label": "Sort order",
+      "type": "NUMBER",
+      "options": []
+    }
+  ]
+}

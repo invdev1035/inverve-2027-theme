@@ -6,6 +6,8 @@ Sources: module inventory doc ("Module inventory", "Page-by-page section map", "
 
 ## Shared conventions
 
+- **Case study facts from HubDB (Dec 23, 2026):** case study pages are regular drag-and-drop pages. Modules that show shared facts (hero, case-overview, progress-bars, award-callout, testimonial, next-case-link, team faces) find the page's Case Studies row by matching `page_url` to `request.path`, with an optional `row` (hubdbrow) override. Nothing shown in listings is typed twice.
+
 See `docs/theme-architecture.md` for how theme settings, module style fields and prebuilt sections fit together.
 
 - **Files:** `src/modules/<slug>.module/` with `meta.json`, `fields.json`, `module.html`, `module.css`, `module.js` (only when interactive).
@@ -67,11 +69,11 @@ Fields: the standard heading group (`heading`, `heading_level`, `heading_size`, 
 | `ticker` | text repeater | Service marquee; pause button required |
 | `breadcrumb` | boolean | Uses the breadcrumbs partial |
 | `surface` | choice: light, muted, dark | Service variant |
-| `stat_source` | choice: none, manual, hubdb | Case variant: hubdb reads up to 3 Case Stats rows with `highlight` checked |
+| `stat_source` | choice: none, manual, hubdb | Case variant: hubdb reads the Case Stats row marked Hero stat on this page's Case Studies row. No award badge in the case hero (team decision, Dec 23, 2026); awards go in `award-callout` at the bottom |
 | `stats` | group repeater (max 3): `value`, `label` | Manual stat card |
 | `definition` | richtext | About "definition" block in the simple variant |
 
-In `case-study.html` the hero reads the row directly; the module's fields are the fallback for drag-and-drop one-offs.
+On a case study page the case variant finds its Case Studies row by matching `page_url` to `request.path` and reads client, title, headline, hero image or video and the hero stat from it. The module's own fields are the fallback, and an optional `row` field (hubdbrow) overrides the match.
 
 ### split-feature (new options)
 Adds `media_type` choice: image, video, stat_card, video_quote. Stat card: `stat_value`, `stat_label`, `stat_note`. Video quote: `video`, `quote` richtext, `name`, `title` (no rider names). Keeps `flip` and a `mobile_media_first` boolean.
@@ -131,7 +133,7 @@ Fields: `source` choice (pick, filter), `picks` repeater (max 6) of `row` from e
 Pick mode is the default for service pages, because the team chooses the featured work by hand (Dec 21, 2026) and several picks are portfolio pieces or are tagged to another service. A picked Portfolio row renders the same row layout without stats; a picked row that is not Live is skipped, so future work can be loaded early. Row: media collage (first 3 Case Media rows), client, title, summary, up to 3 stats, capability chips, read link. Optional `subcards` group repeater (title, text) for the research and plan cards in the Strategy draft.
 
 ### next-case-link
-Reads `next_case`; falls back to the next newest Live row. Output: thumbnail, "Next case study" label, title, arrow link. No fields beyond `label` (text, default "Next case study").
+Finds this page's Case Studies row by `page_url`, reads `next_case` and links to that row's `page_url`; falls back to the next newest Live row with a page. Output: thumbnail, "Next case study" label, title, arrow link. No fields beyond `label` (text, default "Next case study").
 
 ### results-bars (Home)
 | Field | Type | Notes |
@@ -153,14 +155,23 @@ Fields: `source` choice (manual, case_media), `section` choice (Case Media secti
 ### media-carousel
 Fields: same sources as media-mosaic. Native scroll-snap, counter "02 / 07" in a live region, dots and prev/next buttons (44px). Auto-advance every 3 seconds per the foundations doc, paused on hover, focus and reduced motion, with a visible pause button (WCAG 2.2.2).
 
-### before-after (Mr. Leslie's)
-Fields: `pairs` group repeater: `label` (Desktop, Phone), `before` image, `after` image. Reads Case Media rows with section Before and After when on the case template. Static side by side with "Before" and "After" captions (no drag slider in the draft).
+### before-after (interactive slider; Website and Brand case studies)
+Requested by the user Dec 23, 2026. Fields: `pairs` group repeater: `label` (for example Desktop, Phone, Logo), `before` image, `after` image, `before_alt`, `after_alt`; `start_position` number (default 50); `orientation` choice (vertical divider default). Both images in one frame with a draggable divider. The handle is a native `<input type="range">` with an accessible name ("Compare before and after"), so arrow keys, Home and End work and screen readers announce the value; 44px handle; visible focus ring. Both images keep their alt text and a "Before" and "After" caption, so nothing depends on dragging. Without JS, or with reduced motion, it shows the two images side by side. Multiple instances per page; state is scoped to the module id.
 
 ### timeline (Mr. Leslie's)
-Fields: `source` (manual, milestones), `items` group repeater: `date_label`, `title`, `body`. Ordered list (`<ol>`), horizontal at 900px and up, vertical below.
+Fields: `source` (manual; the Milestones table was dropped Dec 23, 2026 because case study pages hold their own content), `items` group repeater: `date_label`, `title`, `body`. Ordered list (`<ol>`), horizontal at 900px and up, vertical below.
 
 ### deliverables-summary
-Fields: `source` (manual, deliverables), `groups` group repeater: `name`, `items` repeater (`item`, `count`). Three columns plus the dark "On the ground" card, which is the group named On the ground.
+Fields: `source` (manual; the Deliverables table was dropped Dec 23, 2026), `groups` group repeater: `name`, `items` repeater (`item`, `count`). Three columns plus the dark "On the ground" card, which is the group named On the ground.
+
+### case-overview (every case study)
+The main feature area that every case study shares (team decision, Dec 23, 2026). Reads `challenge`, `goal` and `solution` from this page's Case Studies row (matched by `page_url`); optional `row` override (hubdbrow). Labels default to "The challenge", "The goal" and "The solution" as the keyword h2 or h3 lines, per the heading group convention. Three columns at 900px and up, stacked below. Can be moved on the page but not removed from the starter layouts.
+
+### progress-bars (case studies and elsewhere)
+Requested by the user Dec 23, 2026, to show progress through a project. Fields: `source` choice (manual, case_stats), `bars` group repeater: `label`, `value` (number, 0 to 100), `before_value` (optional), `display` (text, for example "46%"), `source_note`; heading group; `animate` boolean. HubDB source reads this page's Case Stats rows whose unit is %. Each bar is text first (label and value as visible text) with the bar as decoration (`aria-hidden`), so the number never depends on the graphic. Bars fill once when scrolled into view; reduced motion shows them filled. Cooley: percentages only. TODO: confirm the visual with the case study layouts mockup.
+
+### award-callout (bottom of case study pages)
+Team decision, Dec 23, 2026: awards appear near the end of the story, never in the hero, so heroes stay consistent and the link off-site comes after the content. Reads the `awards` rows linked to this page's Case Studies row: award, given by, year, category, optional badge (only with permission). Each award links to its `url` on the issuer's site, with the issuer named in the link text and an external link indicator. Hidden when the row has no awards. The About page awards section reads the same table (`show_on_about`), and the logo-wall awards mode prints Organization `award` from it.
 
 ### team-grid (About)
 | Field | Type | Notes |

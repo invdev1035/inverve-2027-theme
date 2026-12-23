@@ -1,17 +1,54 @@
 {
   "name": "case_studies",
   "label": "Case Studies",
-  "useForPages": true,
+  "useForPages": false,
   "allowPublicApiAccess": false,
   "allowChildTables": false,
   "enableChildTablePages": false,
-  "dynamicMetaTags": {
-    "DESCRIPTION": 32,
-    "FEATURED_IMAGE_URL": 11
-  },
+  "dynamicMetaTags": {},
   "columns": [
     {
       "id": 1,
+      "name": "name",
+      "label": "Title",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 2,
+      "name": "page_url",
+      "label": "Case study page",
+      "type": "URL",
+      "options": []
+    },
+    {
+      "id": 3,
+      "name": "layout",
+      "label": "Layout",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Marketing",
+          "label": "Marketing",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Website",
+          "label": "Website",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Brand",
+          "label": "Brand",
+          "type": "option",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": 4,
       "name": "client",
       "label": "Client",
       "type": "FOREIGN_ID",
@@ -20,21 +57,51 @@
       "foreignColumnId": 1
     },
     {
-      "id": 2,
+      "id": 5,
       "name": "headline",
       "label": "Headline",
       "type": "TEXT",
       "options": []
     },
     {
-      "id": 3,
+      "id": 6,
       "name": "summary",
       "label": "Summary",
       "type": "TEXT",
       "options": []
     },
     {
-      "id": 4,
+      "id": 7,
+      "name": "challenge",
+      "label": "The challenge",
+      "type": "RICHTEXT",
+      "options": []
+    },
+    {
+      "id": 8,
+      "name": "goal",
+      "label": "The goal",
+      "type": "RICHTEXT",
+      "options": []
+    },
+    {
+      "id": 9,
+      "name": "solution",
+      "label": "The solution",
+      "type": "RICHTEXT",
+      "options": []
+    },
+    {
+      "id": 10,
+      "name": "stats",
+      "label": "Stats",
+      "type": "FOREIGN_ID",
+      "options": [],
+      "foreignTableId": "TODO: id of case_stats",
+      "foreignColumnId": 1
+    },
+    {
+      "id": 11,
       "name": "status",
       "label": "Status",
       "type": "SELECT",
@@ -60,7 +127,7 @@
       ]
     },
     {
-      "id": 5,
+      "id": 12,
       "name": "industry",
       "label": "Industry",
       "type": "SELECT",
@@ -86,7 +153,7 @@
       ]
     },
     {
-      "id": 6,
+      "id": 13,
       "name": "services",
       "label": "Services",
       "type": "MULTISELECT",
@@ -112,7 +179,7 @@
       ]
     },
     {
-      "id": 7,
+      "id": 14,
       "name": "capabilities",
       "label": "Capabilities",
       "type": "MULTISELECT",
@@ -192,7 +259,7 @@
       ]
     },
     {
-      "id": 8,
+      "id": 15,
       "name": "main_capability",
       "label": "Main capability",
       "type": "SELECT",
@@ -272,7 +339,7 @@
       ]
     },
     {
-      "id": 9,
+      "id": 16,
       "name": "topics",
       "label": "Topics",
       "type": "MULTISELECT",
@@ -340,7 +407,7 @@
       ]
     },
     {
-      "id": 10,
+      "id": 17,
       "name": "tactics",
       "label": "Tech and tactics",
       "type": "MULTISELECT",
@@ -456,77 +523,24 @@
       ]
     },
     {
-      "id": 11,
+      "id": 18,
       "name": "card_image",
       "label": "Card image",
       "type": "IMAGE",
       "options": []
     },
     {
-      "id": 12,
+      "id": 19,
       "name": "hero_image",
       "label": "Hero image",
       "type": "IMAGE",
       "options": []
     },
     {
-      "id": 13,
+      "id": 20,
       "name": "hero_video",
       "label": "Hero video",
       "type": "VIDEO",
-      "options": []
-    },
-    {
-      "id": 14,
-      "name": "client_wanted",
-      "label": "What the client wanted",
-      "type": "RICHTEXT",
-      "options": []
-    },
-    {
-      "id": 15,
-      "name": "solution",
-      "label": "Our solution",
-      "type": "RICHTEXT",
-      "options": []
-    },
-    {
-      "id": 16,
-      "name": "what_we_did",
-      "label": "What we did",
-      "type": "RICHTEXT",
-      "options": []
-    },
-    {
-      "id": 17,
-      "name": "media",
-      "label": "Creative",
-      "type": "FOREIGN_ID",
-      "options": [],
-      "foreignTableId": "TODO: id of case_media",
-      "foreignColumnId": 1
-    },
-    {
-      "id": 18,
-      "name": "results",
-      "label": "What happened",
-      "type": "RICHTEXT",
-      "options": []
-    },
-    {
-      "id": 19,
-      "name": "stats",
-      "label": "Stats",
-      "type": "FOREIGN_ID",
-      "options": [],
-      "foreignTableId": "TODO: id of case_stats",
-      "foreignColumnId": 1
-    },
-    {
-      "id": 20,
-      "name": "takeaway",
-      "label": "Takeaway",
-      "type": "RICHTEXT",
       "options": []
     },
     {
@@ -540,6 +554,15 @@
     },
     {
       "id": 22,
+      "name": "awards",
+      "label": "Awards",
+      "type": "FOREIGN_ID",
+      "options": [],
+      "foreignTableId": "TODO: id of awards",
+      "foreignColumnId": 1
+    },
+    {
+      "id": 23,
       "name": "team",
       "label": "Team",
       "type": "FOREIGN_ID",
@@ -548,60 +571,42 @@
       "foreignColumnId": 1
     },
     {
-      "id": 23,
-      "name": "deliverables",
-      "label": "Deliverables",
-      "type": "FOREIGN_ID",
-      "options": [],
-      "foreignTableId": "TODO: id of deliverables",
-      "foreignColumnId": 1
-    },
-    {
       "id": 24,
-      "name": "milestones",
-      "label": "Milestones",
-      "type": "FOREIGN_ID",
-      "options": [],
-      "foreignTableId": "TODO: id of milestones",
-      "foreignColumnId": 1
-    },
-    {
-      "id": 25,
       "name": "external_url",
       "label": "Live link",
       "type": "URL",
       "options": []
     },
     {
-      "id": 26,
+      "id": 25,
       "name": "show_on_home",
       "label": "Show on homepage",
       "type": "BOOLEAN",
       "options": []
     },
     {
-      "id": 27,
+      "id": 26,
       "name": "pin_home",
       "label": "Pin to large slot",
       "type": "BOOLEAN",
       "options": []
     },
     {
-      "id": 28,
+      "id": 27,
       "name": "publish_date",
       "label": "Publish date",
       "type": "DATE",
       "options": []
     },
     {
-      "id": 29,
+      "id": 28,
       "name": "sort_order",
       "label": "Sort order",
       "type": "NUMBER",
       "options": []
     },
     {
-      "id": 30,
+      "id": 29,
       "name": "card_color",
       "label": "Card color",
       "type": "SELECT",
@@ -651,20 +656,13 @@
       ]
     },
     {
-      "id": 31,
+      "id": 30,
       "name": "next_case",
       "label": "Next case study",
       "type": "FOREIGN_ID",
       "options": [],
       "foreignTableId": "TODO: id of case_studies",
       "foreignColumnId": 1
-    },
-    {
-      "id": 32,
-      "name": "meta_description",
-      "label": "Meta description",
-      "type": "TEXT",
-      "options": []
     }
   ]
 }

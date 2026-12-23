@@ -1,6 +1,8 @@
 # Portfolio and case studies: separate or one library
 
-Status: open. The team suggested on Dec 23, 2026 that portfolio pieces and case studies become one thing, some shorter than others. The user leans toward keeping them separate, because not every project worth showing is a full case study. On Dec 23 the team also replied that case studies need page-level flexibility (modules that support the format but can be moved), with different shapes for website, brand and marketing case studies, and asked to meet before any case study code. Option D below answers that. The build plan stays on Option A until the user decides. Nothing here changes the tables, templates or redirects yet.
+Status: decided Dec 23, 2026: Option D, case studies as editable pages with HubDB as the index. The build docs, HubDB spec and schemas now follow it. The rest of this page is kept as the record of the options.
+
+Earlier status: open. The team suggested on Dec 23, 2026 that portfolio pieces and case studies become one thing, some shorter than others. The user leans toward keeping them separate, because not every project worth showing is a full case study. On Dec 23 the team also replied that case studies need page-level flexibility (modules that support the format but can be moved), with different shapes for website, brand and marketing case studies, and asked to meet before any case study code. Option D below answers that. The build plan stays on Option A until the user decides. Nothing here changes the tables, templates or redirects yet.
 
 ## The options
 
@@ -16,7 +18,9 @@ Status: open. The team suggested on Dec 23, 2026 that portfolio pieces and case 
 | Structured data | CreativeWork on both; Review on case studies with an approved testimonial | Same, on one template | Same, keyed by type |
 | Redirects | 37 existing /portfolio/{type}/{slug} URLs redirect either way, because the type folder goes away | Same count | Same count |
 
-## Option D. Case studies as editable pages, HubDB as the index
+## Option D. Case studies as editable pages, HubDB as the index (chosen)
+
+What the team settled on Dec 23: three core layouts (Marketing: heavy storytelling and many modules; Website: before and after; Brand: less copy and fewer modules). Every case study keeps the same main feature area (the hero stat plus challenge, goal and solution), held in HubDB. Editors can add, remove and move modules on each page. New modules: an interactive before and after slider, and percentage bars. Awards move out of the hero to a callout at the bottom that links to the award site. Still open: Josh's sitemap column marking the launch case studies, and whether other work launches as short portfolio pages.
 
 Case studies become regular HubSpot pages that editors arrange with movable modules, starting from three layouts (website, brand, marketing). HubDB keeps one row per case study as the index that feeds the Work page, homepage tiles, service page rows, related work and team profiles. Short portfolio pieces stay as HubDB dynamic pages.
 

@@ -59,8 +59,15 @@ Portfolio-only picks show the work without stats. Any of them can be upgraded to
 - Transit is reached from the homepage.
 - Careers at /careers; legal pages split out.
 
+## Decided Dec 23 (team meeting)
+
+- Case studies stay separate from portfolio pieces. They are drag-and-drop pages built from three layouts (Marketing, Website, Brand), with the hero stat, challenge, goal and solution held in HubDB so they stay consistent and feed other pages. See `work-library.md` option D.
+- New modules: before and after slider (Website and Brand) and percentage bars.
+- Awards appear at the bottom of a case study, linking to the award site, never in the hero.
+- DATA and D2A2 are the most complete concepts to build from.
+
 ## Still open
 
-- Portfolio and case studies: separate (current plan) or one library. Options in `work-library.md`.
+- Launch case studies: Josh marked them in a new sitemap column (file not received yet). Whether the rest launch as short portfolio pages is with the team.
 
 - Whether the niche pages get FAQs. The Dec 22 reason for a Transit FAQ (absorbing the 10 subpages) no longer applies, because the subpages stay. See docs/sitemap-review.md.

@@ -12,12 +12,11 @@ Every `foreignTableId` is `TODO: id of <table>` until the target table exists in
 | 03 | Testimonials (`testimonials`) | No | 8 |
 | 04 | Case Media (`case_media`) | No | 10 |
 | 05 | Case Stats (`case_stats`) | No | 8 |
-| 06 | Deliverables (`deliverables`) | No | 4 |
-| 07 | Milestones (`milestones`) | No | 4 |
-| 08 | Case Studies (`case_studies`) | /case-studies/ | 34 |
-| 09 | Portfolio (`portfolio`) | /portfolio/ | 27 |
-| 10 | Services (`services`) | No | 9 |
-| 11 | Jobs (`jobs`) | /careers/ | 17 |
+| 06 | Awards (`awards`) | No | 9 |
+| 07 | Case Studies (`case_studies`) | No | 30 |
+| 08 | Portfolio (`portfolio`) | /portfolio/ | 27 |
+| 09 | Services (`services`) | No | 9 |
+| 10 | Jobs (`jobs`) | /careers/ | 17 |
 
 ## 01. Clients (`clients`)
 
@@ -52,7 +51,7 @@ Dynamic pages: /about/team/
 | `linkedin_url` | LinkedIn | URL | Profile URL | No | Social link, Person sameAs |
 | `other_profile_url` | Other profile | URL | e.g. Behance or Instagram | No | Social link, Person sameAs |
 | `booking_url` | Booking link | URL | HubSpot meetings link | No | “Book a meeting” button |
-| `featured_case_study` | Featured case study | FOREIGN_ID | → case_studies (one) | No | The pop-out’s featured card; else the newest Live case study that lists the person |
+| `featured_case_study` | Featured case study | FOREIGN_ID | → case_studies (one) | No | The pop-out’s featured card, linking to its page; else the newest Live case study that lists the person |
 | `blog_author_slug` | Blog author slug | TEXT | Must match the HubSpot blog author | No | Pulls the 2 latest Insights posts |
 | `featured_post_1` | Featured post 1 | URL | Optional override | No | Replaces the latest post |
 | `featured_post_2` | Featured post 2 | URL | Optional override | No | Replaces the second latest post |
@@ -107,60 +106,51 @@ Dynamic pages: off
 | `highlight` | Hero stat | BOOLEAN | Up to 3 per case study | No | Hero glass card, card overlay |
 | `sort_order` | Sort order | NUMBER |  | No | Grid order |
 
-## 06. Deliverables (`deliverables`)
+## 06. Awards (`awards`)
 
 Dynamic pages: off
 
 | Column | Label | Type | Options or rules | Required | Feeds |
 |---|---|---|---|---|---|
-| `group_name` | Group | SELECT | Strategy, Digital, Print and broadcast, On the ground | Yes | Column in “Everything we made” |
-| `item` | Item | TEXT | e.g. “Facebook and Instagram ads” | Yes | List item |
-| `count` | Count | NUMBER | Optional | No | Number beside the item |
-| `sort_order` | Sort order | NUMBER |  | No | Order within a group |
+| `name` | Award | TEXT | e.g. “Gold ADDY” | Yes | Award callout, About awards section |
+| `issuer` | Given by | TEXT | e.g. “American Advertising Federation” | Yes | Award callout, Organization award schema |
+| `year` | Year | NUMBER | Four digits | Yes | Award callout, sorting |
+| `category` | Category or entry | TEXT | e.g. “Recruitment video” | No | Award callout detail |
+| `url` | Award link | URL | The award or results page on the issuer’s site | No | Off-site link at the bottom of the case study |
+| `badge` | Badge image | IMAGE | Only with permission to use the mark | No | Award callout, About awards section |
+| `client` | Client | FOREIGN_ID | → clients | No | About page grouping |
+| `show_on_about` | Show on About | BOOLEAN |  | No | About awards section |
+| `sort_order` | Sort order | NUMBER |  | No | Order in lists |
 
-## 07. Milestones (`milestones`)
+## 07. Case Studies (`case_studies`)
 
 Dynamic pages: off
 
 | Column | Label | Type | Options or rules | Required | Feeds |
 |---|---|---|---|---|---|
-| `date_label` | Date label | TEXT | e.g. “Fall 2025” | Yes | Timeline marker |
-| `title` | Title | TEXT |  | Yes | Step heading |
-| `body` | Text | TEXT | Up to 160 characters | No | Step body |
-| `sort_order` | Sort order | NUMBER |  | Yes | Order on the line |
-
-## 08. Case Studies (`case_studies`)
-
-Dynamic pages: /case-studies/
-
-| Column | Label | Type | Options or rules | Required | Feeds |
-|---|---|---|---|---|---|
-| `hs_name` | Title | built-in | Client name first, e.g. “Michigan Flyer social and search ads” | Yes | Browser title, cards, breadcrumbs |
-| `hs_path` | Slug | built-in | Lowercase, hyphens. Fill only when approved | When Live | URL /case-studies/{slug} |
+| `name` | Title | TEXT | Client name first, e.g. “Michigan Flyer social and search ads” | Yes | Cards, breadcrumbs, schema name |
+| `page_url` | Case study page | URL | The published page, e.g. /case-studies/data-millage-campaign | When Live | Card links; modules on that page find this row by matching it |
+| `layout` | Layout | SELECT | Marketing, Website, Brand | Yes | Which starter layout the page was built from; Work page filter |
 | `client` | Client | FOREIGN_ID | → clients | Yes | Hero kicker (the word “Client” never shows), client filter |
-| `headline` | Headline | TEXT | Up to 70 characters; no end punctuation, the module adds the period | No | Page h1; falls back to Title |
+| `headline` | Headline | TEXT | Up to 70 characters; no end punctuation, the module adds the period | No | Hero statement; falls back to Title |
 | `summary` | Summary | TEXT | Up to 200 characters | Yes | Cards, homepage tile hover, service page rows |
-| `status` | Status | SELECT | Draft, In review, Live | Yes | Modules list Live rows only |
+| `challenge` | The challenge | RICHTEXT | 2 to 4 sentences | Yes | Main feature area on the page; same on every case study |
+| `goal` | The goal | RICHTEXT | 1 to 2 sentences | Yes | Main feature area on the page |
+| `solution` | The solution | RICHTEXT | 1 to 3 sentences | Yes | Main feature area on the page |
+| `stats` | Stats | FOREIGN_ID | → case_stats (many) | Yes, at least 1 | Hero stat (the row marked Hero stat), percentage bars, results grid, card overlay |
+| `status` | Status | SELECT | Draft, In review, Live | Yes | Listings show Live rows with a page only |
 | `industry` | Industry | SELECT | Transit, Higher ed, Business | Yes | Industry filters; tag only (the word “Industry” never shows) |
 | `services` | Services | MULTISELECT | Strategy, Creative, Technology | Yes, 1 to 3 | Service page rows |
 | `capabilities` | Capabilities | MULTISELECT | Campaigns, Branding, Websites, Video, Paid media, Social media, Email and newsletters, Content and SEO, HubSpot, Print and collateral, Vehicle wraps, Recruitment | Yes, 1 to 3 | Chips, capability filters |
 | `main_capability` | Main capability | SELECT | Campaigns, Branding, Websites, Video, Paid media, Social media, Email and newsletters, Content and SEO, HubSpot, Print and collateral, Vehicle wraps, Recruitment | Yes | Card chip order, service derived from it |
 | `topics` | Topics | MULTISELECT | SEO and AEO, Content, Design, Strategy, Websites, HubSpot, Paid media, Branding, Transit, Higher ed | No, up to 2 | Related Insights posts |
-| `tactics` | Tech and tactics | MULTISELECT | Keyword research, Weekly optimization, Ad creative testing, A/B testing, Audience targeting, Landing page, Retargeting, Email automation, HubSpot workflows, Analytics and reporting, Video production, Photography, Copywriting, Media buying, Social listening, Influencer outreach, Community outreach, Print production | No, up to 6 | Word bubbles under “What we did” |
+| `tactics` | Tech and tactics | MULTISELECT | Keyword research, Weekly optimization, Ad creative testing, A/B testing, Audience targeting, Landing page, Retargeting, Email automation, HubSpot workflows, Analytics and reporting, Video production, Photography, Copywriting, Media buying, Social listening, Influencer outreach, Community outreach, Print production | No, up to 6 | Word bubbles on the page |
 | `card_image` | Card image | IMAGE | Set a focal point; crops to every tile size | Yes | Cards, homepage bento, share image |
 | `hero_image` | Hero image | IMAGE | At least 2400px wide | Yes | Case study hero |
 | `hero_video` | Hero video | VIDEO | Optional | No | Replaces the hero image when set |
-| `client_wanted` | What the client wanted | RICHTEXT | 2 to 4 sentences | Yes | Top of page, first column |
-| `solution` | Our solution | RICHTEXT | 1 to 3 sentences | Yes | Top of page, second column |
-| `what_we_did` | What we did | RICHTEXT | 1 to 2 short paragraphs | Yes | Top of page, below the columns |
-| `media` | Creative | FOREIGN_ID | → case_media (many) | Yes | Middle of page: galleries, carousels, before/after |
-| `results` | What happened | RICHTEXT | Real, approved numbers only | Yes | Bottom of page |
-| `stats` | Stats | FOREIGN_ID | → case_stats (many) | No | Hero stat card, results grid, stats graph |
-| `takeaway` | Takeaway | RICHTEXT | 1 to 2 sentences | No | Closing line after results |
-| `testimonial` | Testimonial | FOREIGN_ID | → testimonials (one) | No | Bottom of page; hidden when empty |
+| `testimonial` | Testimonial | FOREIGN_ID | → testimonials (one) | No | Quote on the page and elsewhere; hidden when empty |
+| `awards` | Awards | FOREIGN_ID | → awards (many) | No | Award callout at the bottom of the page, never in the hero |
 | `team` | Team | FOREIGN_ID | → team_members (many) | No | “Who worked on this” faces; the person’s profile lists this case study |
-| `deliverables` | Deliverables | FOREIGN_ID | → deliverables (many) | No | “Everything we made” |
-| `milestones` | Milestones | FOREIGN_ID | → milestones (many) | No | Timeline section |
 | `external_url` | Live link | URL | Optional | No | “Visit the site” link |
 | `show_on_home` | Show on homepage | BOOLEAN |  | No | work-bento |
 | `pin_home` | Pin to large slot | BOOLEAN | One row at a time | No | work-bento large tile |
@@ -168,9 +158,8 @@ Dynamic pages: /case-studies/
 | `sort_order` | Sort order | NUMBER | Lower shows first | No | Manual order in lists |
 | `card_color` | Card color | SELECT | Deep teal, Teal, Aqua, Chartreuse, Mist, Teal tint, Purple | No | Tile hover panel |
 | `next_case` | Next case study | FOREIGN_ID | → case_studies (one) | No | next-case-link; falls back to the next newest |
-| `meta_description` | Meta description | TEXT | Up to 155 characters | Yes | Search snippet (dynamic meta tag) |
 
-## 09. Portfolio (`portfolio`)
+## 08. Portfolio (`portfolio`)
 
 Dynamic pages: /portfolio/
 
@@ -187,7 +176,7 @@ Dynamic pages: /portfolio/
 | `capabilities` | Capabilities | MULTISELECT | Campaigns, Branding, Websites, Video, Paid media, Social media, Email and newsletters, Content and SEO, HubSpot, Print and collateral, Vehicle wraps, Recruitment | Yes, 1 to 3 | Wall chips, capability filters |
 | `main_capability` | Main capability | SELECT | Campaigns, Branding, Websites, Video, Paid media, Social media, Email and newsletters, Content and SEO, HubSpot, Print and collateral, Vehicle wraps, Recruitment | Yes | Card chip order, service derived from it |
 | `topics` | Topics | MULTISELECT | SEO and AEO, Content, Design, Strategy, Websites, HubSpot, Paid media, Branding, Transit, Higher ed | No, up to 2 | Related Insights posts |
-| `case_study` | Case study | FOREIGN_ID | → case_studies (one) | No | Card opens the case study instead of the pop-out |
+| `case_study` | Case study | FOREIGN_ID | → case_studies (one) | No | Card opens the case study page (its page_url) instead of the pop-out |
 | `team` | Team | FOREIGN_ID | → team_members (many) | No | The person’s profile lists this piece |
 | `card_image` | Card image | IMAGE | Set a focal point | Yes | Cards, wall tiles, share image |
 | `hero_image` | Hero image | IMAGE | Optional; falls back to card image | No | Pop-out and item page top |
@@ -204,7 +193,7 @@ Dynamic pages: /portfolio/
 | `legacy_url` | Old URL | URL | Current site address | No | 301 redirect map; not shown |
 | `meta_description` | Meta description | TEXT | Up to 155 characters | Yes | Search snippet (dynamic meta tag) |
 
-## 10. Services (`services`)
+## 09. Services (`services`)
 
 Dynamic pages: off
 
@@ -220,7 +209,7 @@ Dynamic pages: off
 | `sort_order` | Sort order | NUMBER | Lower shows first | No | Order in rows and filters |
 | `status` | Status | SELECT | Draft, Live | Yes | Only Live rows render |
 
-## 11. Jobs (`jobs`)
+## 10. Jobs (`jobs`)
 
 Dynamic pages: /careers/
 
