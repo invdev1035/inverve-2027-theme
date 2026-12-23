@@ -18,7 +18,7 @@ Reconciles the build plan with the content meetings of Dec 21 and Dec 22, 2026 (
 | Page | Featured | Row in the data | Status |
 |---|---|---|---|
 | Strategy | D2A2 | Case study "D2A2 branding" | Ready. Tagged Creative only, so pick mode is needed to show it on Strategy |
-| Strategy | MSU College of Arts and Letters | Case study "MSU nonprofit leadership program branding and ads" | TODO: confirm this is the same project; rename if so |
+| Strategy | MSU College of Arts and Letters | Case study "MSU nonprofit leadership program branding and ads" | Confirmed the same project by the team template example (Dec 23). Rename the row to name the College of Arts and Letters program |
 | Strategy | Independent Bank | Portfolio "Independent Bank account acquisition" (/portfolio/independent-bank-ad-campaign) | Portfolio only, no case study. Moved to Launch |
 | Creative | CATA Rydz | Portfolio "CATA RYDZ launch" (/portfolio/cata-rydz-launch) | Portfolio only. Moved to Launch |
 | Creative | National Food Group website | Portfolio "National Food Group website" | Portfolio only, already Launch |

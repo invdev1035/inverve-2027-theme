@@ -1,7 +1,8 @@
 # HubDB tables
 
 Generated from `hubdb/spec.py`. Edit the spec, then rerun `python3 hubdb/render_md.py > docs/hubdb-tables.md`.
-Schema JSON for the HubDB API is in `hubdb/schemas/`, numbered in creation order.
+Schema JSON for the HubDB API is in `hubdb/schemas/`, numbered in creation order; rebuild it with `python3 hubdb/build_schemas.py`.
+Case studies are regular drag-and-drop pages (decided Dec 23, 2026). The Case Studies table is their index: modules on a case study page find their row by matching `page_url` to the page path.
 Two foreign keys point forward or to their own table: Team `featured_case_study` and Case Studies `next_case`. Create those tables without the column, then add it once Case Studies exists.
 Every `foreignTableId` is `TODO: id of <table>` until the target table exists in the portal.
 
@@ -132,19 +133,19 @@ Dynamic pages: off
 | `page_url` | Case study page | URL | The published page, e.g. /case-studies/data-millage-campaign | When Live | Card links; modules on that page find this row by matching it |
 | `layout` | Layout | SELECT | Marketing, Website, Brand | Yes | Which starter layout the page was built from; Work page filter |
 | `client` | Client | FOREIGN_ID | → clients | Yes | Hero kicker (the word “Client” never shows), client filter |
-| `headline` | Headline | TEXT | Up to 70 characters; no end punctuation, the module adds the period | No | Hero statement; falls back to Title |
+| `headline` | Headline | TEXT | Up to 70 characters; no end punctuation, the module adds the period. Not in the team template: write one per case study | Yes | Hero statement under the keyword line; falls back to Title |
 | `summary` | Summary | TEXT | Up to 200 characters | Yes | Cards, homepage tile hover, service page rows |
 | `challenge` | The challenge | RICHTEXT | 2 to 4 sentences | Yes | Main feature area on the page; same on every case study |
 | `goal` | The goal | RICHTEXT | 1 to 2 sentences | Yes | Main feature area on the page |
 | `solution` | The solution | RICHTEXT | 1 to 3 sentences | Yes | Main feature area on the page |
-| `stats` | Stats | FOREIGN_ID | → case_stats (many) | Yes, at least 1 | Hero stat (the row marked Hero stat), percentage bars, results grid, card overlay |
+| `stats` | Stats | FOREIGN_ID | → case_stats (many) | Yes, at least 1 | Hero stat (the row marked Hero stat; not in the team template, so pick one per case study), “Graph of stats”, percentage bars, card overlay |
 | `status` | Status | SELECT | Draft, In review, Live | Yes | Listings show Live rows with a page only |
 | `industry` | Industry | SELECT | Transit, Higher ed, Business | Yes | Industry filters; tag only (the word “Industry” never shows) |
 | `services` | Services | MULTISELECT | Strategy, Creative, Technology | Yes, 1 to 3 | Service page rows |
 | `capabilities` | Capabilities | MULTISELECT | Campaigns, Branding, Websites, Video, Paid media, Social media, Email and newsletters, Content and SEO, HubSpot, Print and collateral, Vehicle wraps, Recruitment | Yes, 1 to 3 | Chips, capability filters |
 | `main_capability` | Main capability | SELECT | Campaigns, Branding, Websites, Video, Paid media, Social media, Email and newsletters, Content and SEO, HubSpot, Print and collateral, Vehicle wraps, Recruitment | Yes | Card chip order, service derived from it |
 | `topics` | Topics | MULTISELECT | SEO and AEO, Content, Design, Strategy, Websites, HubSpot, Paid media, Branding, Transit, Higher ed | No, up to 2 | Related Insights posts |
-| `tactics` | Tech and tactics | MULTISELECT | Keyword research, Weekly optimization, Ad creative testing, A/B testing, Audience targeting, Landing page, Retargeting, Email automation, HubSpot workflows, Analytics and reporting, Video production, Photography, Copywriting, Media buying, Social listening, Influencer outreach, Community outreach, Print production | No, up to 6 | Word bubbles on the page |
+| `tactics` | Tech and tactics | MULTISELECT | Keyword research, Weekly optimization, Ad creative testing, A/B testing, Audience targeting, Landing page, Retargeting, Email automation, HubSpot workflows, Analytics and reporting, Video production, Photography, Copywriting, Media buying, Social listening, Influencer outreach, Community outreach, Print production | No, up to 6 | “Tech & Tactics Used” word pills under the solution (team template) |
 | `card_image` | Card image | IMAGE | Set a focal point; crops to every tile size | Yes | Cards, homepage bento, share image |
 | `hero_image` | Hero image | IMAGE | At least 2400px wide | Yes | Case study hero |
 | `hero_video` | Hero video | VIDEO | Optional | No | Replaces the hero image when set |

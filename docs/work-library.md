@@ -69,3 +69,31 @@ A merged import file and table schema were drafted on Dec 23 and kept outside th
 - B: the single prefix, and whether to keep the sitemap slugs (`d2a2-brand`) or the Dec 18 pattern (`d2a2-transit-branding`).
 - C: the label on each project, whether the two types share one prefix, and the same slug question.
 - D: approval to reverse the Dec 18 dynamic page decision for case studies, the three starter layouts (after the team's meeting and Josh's draft), and who sets a case study's index row to Live.
+
+## The team's content template (Case Study Template 2027, received Dec 23, 2026)
+
+Section names and where each lives:
+
+| Template section | Where it lives | Required |
+|---|---|---|
+| Client (label not shown) | HubDB `client` | Yes |
+| Industry (label not shown) | HubDB `industry` | Yes |
+| The Challenge | HubDB `challenge`, in case-overview | Yes |
+| The Goal | HubDB `goal`, in case-overview | Yes |
+| The Solution | HubDB `solution`, in case-overview | Yes |
+| Tech & Tactics Used (word pills, not a list) | HubDB `tactics` | Optional |
+| The Creative | Page modules: media-mosaic, media-carousel, before-after, video | Optional, varies by layout |
+| The Results, plus a closing paragraph | Page: rich text module | Optional at launch |
+| Awards (badge if applicable) | HubDB Awards rows, in award-callout at the bottom | Optional |
+| Graph of stats | HubDB Case Stats rows, in progress-bars or the stats graph | Optional |
+| Testimonial | HubDB `testimonial`, in the testimonial module | Optional |
+
+Order on the page, per the template notes: most copy at the top, the creative in the middle, then the results, awards, stats graph and testimonial at the bottom.
+
+Not in the template, but every case study needs them:
+- **Headline:** the large statement at the top of the page (HubDB `headline`, up to 70 characters).
+- **Hero stat:** one Case Stats row marked Hero stat, shown in the hero.
+- **Layout:** Marketing, Website or Brand.
+- **Card image and hero image or video.**
+
+The template's example confirms that the MSU College of Arts and Letters piece and the "MSU nonprofit leadership program" case study are the same project.
