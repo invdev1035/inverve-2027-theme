@@ -47,10 +47,12 @@ Behavior: active page bold with lime underline (`aria-current="page"`). Below 90
 | `social` | group, repeater (max 4): `network` choice (Facebook, Instagram, YouTube, X, TikTok), `url` url | No LinkedIn option (client request) |
 | `address` | richtext | TODO: confirm address text |
 | `phone`, `email` | text | `tel:` and `mailto:` links |
-| `legal_links` | group, repeater: `label`, `link` | Privacy policy, Accessibility |
+| `link_columns` | group repeater (max 3): `title`, `links` group repeater (`label`, `link`) | Decided Dec 23, 2026: an Industries column (Transit, Higher ed, Business) and Careers. Footer is the main route to these pages besides the homepage |
+| `legal_links` | group, repeater: `label`, `link` | Decided Dec 23, 2026: Privacy policy, Terms of use, Accessibility. The cookie policy is linked from the privacy policy and the banner |
+| `cookie_settings_label` | text | Default "Cookie settings". Renders a `<button>` that reopens the HubSpot cookie banner (`_hsp.push(['showBanner'])`); hidden when the banner is off. Untested until portal access |
 | `copyright_name` | text | Year is `{{ local_dt|format_datetime('yyyy') }}` |
 
-Open question: the scaffold spec plans link columns and a newsletter slot; the drafts have neither. Plan follows the drafts.
+The drafts have no link columns; the user asked for them on Dec 23, 2026. No newsletter slot.
 
 ### cta-banner (global, placed in base.html)
 Fields: the standard heading group (`heading`, `heading_level`, `heading_size`, `statement`, `statement_size`, `statement_position`, `show_period`), `body` richtext, `button` group (label, link). Dark panel with the diagonal teal split, 32px radius. Headline size matches the hero (`--iv-fs-h2-lg`).
@@ -64,7 +66,7 @@ Fields: the standard heading group (`heading`, `heading_level`, `heading_size`, 
 | `show_period` | boolean | |
 | `lead` | richtext | |
 | `buttons` | group repeater (max 2): `label`, `link`, `style` (primary, secondary) | |
-| `media` | group: `type` (image, video), `image`, `video` (video field), `poster` image | Home and case variants |
+| `media` | group: `type` (image, video), `image`, `video` (video field), `poster` image | Home, service and case variants (service media slot added Dec 23, 2026, from the HubSpot page layout the user approved for the service subpages) |
 | `pillars` | group repeater (max 3): `title`, `text` | Home: Strategists, Creatives, Geeks |
 | `ticker` | text repeater | Service marquee; pause button required |
 | `breadcrumb` | boolean | Uses the breadcrumbs partial |
@@ -130,7 +132,7 @@ Skips Hidden rows and the row being viewed. Hides the whole section when nothing
 ### case-study-rows (service pages)
 Fields: `source` choice (pick, filter), `picks` repeater (max 6) of `row` from either the Case Studies or the Portfolio table, `table`, `filter_facet` choice (services, capabilities, industry), `filter_value` choice, `show_chips` boolean, `limit`, heading group.
 
-Pick mode is the default for service pages, because the team chooses the featured work by hand (Dec 21, 2026) and several picks are portfolio pieces or are tagged to another service. A picked Portfolio row renders the same row layout without stats; a picked row that is not Live is skipped, so future work can be loaded early. Row: media collage (first 3 Case Media rows), client, title, summary, up to 3 stats, capability chips, read link. Optional `subcards` group repeater (title, text) for the research and plan cards in the Strategy draft.
+Pick mode is the default for service pages, because the team chooses the featured work by hand (Dec 21, 2026) and several picks are portfolio pieces or are tagged to another service. A picked Portfolio row renders the same row layout without stats; a picked row that is not Live is skipped, so future work can be loaded early. Row: media collage (first 3 Case Media rows), client, title, summary, up to 3 stats, capability chips, read link. Optional `subcards` group repeater (title, text) for the research and plan cards in the Strategy draft. Each pick has an optional `media_override` choice (row images, compact timeline) so a row can show the compact rising timeline instead of photos (HubSpot page layout, Dec 23, 2026).
 
 ### next-case-link
 Finds this page's Case Studies row by `page_url`, reads `next_case` and links to that row's `page_url`; falls back to the next newest Live row with a page. Output: thumbnail, "Next case study" label, title, arrow link. No fields beyond `label` (text, default "Next case study").
@@ -159,7 +161,9 @@ Fields: same sources as media-mosaic. Native scroll-snap, counter "02 / 07" in a
 Requested by the user Dec 23, 2026. Fields: `pairs` group repeater: `label` (for example Desktop, Phone, Logo), `before` image, `after` image, `before_alt`, `after_alt`; `start_position` number (default 50); `orientation` choice (vertical divider default). Both images in one frame with a draggable divider. The handle is a native `<input type="range">` with an accessible name ("Compare before and after"), so arrow keys, Home and End work and screen readers announce the value; 44px handle; visible focus ring. Both images keep their alt text and a "Before" and "After" caption, so nothing depends on dragging. Without JS, or with reduced motion, it shows the two images side by side. Multiple instances per page; state is scoped to the module id.
 
 ### timeline (Mr. Leslie's)
-Fields: `source` (manual; the Milestones table was dropped Dec 23, 2026 because case study pages hold their own content), `items` group repeater: `date_label`, `title`, `body`. Ordered list (`<ol>`), horizontal at 900px and up, vertical below.
+Fields: `source` (manual; the Milestones table was dropped Dec 23, 2026 because case study pages hold their own content), `variant` choice (dated, rising), `items` group repeater: `date_label`, `title`, `body`, `you_get` (rising only). Ordered list (`<ol>`), horizontal at 900px and up, vertical below.
+
+**Rising variant** (process timeline on the service subpages, approved for now Dec 23, 2026): 3 to 5 steps, each with a title, body and "You get" line. Plays once when scrolled into view, then responds to hover or tap. At 1000px and below it becomes a vertical line that fills on scroll. All text is visible at all times; reduced motion shows the finished state. A `size` choice (full, compact) gives the smaller version used as a case study visual in case-study-rows.
 
 ### deliverables-summary
 Fields: `source` (manual; the Deliverables table was dropped Dec 23, 2026), `groups` group repeater: `name`, `items` repeater (`item`, `count`). Three columns plus the dark "On the ground" card, which is the group named On the ground.

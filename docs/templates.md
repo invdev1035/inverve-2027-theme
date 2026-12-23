@@ -63,7 +63,7 @@ Sources: module inventory doc (sections "Page-by-page section map", "System temp
 
 Brand (/creative/brand), Video (/creative/video), HubSpot (/technology/hubspot), Website (/technology/website), Transit (/transit), Higher ed (/higher-ed) and Business (/business) join the launch. None has a mockup. All use `page.html` with existing modules, so no new template is needed:
 
-- Service subpages: hero-banner (service variant) → rich-text-block → case-study-rows (pick mode) → portfolio-cards filtered by the page's Capability tag → related-insights → cta-banner. No FAQ for now (content meeting, Dec 22).
+- Service subpages (HubSpot page mockup layout, approved for now for Brand, Video, HubSpot and Website on Dec 23, 2026): hero-banner (service variant with media) → feature-grid (2 columns) → feature-grid (rules style, 3 columns) → timeline (rising variant) → case-study-rows (pick mode) → split-feature (stat card) → portfolio-cards (pick mode) → related-insights → cta-banner. No FAQ for now (content meeting, Dec 22).
 - Niche pages: the same order, filtered by Industry tag. No FAQ is planned for now; see the sitemap review for the open question.
 - Transit subpages (decided Dec 22, 2026: the core /transit page keeps its 10 subpages at their current URLs): `page.html` in the service subpage order, with portfolio-cards filtered by Industry = Transit plus the matching Capability, and a breadcrumb Home / Transit / page. Whether they are rebuilt at launch is an open question.
 

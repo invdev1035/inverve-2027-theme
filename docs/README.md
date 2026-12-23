@@ -20,3 +20,5 @@ Plans and specs for building the InVerve 2027 site on the HubSpot CMS Boilerplat
 
 Related design references (outside the repo): module inventory, style guide, HubDB architecture, team profiles, careers, system templates and responsive review mockups, all linked from the gaps doc.
 - `sitemap-review.md`: December sitemap checked against the plan; transit subpages decision; questions for the team
+
+**Build in the repo first (user, Dec 23, 2026).** HubSpot portal access comes later. Anything these docs say needs a Demo portal check is untested until then.
