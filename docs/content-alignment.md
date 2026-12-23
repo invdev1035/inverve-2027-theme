@@ -66,6 +66,24 @@ Portfolio-only picks show the work without stats. Any of them can be upgraded to
 - Awards appear at the bottom of a case study, linking to the award site, never in the hero.
 - DATA and D2A2 are the most complete concepts to build from.
 
+## Launch picks (Josh's Priority column, confirmed by the user Dec 23)
+
+19 pieces. The layout for each is a proposal sorted by name; the team confirms.
+
+| Proposed as | Pieces |
+|---|---|
+| Case study, Website layout | Mr. Leslie's Cheesecakes website, Michigan Flyer website, National Food Group website |
+| Case study, Brand layout | D2A2, Hytch, Imagine the Avenue, Ladybug Communities, Ionia I-Go, Buckeye Southeast Transit |
+| Case study, Marketing layout | DATA millage, MSU program ads, Cooley recruiting results, CATA "Dear Rider", Indian Trails "Come On, Let's Go!" |
+| Short portfolio page, case study later | VMC video, Cooley video, CATA community report, CATA Rosa Parks tribute, The Rapid customer support |
+
+- D2A2: its draft tells a long story (brand, launch, social, events, ongoing growth), so the Marketing layout may fit better than Brand. Ask the team.
+- Nine of the 14 proposed case studies had only a portfolio row; they now have Draft Case Studies rows too.
+
+Questions for Josh:
+- Independent Bank, CATA RYDZ and Cooley website are featured service page picks but not in his column. Launch them?
+- Momentum Health (featured on Technology) and Wish You Were Here (has a mockup) aren't in the sitemap. Add them?
+
 ## Still open
 
 - Launch case studies: Josh marked them in a new sitemap column (file not received yet). Whether the rest launch as short portfolio pages is with the team.

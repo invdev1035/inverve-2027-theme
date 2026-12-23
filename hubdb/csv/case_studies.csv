@@ -1,18 +1,27 @@
-name,page_url,layout,client_name (link after import),status,industry,services,capabilities,main_capability,tactics
-D2A2 branding,,,D2A2,Draft,Transit,Creative,"Branding,Vehicle wraps",Branding,
-Cooley Law School meet and greet campaigns,,,Cooley Law School,Draft,Higher ed,Strategy,"Campaigns,Paid media",Campaigns,
-DATA millage campaign,,,DATA,Draft,Transit,Strategy,Campaigns,Campaigns,
-Mr. Leslie’s Cheesecakes website,,,Mr. Leslie’s Cheesecakes,Draft,Business,Technology,"Websites,HubSpot",Websites,
-Wish You Were Here,,,Wish You Were Here,Draft,Business,Creative,"Branding,Print and collateral",Branding,
-Indian Trails blog strategy,,,Indian Trails,Draft,Transit,Strategy,Content and SEO,Content and SEO,
-The Rapid HubSpot work,,,The Rapid,Draft,Transit,Technology,HubSpot,HubSpot,
-"Metro videos, community awareness and millage",,,Metro,Draft,Transit,"Strategy,Creative","Campaigns,Video",Campaigns,
-Wellness Institute of Michigan content creation,,,Wellness Institute of Michigan,Draft,Business,"Strategy,Technology","Content and SEO,Email and newsletters",Content and SEO,
-CATA Rosa Parks tribute,,,CATA,Draft,Transit,Strategy,Campaigns,Campaigns,
-Talsma recliner ad campaign,,,Talsma Furniture,Draft,Business,Strategy,"Campaigns,Paid media",Campaigns,
-Michigan Flyer social and search ads,,,Michigan Flyer,Draft,Transit,"Strategy,Creative","Paid media,Social media",Paid media,
-Indian Trails Let’s Go! Rewards branding and launch,,,Indian Trails,Draft,Transit,"Strategy,Creative","Branding,Campaigns",Branding,
-MSU nonprofit leadership program branding and ads,,,MSU,Draft,Higher ed,"Strategy,Creative","Paid media,Branding",Paid media,"Keyword research,Weekly optimization,Ad creative testing"
-Indian Trails influencer campaigns,,,Indian Trails,Draft,Transit,"Strategy,Creative","Social media,Campaigns",Social media,
-Michigan Flyer newsletter redesign,,,Michigan Flyer,Draft,Transit,Technology,Email and newsletters,Email and newsletters,
-CATA CMAQ and EV,,,CATA,Draft,Transit,Strategy,Campaigns,Campaigns,
+name,page_url,layout,client_name (link after import),status,industry,services,capabilities,main_capability,tactics,launch_plan
+D2A2 branding,,Brand,D2A2,Draft,Transit,Creative,"Branding,Vehicle wraps",Branding,,Launch (Josh's Priority); layout proposed
+Cooley Law School meet and greet campaigns,,Marketing,Cooley Law School,Draft,Higher ed,Strategy,"Campaigns,Paid media",Campaigns,,Launch (Josh's Priority); layout proposed
+DATA millage campaign,,Marketing,DATA,Draft,Transit,Strategy,Campaigns,Campaigns,,Launch (Josh's Priority); layout proposed
+Mr. Leslie’s Cheesecakes website,,Website,Mr. Leslie’s Cheesecakes,Draft,Business,Technology,"Websites,HubSpot",Websites,,Launch (Josh's Priority); layout proposed
+Wish You Were Here,,,Wish You Were Here,Draft,Business,Creative,"Branding,Print and collateral",Branding,,Not in the sitemap: question for Josh
+Indian Trails blog strategy,,,Indian Trails,Draft,Transit,Strategy,Content and SEO,Content and SEO,,After launch
+The Rapid HubSpot work,,,The Rapid,Draft,Transit,Technology,HubSpot,HubSpot,,Launch as a short portfolio page (proposed); case study later
+"Metro videos, community awareness and millage",,,Metro,Draft,Transit,"Strategy,Creative","Campaigns,Video",Campaigns,,After launch
+Wellness Institute of Michigan content creation,,,Wellness Institute of Michigan,Draft,Business,"Strategy,Technology","Content and SEO,Email and newsletters",Content and SEO,,After launch
+CATA Rosa Parks tribute,,,CATA,Draft,Transit,Strategy,Campaigns,Campaigns,,Launch as a short portfolio page (proposed); case study later
+Talsma recliner ad campaign,,,Talsma Furniture,Draft,Business,Strategy,"Campaigns,Paid media",Campaigns,,After launch
+Michigan Flyer social and search ads,,,Michigan Flyer,Draft,Transit,"Strategy,Creative","Paid media,Social media",Paid media,,After launch
+Indian Trails Let’s Go! Rewards branding and launch,,,Indian Trails,Draft,Transit,"Strategy,Creative","Branding,Campaigns",Branding,,After launch
+MSU nonprofit leadership program branding and ads,,Marketing,MSU,Draft,Higher ed,"Strategy,Creative","Paid media,Branding",Paid media,"Keyword research,Weekly optimization,Ad creative testing",Launch (Josh's Priority); layout proposed
+Indian Trails influencer campaigns,,,Indian Trails,Draft,Transit,"Strategy,Creative","Social media,Campaigns",Social media,,After launch
+Michigan Flyer newsletter redesign,,,Michigan Flyer,Draft,Transit,Technology,Email and newsletters,Email and newsletters,,After launch
+CATA CMAQ and EV,,,CATA,Draft,Transit,Strategy,Campaigns,Campaigns,,After launch
+CATA “Dear Rider” campaign,,Marketing,CATA,Draft,Transit,Strategy,Campaigns,Campaigns,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
+Hytch branding,,Brand,Hytch,Draft,Transit,Creative,Branding,Branding,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
+Michigan Flyer website,,Website,Michigan Flyer,Draft,Transit,Technology,Websites,Websites,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
+"Indian Trails “Come On, Let’s Go!”",,Marketing,Indian Trails,Draft,Transit,Strategy,Campaigns,Campaigns,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
+Imagine the Avenue branding,,Brand,Imagine the Avenue,Draft,Business,Creative,Branding,Branding,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
+Ladybug Communities branding,,Brand,Ladybug Communities,Draft,Business,Creative,Branding,Branding,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
+Ionia I-Go branding,,Brand,Ionia I-Go,Draft,Transit,Creative,Branding,Branding,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
+Buckeye Southeast Transit branding,,Brand,Buckeye Southeast Transit,Draft,Transit,Creative,Branding,Branding,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
+National Food Group website,,Website,National Food Group,Draft,Business,Technology,Websites,Websites,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
