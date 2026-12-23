@@ -53,6 +53,14 @@ Portfolio-only picks show the work without stats. Any of them can be upgraded to
 - The gold period goes on the large branded statement, never on the eyebrow keyword line. The team will check the structure and style against the mockups.
 - Brand, Video, HubSpot, Website and Business join the launch, along with Transit and Higher ed.
 
+## Decided Dec 23 (team answers)
+
+- All pages get new copy, including the 10 transit subpages (Gina and Angie).
+- Transit is reached from the homepage.
+- Careers at /careers; legal pages split out.
+
 ## Still open
+
+- Portfolio and case studies: separate (current plan) or one library. Options in `work-library.md`.
 
 - Whether the niche pages get FAQs. The Dec 22 reason for a Transit FAQ (absorbing the 10 subpages) no longer applies, because the subpages stay. See docs/sitemap-review.md.

@@ -1,5 +1,14 @@
 # Sitemap review, Dec 22, 2026
 
+## Team answers, Dec 23, 2026
+
+- All pages get new copy, including the transit subpages. Gina and Angie are writing it now.
+- Transit is reached from the homepage.
+- The team suggested making portfolio pieces and case studies one thing, some shorter than others. Not settled: the user leans toward keeping them separate. Options are compared in `work-library.md`; the plan stays two tables until the user decides.
+- Careers moves to /careers.
+- The legal pages are split out. Open: which of them the footer links to.
+
+
 ## Summary
 
 The sitemap file shared on Dec 22 is identical to the December sitemap the plan was already built from: same pages, same flags, same formatting (checked cell by cell and by file hash). Nothing in the sheet itself is new. What has changed is the decisions made since Dec 18, so this review compares the sitemap with those decisions, the mockups and the build docs.

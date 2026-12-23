@@ -24,7 +24,7 @@ Sources: module inventory doc (sections "Page-by-page section map", "System temp
 | File | Status | Type | Used by (launch pages) | Locked sections | Mockup |
 |---|---|---|---|---|---|
 | `templates/home.html` | Boilerplate | Page, drag and drop | / | hero-banner (home) | Draft_Home |
-| `templates/page.html` | New (Boilerplate has none by this name; start from `about.html`) | Page, drag and drop | /strategy, /creative, /technology, /about, /contact, /portfolio/, /careers, /privacy-policy, /accessibility | none | Draft_Strategy, Creative, Technology, About, Contact, Work |
+| `templates/page.html` | New (Boilerplate has none by this name; start from `about.html`) | Page, drag and drop | /strategy, /creative, /technology, /about, /contact, /portfolio/, /careers, /privacy-policy, /terms-of-use, /cookie-policy, /accessibility | none | Draft_Strategy, Creative, Technology, About, Contact, Work |
 | `templates/case-study.html` | New | HubDB dynamic page, Case Studies table | /case-studies/{slug} | Whole page is data driven; sections render only when their columns or child rows have data | Five case study drafts |
 | `templates/portfolio-item.html` | New | HubDB dynamic page, Portfolio table | /portfolio/{slug} (20 at launch, 67 total) | Content inside `[data-portfolio-item]` is what the pop-out loads | None; layout in the inventory doc |
 | `templates/team-profile.html` | New | HubDB dynamic page, Team table | /about/team/{slug} | Content inside `[data-team-profile]` is what the pop-out loads | Team profiles mockup |

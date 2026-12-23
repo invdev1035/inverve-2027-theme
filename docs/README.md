@@ -13,6 +13,7 @@ Plans and specs for building the InVerve 2027 site on the HubSpot CMS Boilerplat
 | [hubdb-tables.md](hubdb-tables.md) | All 11 HubDB tables and their columns (generated from `hubdb/spec.py`) |
 | [seo-aeo-geo.md](seo-aeo-geo.md) | Schema toggles, Open Graph and AEO/GEO fields editors can set in modules and theme settings |
 | [structured-data.md](structured-data.md) | JSON-LD per page type |
+| [work-library.md](work-library.md) | Portfolio and case studies: separate tables (current plan) or one library, compared option by option |
 | [pages-without-mockups.md](pages-without-mockups.md) | Privacy, accessibility, author, tag, closed role and portfolio item pages |
 | [launch-checklist.md](launch-checklist.md) | Build, content, QA, go-live and post-launch steps |
 | [../redirects/](../redirects/README.md) | 301 map from the December sitemap |
