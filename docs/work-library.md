@@ -115,3 +115,5 @@ Changes to the specs if approved:
 4. New `brand-system` module: logo, letter meanings, swatches and type.
 5. Results: a summary text field above the stats.
 6. Case Studies table: an `opening_line` column, and a headline column each for challenge, goal and solution.
+7. Update Dec 23 (D2A2 moved to Marketing by the user): the Marketing layout gets an optional timeline after the results and may use the before and after slider. The Brand example is now Buckeye Southeast Transit (the mockup thread's pick, not confirmed), with the same sections.
+8. hero-banner (case variant): an optional mobile image for screens 1180px and narrower, and an option to turn the dark overlay off.
