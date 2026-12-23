@@ -1,6 +1,6 @@
 # Portfolio and case studies: separate or one library
 
-Status: open. The team suggested on Dec 23, 2026 that portfolio pieces and case studies become one thing, some shorter than others. The user leans toward keeping them separate, because not every project worth showing is a full case study. The build plan stays on Option A until the user decides. Nothing here changes the tables, templates or redirects yet.
+Status: open. The team suggested on Dec 23, 2026 that portfolio pieces and case studies become one thing, some shorter than others. The user leans toward keeping them separate, because not every project worth showing is a full case study. On Dec 23 the team also replied that case studies need page-level flexibility (modules that support the format but can be moved), with different shapes for website, brand and marketing case studies, and asked to meet before any case study code. Option D below answers that. The build plan stays on Option A until the user decides. Nothing here changes the tables, templates or redirects yet.
 
 ## The options
 
@@ -15,6 +15,37 @@ Status: open. The team suggested on Dec 23, 2026 that portfolio pieces and case 
 | Work page | One wall with both kinds of tile | One wall, plus a "Full stories" filter | One wall, plus a "Case studies" filter |
 | Structured data | CreativeWork on both; Review on case studies with an approved testimonial | Same, on one template | Same, keyed by type |
 | Redirects | 37 existing /portfolio/{type}/{slug} URLs redirect either way, because the type folder goes away | Same count | Same count |
+
+## Option D. Case studies as editable pages, HubDB as the index
+
+Case studies become regular HubSpot pages that editors arrange with movable modules, starting from three layouts (website, brand, marketing). HubDB keeps one row per case study as the index that feeds the Work page, homepage tiles, service page rows, related work and team profiles. Short portfolio pieces stay as HubDB dynamic pages.
+
+### Checks
+
+| Question | Answer | Source |
+|---|---|---|
+| Can a HubDB dynamic page vary its module order per row? | No. A dynamic page is one page in the editor, so modules placed in its drag-and-drop area are the same for every row. The only per-row variation is template logic reading a column, for example a `layout` column picking one of three fixed section orders. That gives three shapes but no moving of modules per case study, which is what the team asked for | HubSpot community thread on drag and drop with HubDB; the dynamic pages overview says nothing about per-row module placement |
+| Can a module on a regular page read its facts from a chosen HubDB row? | Yes. The `hubdbrow` module field lets an editor pick a row and fetch chosen columns. A module can also find the row itself by matching a `page_url` column to the current page's path, so the editor picks nothing and nothing is typed twice | HubSpot module and theme fields reference (HubDB Row field) |
+| Does the address change? | No. Regular pages can sit at /case-studies/{slug}, the address decided Dec 18 | |
+
+### What changes
+
+| Area | Change |
+|---|---|
+| Templates | `case-study.html` becomes a regular page template with a drag-and-drop area, plus three starter layouts saved as sections: website, brand and marketing. `portfolio-item.html` stays a dynamic page |
+| Modules | The case study modules (case hero, stats strip, challenge and solution, media mosaic, results, testimonial, deliverables, timeline, next case) read the index row by page path and fall back to their own fields. Galleries and creative sections become normal module content on the page |
+| HubDB | The `case_studies` table keeps the facts that other pages reuse: title, client, summary, card image, tags, stats, testimonial, team, status and a new `page_url` column. Dynamic pages are turned off for it. The long story fields (what the client wanted, solution, results) move to the page. Case Media, Deliverables and Milestones are no longer needed for case studies |
+| Cards and listings | Unchanged. Cards link to `page_url` instead of a dynamic page path |
+| Schema markup | The page template looks up the index row by path and prints CreativeWork, and Review where there is an approved testimonial, the same as before |
+| Team profiles | Unchanged. The `team` column on the index row still lists who worked on what |
+| Publishing | Two steps: publish the page, then set its index row to Live. A Live row with no published page would link to a missing page, so the listing modules skip rows with an empty `page_url` |
+
+### What doesn't hold up, or is lost
+
+- It reverses the Dec 18 decision that case studies are HubDB dynamic pages, so that adding a row publishes a case study. The user would need to approve that change.
+- The page and its index row can drift apart. Pulling the facts from the row by path keeps the shared facts in one place. The story text lives only on the page, so it is never typed twice.
+- Starter layouts are copies. Changing a layout later updates new case studies only, not the ones already built.
+- Nothing is lost for portfolio pieces.
 
 ## Optional sections, in every option
 
@@ -33,3 +64,4 @@ A merged import file and table schema were drafted on Dec 23 and kept outside th
 - A: nothing new. The Dec 18 decisions stand (/case-studies/{slug}, /portfolio/{slug}).
 - B: the single prefix, and whether to keep the sitemap slugs (`d2a2-brand`) or the Dec 18 pattern (`d2a2-transit-branding`).
 - C: the label on each project, whether the two types share one prefix, and the same slug question.
+- D: approval to reverse the Dec 18 dynamic page decision for case studies, the three starter layouts (after the team's meeting and Josh's draft), and who sets a case study's index row to Live.
