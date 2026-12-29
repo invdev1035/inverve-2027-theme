@@ -147,6 +147,30 @@
           "label": "Millage",
           "type": "option",
           "order": 10
+        },
+        {
+          "name": "Social media",
+          "label": "Social media",
+          "type": "option",
+          "order": 11
+        },
+        {
+          "name": "Email",
+          "label": "Email",
+          "type": "option",
+          "order": 12
+        },
+        {
+          "name": "Culture",
+          "label": "Culture",
+          "type": "option",
+          "order": 13
+        },
+        {
+          "name": "Video",
+          "label": "Video",
+          "type": "option",
+          "order": 14
         }
       ]
     },
