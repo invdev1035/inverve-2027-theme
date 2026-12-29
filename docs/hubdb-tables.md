@@ -44,7 +44,7 @@ Dynamic pages: /about/team/
 | `photo` | Photo | IMAGE | Square crop, alt text = name | Yes | Card, profile, author box |
 | `short_bio` | Card line | TEXT | Up to 120 characters | Yes | Card text and meta description |
 | `bio` | Full bio | RICHTEXT | 80 to 150 words, third person | Yes | Profile and pop-out |
-| `expertise` | Expertise | MULTISELECT | SEO and AEO, Content, Design, Strategy, Websites, HubSpot, Paid media, Branding, Transit, Higher ed | No, up to 4 | “Writes about” chips, Person knowsAbout |
+| `expertise` | Expertise | MULTISELECT | SEO and AEO, Content, Design, Strategy, Websites, HubSpot, Paid media, Branding, Transit, Higher ed, Millage | No, up to 4 | “Writes about” chips, Person knowsAbout |
 | `industries` | Industries | MULTISELECT | Transit, Higher ed, Business | No | Industry chips, filters |
 | `certifications` | Certifications | TEXT | e.g. HubSpot certifications, comma separated | No | Profile credentials line |
 | `linkedin_url` | LinkedIn | URL | Profile URL | No | Social link, Person sameAs |
@@ -104,9 +104,9 @@ Dynamic pages: off
 | `type_of_work` | Type of work | SELECT | Marketing, Website, Brand | Yes | Matches the template the page was built from; work-grid filter. Behind the scenes: never printed on cards |
 | `industry` | SEO tag: industry | SELECT | Transit, Higher ed, Business | Yes | work-grid and portfolio-cards filters (the word “Industry” never shows) |
 | `services` | SEO tag: services | MULTISELECT | Strategy, Creative, Technology | Yes, 1 to 3 | Service page rows (case-study-rows), portfolio-cards filter |
-| `capabilities` | SEO tag: capabilities | MULTISELECT | Campaigns, Branding, Websites, Video, Paid media, Social media, Email and newsletters, Content and SEO, HubSpot, Print and collateral, Vehicle wraps, Recruitment | Yes, 1 to 3 | work-grid chips, portfolio-cards |
+| `capabilities` | SEO tag: capabilities | MULTISELECT | Campaigns, Branding, Websites, Video, Paid media, Social media, Email and newsletters, Content and SEO, HubSpot, Print and collateral, Vehicle wraps, Recruitment, Millage campaigns | Yes, 1 to 3 | work-grid chips, portfolio-cards |
 | `featured` | Use in dynamic modules | BOOLEAN | The team decides per piece (user, Dec 29, 2026). Off keeps the page live but out of modules that update on their own | No | work-bento and any module set to show featured pieces |
-| `hide_from` | Hide from these modules | MULTISELECT | Homepage tiles, Service page rows, Related work, Work listing, Next case study | No | Empty = can show everywhere. A checked module type never shows the piece, even when hand-picked (user, Dec 29, 2026). Homepage tiles = work-bento, Service page rows = case-study-rows, Related work = portfolio-cards, Work listing = work-grid, Next case study = next-case-link |
+| `hide_from` | Hide from these modules | MULTISELECT | Homepage tiles, Service page rows, Related case studies, Case studies listing, Next case study | No | Empty = can show everywhere. A checked module type never shows the piece, even when hand-picked (user, Dec 29, 2026). Homepage tiles = work-bento, Service page rows = case-study-rows, Related case studies = portfolio-cards, Case studies listing = work-grid, Next case study = next-case-link |
 | `page_url` | Full case study page | URL | Technical: the published page, e.g. /case-studies/data-millage-campaign. Cards hide until it is set | When live | Makes the whole card one link; never printed on the card or on the case study page |
 
 ## 06. Services (`services`)
@@ -121,7 +121,7 @@ Dynamic pages: off
 | `summary` | Summary | TEXT | Up to 160 characters | Yes | Cross-sell card text |
 | `card_image` | Card image | IMAGE | Set a focal point | No | Cross-sell card |
 | `card_color` | Card color | SELECT | Deep teal, Teal, Aqua, Chartreuse, Mist, Teal tint, Purple | No | Cross-sell card panel |
-| `capabilities` | Capabilities | MULTISELECT | Campaigns, Branding, Websites, Video, Paid media, Social media, Email and newsletters, Content and SEO, HubSpot, Print and collateral, Vehicle wraps, Recruitment | Yes | Capability chips under the service; filter groups |
+| `capabilities` | Capabilities | MULTISELECT | Campaigns, Branding, Websites, Video, Paid media, Social media, Email and newsletters, Content and SEO, HubSpot, Print and collateral, Vehicle wraps, Recruitment, Millage campaigns | Yes | Capability chips under the service; filter groups |
 | `sort_order` | Sort order | NUMBER | Lower shows first | No | Order in rows and filters |
 | `status` | Status | SELECT | Draft, Live | Yes | Only Live rows render |
 

@@ -204,6 +204,12 @@
           "label": "Recruitment",
           "type": "option",
           "order": 11
+        },
+        {
+          "name": "Millage campaigns",
+          "label": "Millage campaigns",
+          "type": "option",
+          "order": 12
         }
       ]
     },
@@ -233,14 +239,14 @@
           "order": 1
         },
         {
-          "name": "Related work",
-          "label": "Related work",
+          "name": "Related case studies",
+          "label": "Related case studies",
           "type": "option",
           "order": 2
         },
         {
-          "name": "Work listing",
-          "label": "Work listing",
+          "name": "Case studies listing",
+          "label": "Case studies listing",
           "type": "option",
           "order": 3
         },

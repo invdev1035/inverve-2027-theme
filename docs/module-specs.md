@@ -21,6 +21,9 @@ See `docs/theme-architecture.md` for how theme settings, module style fields and
 - **Motion:** all animation sits behind `@media (prefers-reduced-motion: no-preference)`.
 - **HubDB:** table IDs come from a `hubdbtable` field (default `TODO: <table> table id`), never a hard-coded number. Every query filters live rows (Case Studies: `page_url` set; Testimonials: `approved`; Jobs: `status=Open`) and guards empty results by hiding the section.
 - **Tags:** filter fields use choice fields whose options match the HubDB option names in `hubdb/spec.py`.
+- **Naming (user, Dec 29, 2026):** visitors never see the word "Work" as a page or menu name. The nav item, breadcrumb, page title and every "See all" link say "Case studies" and point to /case-studies/. The blog is "Insights" everywhere. Module slugs such as `work-bento` and `work-grid` stay as code names only; editor labels read "Case study tiles" and "Case studies listing".
+- **Hover content (user, Dec 29, 2026):** anything that appears on hover must be marked so people know something will happen, and must be reachable without a mouse. Each module with hover-revealed content shows a visible cue at rest (a plus or arrow icon in a 44px circle, or a "Hover or tap for details" line for groups), opens the same content on `:focus-visible` / `:focus-within`, and on `hover: none` devices shows the content at all times or behind a real `<button aria-expanded>`. The cue icon is `aria-hidden`; the content itself is in the DOM, not loaded on hover. Applies to work-bento tiles, feature-grid hover cards, tabbed-showcase, team-grid cards and any later module with a hover state.
+- **Contrast (approved by the user Dec 29, 2026):** use only the approved pairs in `docs/theme-settings.md` section 5. The changes are itemized there.
 
 Field type names follow HubSpot module field types.
 
@@ -107,7 +110,7 @@ Adds: topic filter chips (blog tags from the dictionary), search, `featured_post
 ## Part B. New custom modules
 
 **Dec 29, 2026 changes (user).** Portfolio pieces and case studies are one element. Every piece is a Case Studies row and a page at `/case-studies/{slug}`; the Portfolio table is retired (see `docs/hubdb-tables.md`). Where a module below still says Portfolio, read Case Studies. Rules for every module that lists work:
-- Show only rows with a `page_url` (there is no status column; an empty `page_url` means the page isn't live). Dynamic (filter or automatic) modules also need `featured` on, so the team decides which pieces rotate in. Hand-picked rows ignore `featured`. Every listing module also skips rows whose `hide_from` includes its type (Homepage tiles = work-bento, Service page rows = case-study-rows, Related work = portfolio-cards, Work listing = work-grid, Next case study = next-case-link), hand-picked or not (user, Dec 29, 2026). Big stat: cards show `hero_stat` and `hero_stat_label` when set and hide the stat line when empty.
+- Show only rows with a `page_url` (there is no status column; an empty `page_url` means the page isn't live). Dynamic (filter or automatic) modules also need `featured` on, so the team decides which pieces rotate in. Hand-picked rows ignore `featured`. Every listing module also skips rows whose `hide_from` includes its type (Homepage tiles = work-bento, Service page rows = case-study-rows, Related case studies = portfolio-cards, Case studies listing = work-grid, Next case study = next-case-link), hand-picked or not (user, Dec 29, 2026). Big stat: cards show `hero_stat` and `hero_stat_label` when set and hide the stat line when empty.
 - At launch, featured spots use only the 23 launch pieces (the Launch list in the sitemap and redirect log; `launch_priority` is no longer a HubDB column): the 19 marked in the sitemap Priority column plus the four feature picks the user kept Dec 29, 2026 (Independent Bank, CATA Rydz, Cooley Law School website, Momentum Health).
 - Links to a case study (results-bars, testimonial cards, case-study-rows, next-case-link) stay hidden until the row is Live with a page.
 - Cards read the row's featured image, eyebrow, heading, blurb and big stat. Tags and `page_url` stay behind the scenes on every dynamic module (user, Dec 29, 2026): tags only pick, filter and sort pieces (filter controls such as work-grid's capability chips are controls, not labels on cards), and neither the tags nor the address is printed on a card.
@@ -126,7 +129,7 @@ Launch rule: Live launch picks only. An empty slot takes the next Live pick; wit
 
 Query: `featured=true` and `page_url` set, newest row first (`hs_id` desc; TODO: confirm the built-in sort in the portal), limit 7, or hand-picked rows in the order the editor sets. The first row takes the large tile. Tile shows featured image, eyebrow (client line), big stat (`hero_stat`) and its label (`hero_stat_label`), as in the homepage mockup; the stat line hides when empty. Rows with Homepage tiles in `hide_from` are skipped; the hover panel shows the blurb, in a module color field (`card_color` column retired Dec 29, 2026); on `hover: none` the panel text shows all the time. Each tile is one link.
 
-### work-grid (Work hub)
+### work-grid (Case studies page, /case-studies/)
 Fields: `table` (Case Studies), `heading`, capability filter chips (auto from options; filter controls only, cards never print tags), `industry_filter` boolean, `page_size` number. Uses `partials/portfolio-card.html`. Layout per the foundations doc: 12-column wall, Large 8, Tall 4, Standard 4; JS two-column masonry at 1000px and below. Filters set URL params (`?capability=video`), results count in a live region. Cards link straight to the case study page (no pop-out, Dec 29, 2026).
 
 ### portfolio-cards
@@ -265,6 +268,12 @@ Team decision, Dec 23, 2026: awards appear near the end of the story, never in t
 
 Card links to `/about/team/{slug}`; plain click opens the compact 760px pop-out (same dialog script pattern as portfolio, loading `[data-team-profile]`). Pop-out shows one featured case study in the full dark card (`featured_case_study`, else newest Live case study listing the person).
 
+### author-profile (Insights author page)
+
+Requested by the user Dec 29, 2026: blog authorship connects to the team. On the author view of the blog (/insights/author/{slug}), under the author hero: a link card to the person's full team profile (/about/team/{slug}) and a "Meet the whole team" link to /about/team/, then "Articles by {author}" (the author's posts, newest first) and "Related articles" (posts sharing the author's Topics, excluding their own). Fields: `team_link_label` (default "See {first name}'s full profile"), `team_page_link` (default /about/team/), `by_author_limit` (default 6), `related_limit` (default 3), `related_heading`, `by_author_heading`. Reads the Team row whose `blog_author_slug` matches the author; when there is no row, the profile link hides and "Meet the whole team" stays. Both links are text links with the destination in their name, not "Learn more". Headings follow the h1 (author name) → h2 order.
+
+The team pop-out and the full team profile link back to the author page ("Articles by {first name}") when `blog_author_slug` is set, so the two pages point at each other.
+
 ### author-carousel (Insights)
 Fields: `authors` blog author picker repeater or "all authors with posts", `heading`. Card: photo, name, title, "Writes about". Prev and next buttons, scroll-snap; no auto-advance.
 
@@ -306,4 +315,4 @@ Fields: `table` (Jobs), `heading`, `empty_form` form field (talent network), `em
 2. Touch and keyboard behavior for hover-only content (results-bars, work tiles, team cards).
 3. Results-bars numbers need sources; none can be invented.
 4. Social account URLs, address, hours, main nav menu name, form GUIDs.
-5. Contrast fixes for #8E9C9D text and small white text on #00859B.
+5. Contrast fixes: approved Dec 29, 2026 (itemized in `docs/theme-settings.md` section 5).

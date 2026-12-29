@@ -141,6 +141,12 @@
           "label": "Higher ed",
           "type": "option",
           "order": 9
+        },
+        {
+          "name": "Millage",
+          "label": "Millage",
+          "type": "option",
+          "order": 10
         }
       ]
     },

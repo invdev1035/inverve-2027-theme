@@ -93,13 +93,17 @@ Plan:
 - `theme.json` `responsive_breakpoints.mobile` changes to `@media (max-width: 599px)` so editor mobile overrides line up with the phone layout. TODO: confirm in the Demo portal that HubSpot accepts a value other than 767px and whether more named breakpoints are allowed.
 - Custom properties cannot be used inside media queries, so the breakpoint values are written as literals and listed here as the single reference.
 
-## 5. Contrast flags (not changed, per `CLAUDE.md` section 7)
+## 5. Contrast changes (approved by the user Dec 29, 2026)
 
-| Pair | Ratio | Where | Status |
-|---|---|---|---|
-| #8E9C9D on white | 2.8:1 | Brand marquee names, breadcrumb | Fails AA; awaiting design team |
-| White 13px on #00859B | 4.35:1 | Small labels | Fails AA for small text |
-| #C9C541 on white | 1.8:1 | Never for text on light backgrounds | Rule in the style guide |
+Itemized so the team can see each change against the mockups. Ratios are WCAG 2.1 contrast ratios; AA needs 4.5:1 for normal text and 3:1 for large text (24px, or 19px bold) and interface parts.
+
+| # | In the mockups | Ratio | Changed to | New ratio | Where it shows |
+|---|---|---|---|---|---|
+| 1 | Grey #8E9C9D text on white | 2.84:1 | Muted #69706E (`--iv-muted`) | 5.07:1 on white, 4.55:1 on mist #F2F3F1 | Brand marquee names, breadcrumb, small meta lines |
+| 2 | White small text (13px labels) on bright teal #00859B | 4.35:1 | Teal #006272 behind white labels | 7.02:1 | Small labels and chips; #00859B stays for large text and decoration only |
+| 3 | Chartreuse #C9C541 text on white or light surfaces | 1.82:1 | Never used for text on light backgrounds; text on chartreuse is ink #0A2B30 | Ink on chartreuse 8.24:1 | Headline period and kicker bars stay chartreuse as decoration (`aria-hidden`); Contact pill keeps ink text |
+
+Kept as is (pass AA): body #494D4C on white 8.57:1; teal links #006272 on white 7.02:1 and on mist 6.31:1; #8E9C9D on ink #0A2B30 5.28:1 (dark sections only). TODO at build: recheck every pair with the final colors (launch checklist).
 
 ## 6. Theme metadata (`theme.json`)
 

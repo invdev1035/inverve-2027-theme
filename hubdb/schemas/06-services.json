@@ -188,6 +188,12 @@
           "label": "Recruitment",
           "type": "option",
           "order": 11
+        },
+        {
+          "name": "Millage campaigns",
+          "label": "Millage campaigns",
+          "type": "option",
+          "order": 12
         }
       ]
     },

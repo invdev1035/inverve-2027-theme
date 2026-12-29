@@ -1,8 +1,8 @@
 # Single source for the HubDB architecture: renders doc markdown, API JSON and CSVs.
-CAPS=['Campaigns','Branding','Websites','Video','Paid media','Social media','Email and newsletters','Content and SEO','HubSpot','Print and collateral','Vehicle wraps','Recruitment']
+CAPS=['Campaigns','Branding','Websites','Video','Paid media','Social media','Email and newsletters','Content and SEO','HubSpot','Print and collateral','Vehicle wraps','Recruitment','Millage campaigns']
 SERV=['Strategy','Creative','Technology']
 IND=['Transit','Higher ed','Business']
-TOP=['SEO and AEO','Content','Design','Strategy','Websites','HubSpot','Paid media','Branding','Transit','Higher ed']
+TOP=['SEO and AEO','Content','Design','Strategy','Websites','HubSpot','Paid media','Branding','Transit','Higher ed','Millage']
 TAC=['Keyword research','Weekly optimization','Ad creative testing','A/B testing','Audience targeting','Landing page','Retargeting','Email automation','HubSpot workflows','Analytics and reporting','Video production','Photography','Copywriting','Media buying','Social listening','Influencer outreach','Community outreach','Print production']
 STATUS=['Draft','In review','Live']
 WALL=['Large','Tall','Standard']
@@ -27,7 +27,7 @@ T['case_studies']=dict(label='Case Studies',pages=None,cols=[
 ('services','SEO tag: services','MULTISELECT',SERV,'Yes, 1 to 3','Service page rows (case-study-rows), portfolio-cards filter'),
 ('capabilities','SEO tag: capabilities','MULTISELECT',CAPS,'Yes, 1 to 3','work-grid chips, portfolio-cards'),
 ('featured','Use in dynamic modules','BOOLEAN','The team decides per piece (user, Dec 29, 2026). Off keeps the page live but out of modules that update on their own','No','work-bento and any module set to show featured pieces'),
-('hide_from','Hide from these modules','MULTISELECT',['Homepage tiles','Service page rows','Related work','Work listing','Next case study'],'No','Empty = can show everywhere. A checked module type never shows the piece, even when hand-picked (user, Dec 29, 2026). Homepage tiles = work-bento, Service page rows = case-study-rows, Related work = portfolio-cards, Work listing = work-grid, Next case study = next-case-link'),
+('hide_from','Hide from these modules','MULTISELECT',['Homepage tiles','Service page rows','Related case studies','Case studies listing','Next case study'],'No','Empty = can show everywhere. A checked module type never shows the piece, even when hand-picked (user, Dec 29, 2026). Homepage tiles = work-bento, Service page rows = case-study-rows, Related case studies = portfolio-cards, Case studies listing = work-grid, Next case study = next-case-link'),
 ('page_url','Full case study page','URL','Technical: the published page, e.g. /case-studies/data-millage-campaign. Cards hide until it is set','When live','Makes the whole card one link; never printed on the card or on the case study page'),
 ])
 # The Portfolio table was retired Dec 29, 2026 (user): portfolio pieces and case studies are one element in case_studies.

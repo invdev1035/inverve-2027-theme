@@ -21,7 +21,7 @@ Launch pages the full-site drafts do not show. Each spec uses only modules and s
 - Template: the author view of `blog-index.html` (HubSpot renders it from the blog listing template).
 - Layout: hero with author photo, name as h1, title, bio, "Writes about" chips, LinkedIn link and a link to the team profile when one exists → blog-listing-grid filtered to the author (no featured post) → cta-banner.
 - Structured data: Person (see `structured-data.md`).
-- Open question: should the author page and the team profile be one page? Plan keeps both (HubSpot needs the author view for the blog) and links them both ways.
+- Decided by the user Dec 29, 2026: keep both and connect them. The author page adds the `author-profile` module (full team profile link, Meet the whole team, Articles by the author, Related articles); the team pop-out and profile link back to the author page.
 
 ## Insights tag page (/insights/tag/{tag})
 
