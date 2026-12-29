@@ -22,11 +22,12 @@ Output rule: one `<script type="application/ld+json">` per entity, printed in `{
 
 Organization gets `@id: https://www.invervemarketing.com/#organization` (TODO: confirm the production domain). Every other block refers to it by `@id` rather than repeating it.
 
+- `VideoObject` (planned Dec 29, 2026, with the approved video-player module; matches `docs/seo-aeo-geo.md`): name, description, thumbnailUrl, uploadDate, duration and transcript from the module fields; `hasPart` Clip per chapter. Also printed by video fields on hero, split-feature and case study media when a video is set.
+
 ## Not planned
 
 - `LocalBusiness` with opening hours: hours are not supplied (TODO in contact-details).
 - `AggregateRating`: no rating data exists, and none may be invented.
-- `VideoObject`: add when case study and portfolio videos are uploaded, using the HubSpot video field's duration and thumbnail.
 
 ## Checks before launch
 

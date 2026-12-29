@@ -204,7 +204,7 @@ Shows a set of pages as stops on colored lines, like a transit map. On /transit,
 | `lines.stops` | group repeater inside each line: `name` text, `text` short text, `image` image, `alt` text, `link` link | Every stop is a real link |
 | `vehicle` | choice: Bus, Van, None | So client sites can reuse it |
 | `intro_ride` | boolean | The vehicle rides the line once when the module appears |
-| `style` | choice: Full, Slim line, Next stop | PROPOSED (awaiting the user's review): Slim line is a "you are here" strip under a subpage hero with the bus parked at the current page; Next stop is a band before the closing CTA linking to the next page on the line. Used only on /transit and its subpages so it keeps its impact (user, Dec 29: reuse it without overuse) |
+| `style` | choice: Full, Slim line, Next stop | Approved by the user Dec 29, 2026: Slim line is a "you are here" strip under a subpage hero with the bus parked at the current page; Next stop is a band before the closing CTA linking to the next page on the line. Used only on /transit and its subpages so it keeps its impact (user, Dec 29: reuse it without overuse) |
 
 Behavior: on desktop and tablet a preview card shows the hovered or focused stop and the vehicle moves to it. On touch the first tap previews and the card carries the link. On phones the route becomes a swipeable row. Reduced motion shows the stops and card with no movement. Fallback without JavaScript: a plain list of links grouped by line (the feature-grid look).
 
@@ -212,7 +212,24 @@ Behavior: on desktop and tablet a preview card shows the hovered or focused stop
 Fields: `source` choice (manual, case_media), `section` choice (Case Media sections), `recipe` choice (TODO: name the grid recipes from the five case drafts), `items` group repeater (image, caption, chip) for manual, `lightbox` boolean, `link` (Visit the page). Lightbox is a `<dialog>` with prev and next and focus return. Every image needs alt text; empty alt only when marked decorative.
 
 ### media-carousel
+**Scene picker option** (approved by the user Dec 29, 2026; the eight CATA Dear Rider interiors on /transit): `mode` choice adds Scene picker. Each item becomes a named button (the item `caption`); a click or Enter wipes that scene in over the big image, and the chosen button has `aria-pressed`. Reduced motion swaps with no wipe. TODO: the correct names of the bus interiors from the team.
+
 Fields: same sources as media-mosaic. Native scroll-snap, counter "02 / 07" in a live region, dots and prev/next buttons (44px). Auto-advance every 3 seconds per the foundations doc, paused on hover, focus and reduced motion, with a visible pause button (WCAG 2.2.2).
+
+### video-player
+Approved by the user Dec 29, 2026. Not coded. Mockup: `/mnt/project-files/service-pages/transit-and-video/video.html`.
+
+| Field | Type | Notes |
+|---|---|---|
+| `video_id` | text | YouTube video ID; or `hubspot_video` (video field) as the alternative source |
+| `title`, `description` | text, richtext | Also feed VideoObject name and description |
+| `thumbnail` | image | VideoObject thumbnailUrl; poster before play |
+| `upload_date` | date | VideoObject uploadDate |
+| `duration` | text, ISO 8601 (PT3M15S) | VideoObject duration; HubSpot video fields supply it |
+| `chapters` | group repeater: `time` (m:ss), `label` | Buttons that seek the video; also VideoObject `hasPart` Clip |
+| `transcript` | richtext | Shown in full under the player (AEO: quotable text), not hidden behind a toggle by default |
+
+The YouTube player loads with the page (decided in the mockup). The current chapter and transcript line highlight during playback. Captions on by default when the video has them. Reduced motion turns off the highlight animation. Multiple instances per page are scoped to the module id.
 
 ### before-after (interactive slider; Website and Brand case studies)
 Requested by the user Dec 23, 2026. Fields: `pairs` group repeater: `label` (for example Desktop, Phone, Logo), `before` image, `after` image, `before_alt`, `after_alt`; `start_position` number (default 50); `orientation` choice (vertical divider default). Both images in one frame with a draggable divider. The handle is a native `<input type="range">` with an accessible name ("Compare before and after"), so arrow keys, Home and End work and screen readers announce the value; 44px handle; visible focus ring. Both images keep their alt text and a "Before" and "After" caption, so nothing depends on dragging. Without JS, or with reduced motion, it shows the two images side by side. Multiple instances per page; state is scoped to the module id.
