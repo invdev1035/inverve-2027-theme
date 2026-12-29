@@ -72,29 +72,31 @@ A merged import file and table schema were drafted on Dec 23 and kept outside th
 
 ## The team's content template (Case Study Template 2027, received Dec 23, 2026)
 
+**Update, Dec 29, 2026 (user):** the team builds each case study page in HubSpot from one of the three templates and types every section on the page. The Case Studies HubDB table only repeats the hero-area content (featured image, eyebrow, heading, blurb), type of work, SEO tags and a feature switch, plus `page_url` for card links, so dynamic modules can show the piece. The Case Stats and Case Media tables are retired. The table below shows where each section lives now. The Dec 23 comparison above is kept as history.
+
 Section names and where each lives:
 
 | Template section | Where it lives | Required |
 |---|---|---|
-| Client (label not shown) | HubDB `client` | Yes |
-| Industry (label not shown) | HubDB `industry` | Yes |
-| The Challenge | HubDB `challenge`, in case-overview | Yes |
-| The Goal | HubDB `goal`, in case-overview | Yes |
-| The Solution | HubDB `solution`, in case-overview | Yes |
-| Tech & Tactics Used (word pills, not a list) | HubDB `tactics` | Optional |
+| Client (label not shown) | Page: hero eyebrow (client · industry keyword line, the h1); repeated in the HubDB `eyebrow` | Yes |
+| Industry (label not shown) | Page: hero eyebrow; HubDB `industry` tag for filters | Yes |
+| The Challenge | Page: case-overview field | Yes |
+| The Goal | Page: case-overview field | Yes |
+| The Solution | Page: case-overview field | Yes |
+| Tech & Tactics Used (word pills, not a list) | Page: pills field in case-overview | Optional |
 | The Creative | Page modules: media-mosaic, media-carousel, before-after, video | Optional, varies by layout |
 | The Results, plus a closing paragraph | Page: rich text module | Optional at launch |
-| Awards (badge if applicable) | HubDB Awards rows, in award-callout at the bottom | Optional |
-| Graph of stats | HubDB Case Stats rows, in progress-bars or the stats graph | Optional |
-| Testimonial | HubDB `testimonial`, in the testimonial module | Optional |
+| Awards (badge if applicable) | Page: award-callout at the bottom (manual, or picked from the Awards table) | Optional |
+| Graph of stats | Page: progress-bars fields | Optional |
+| Testimonial | Page: testimonial module (manual, or picked from the Testimonials table) | Optional |
 
 Order on the page, per the template notes: most copy at the top, the creative in the middle, then the results, awards, stats graph and testimonial at the bottom.
 
 Not in the template, but every case study needs them:
-- **Headline:** the large statement at the top of the page (HubDB `headline`, up to 70 characters).
-- **Hero stat:** one Case Stats row marked Hero stat, shown in the hero.
+- **Heading:** the large statement at the top of the page (typed on the page, repeated in HubDB `heading`, up to 70 characters).
+- **Hero stat:** one stat typed in the hero (not in HubDB, so cards show no stat unless a column is added).
 - **Layout:** Marketing, Website or Brand.
-- **Card image and hero image or video.**
+- **Featured image (hero image, repeated in HubDB for cards) or hero video.**
 
 The template's example confirms that the MSU College of Arts and Letters piece and the "MSU nonprofit leadership program" case study are the same project.
 

@@ -2,8 +2,9 @@
 
 Generated from `hubdb/spec.py`. Edit the spec, then rerun `python3 hubdb/render_md.py > docs/hubdb-tables.md`.
 Schema JSON for the HubDB API is in `hubdb/schemas/`, numbered in creation order; rebuild it with `python3 hubdb/build_schemas.py`.
-Case studies are regular drag-and-drop pages (decided Dec 23, 2026). The Case Studies table is their index: modules on a case study page find their row by matching `page_url` to the page path.
-Two foreign keys point forward or to their own table: Team `featured_case_study` and Case Studies `next_case`. Create those tables without the column, then add it once Case Studies exists.
+Case study pages are built by the team in HubSpot from the three templates, with their content typed on the page (user, Dec 29, 2026). The Case Studies table does not build or fill pages: it holds only the hero-area content (featured image, eyebrow, heading, blurb), type of work, SEO tags and a feature switch, for cards in dynamic modules. `page_url` is the one technical extra, for card links. Launch priority and old addresses live in the sitemap and redirect log.
+One foreign key points forward: Team `featured_case_study`. Create the Team table without it, then add it once Case Studies exists.
+Retired Dec 29, 2026: the Case Media and Case Stats tables and every Case Studies column outside the user's list (stats, images, awards, testimonial and next case are typed on each page).
 Every `foreignTableId` is `TODO: id of <table>` until the target table exists in the portal.
 
 | # | Table | Publishes pages | Columns |
@@ -11,12 +12,10 @@ Every `foreignTableId` is `TODO: id of <table>` until the target table exists in
 | 01 | Clients (`clients`) | No | 7 |
 | 02 | Team (`team_members`) | /about/team/ | 20 |
 | 03 | Testimonials (`testimonials`) | No | 8 |
-| 04 | Case Media (`case_media`) | No | 10 |
-| 05 | Case Stats (`case_stats`) | No | 8 |
-| 06 | Awards (`awards`) | No | 9 |
-| 07 | Case Studies (`case_studies`) | No | 34 |
-| 08 | Services (`services`) | No | 9 |
-| 09 | Jobs (`jobs`) | /careers/ | 17 |
+| 04 | Awards (`awards`) | No | 9 |
+| 05 | Case Studies (`case_studies`) | No | 10 |
+| 06 | Services (`services`) | No | 9 |
+| 07 | Jobs (`jobs`) | /careers/ | 17 |
 
 ## 01. Clients (`clients`)
 
@@ -51,7 +50,7 @@ Dynamic pages: /about/team/
 | `linkedin_url` | LinkedIn | URL | Profile URL | No | Social link, Person sameAs |
 | `other_profile_url` | Other profile | URL | e.g. Behance or Instagram | No | Social link, Person sameAs |
 | `booking_url` | Booking link | URL | HubSpot meetings link | No | “Book a meeting” button |
-| `featured_case_study` | Featured case study | FOREIGN_ID | → case_studies (one) | No | The pop-out’s featured card, linking to its page; else the newest Live case study that lists the person |
+| `featured_case_study` | Featured case study | FOREIGN_ID | → case_studies (one) | No | The pop-out’s featured card, linking to its page; else the newest featured case study |
 | `blog_author_slug` | Blog author slug | TEXT | Must match the HubSpot blog author | No | Pulls the 2 latest Insights posts |
 | `featured_post_1` | Featured post 1 | URL | Optional override | No | Replaces the latest post |
 | `featured_post_2` | Featured post 2 | URL | Optional override | No | Replaces the second latest post |
@@ -74,39 +73,7 @@ Dynamic pages: off
 | `show_on_home` | Show on homepage | BOOLEAN |  | No | Home “In their words” |
 | `video` | Video | VIDEO | Optional | No | Video quote section |
 
-## 04. Case Media (`case_media`)
-
-Dynamic pages: off
-
-| Column | Label | Type | Options or rules | Required | Feeds |
-|---|---|---|---|---|---|
-| `name` | Internal name | TEXT | e.g. “MF ads – Facebook 1” | Yes | Editor picker label |
-| `media_type` | Type | SELECT | Image, Video, Embed | Yes | Which field renders |
-| `image` | Image | IMAGE | Alt text required | If Image | Galleries |
-| `video` | Video | VIDEO |  | If Video | Galleries, carousels |
-| `embed_url` | Embed URL | URL | e.g. a social post | If Embed | Social carousels |
-| `caption` | Caption | TEXT | Up to 120 characters | No | Under the item |
-| `chip` | Chip label | TEXT | e.g. “Facebook ad” | No | Chip on the image |
-| `section` | Section | SELECT | Creative, Channels, Print, Social, On the road, Landing page, Before, After | Yes | Groups items into page sections |
-| `layout` | Layout | SELECT | Wide, Tall, Square | No | Mosaic recipe |
-| `sort_order` | Sort order | NUMBER |  | No | Order within a section |
-
-## 05. Case Stats (`case_stats`)
-
-Dynamic pages: off
-
-| Column | Label | Type | Options or rules | Required | Feeds |
-|---|---|---|---|---|---|
-| `label` | Label | TEXT | e.g. “Google click-through rate” | Yes | Stat caption, graph axis |
-| `display_value` | Display value | TEXT | e.g. “8.65%”. Cooley: percentages only | Yes | Stat number |
-| `before_value` | Before | NUMBER | e.g. 4.27 | No | Graph start bar |
-| `after_value` | After | NUMBER | e.g. 8.65 | No | Graph end bar |
-| `unit` | Unit | SELECT | %, $, Count, x | No | Graph axis |
-| `source_note` | Source or date | TEXT | e.g. “Google Ads, 12 months” | No | Footnote under the grid |
-| `highlight` | Hero stat | BOOLEAN | Up to 3 per case study | No | Hero glass card, card overlay |
-| `sort_order` | Sort order | NUMBER |  | No | Grid order |
-
-## 06. Awards (`awards`)
+## 04. Awards (`awards`)
 
 Dynamic pages: off
 
@@ -122,48 +89,24 @@ Dynamic pages: off
 | `show_on_about` | Show on About | BOOLEAN |  | No | About awards section |
 | `sort_order` | Sort order | NUMBER |  | No | Order in lists |
 
-## 07. Case Studies (`case_studies`)
+## 05. Case Studies (`case_studies`)
 
 Dynamic pages: off
 
 | Column | Label | Type | Options or rules | Required | Feeds |
 |---|---|---|---|---|---|
-| `name` | Title | TEXT | Client name first, e.g. “Michigan Flyer social and search ads” | Yes | Cards, breadcrumbs, schema name |
-| `page_url` | Case study page | URL | The published page, e.g. /case-studies/data-millage-campaign | When Live | Card links; modules on that page find this row by matching it |
-| `layout` | Type of work | SELECT | Marketing, Website, Brand | Yes | The three case study types (team, Dec 23, 2026); picks the starter layout; Work page filter; type label on cards |
-| `eyebrow` | Eyebrow (h1) | TEXT | Keyword line, up to 45 characters, no end punctuation (user, Dec 29, 2026) | Yes | The case study page h1 in the hero; card and row eyebrow |
-| `client` | Client | FOREIGN_ID | → clients | Yes | Hero kicker (the word “Client” never shows), client filter |
-| `headline` | Heading | TEXT | Up to 70 characters; no end punctuation, the module adds the period. Not in the team template: write one per case study | Yes | Hero statement under the keyword line; falls back to Title |
-| `summary` | Blurb | TEXT | Up to 200 characters | Yes | Cards, homepage tile hover, service page rows |
-| `challenge` | The challenge | RICHTEXT | 2 to 4 sentences | Yes | Main feature area on the page; same on every case study |
-| `goal` | The goal | RICHTEXT | 1 to 2 sentences | Yes | Main feature area on the page |
-| `solution` | The solution | RICHTEXT | 1 to 3 sentences | Yes | Main feature area on the page |
-| `stats` | Stats | FOREIGN_ID | → case_stats (many) | Yes, at least 1 | Hero stat (the row marked Hero stat; not in the team template, so pick one per case study), “Graph of stats”, percentage bars, card overlay |
-| `status` | Status | SELECT | Draft, In review, Live | Yes | Listings show Live rows with a page only |
-| `industry` | Industry | SELECT | Transit, Higher ed, Business | Yes | Industry filters; tag only (the word “Industry” never shows) |
-| `services` | Services | MULTISELECT | Strategy, Creative, Technology | Yes, 1 to 3 | Service page rows |
-| `capabilities` | Capabilities | MULTISELECT | Campaigns, Branding, Websites, Video, Paid media, Social media, Email and newsletters, Content and SEO, HubSpot, Print and collateral, Vehicle wraps, Recruitment | Yes, 1 to 3 | Chips, capability filters |
-| `main_capability` | Main capability | SELECT | Campaigns, Branding, Websites, Video, Paid media, Social media, Email and newsletters, Content and SEO, HubSpot, Print and collateral, Vehicle wraps, Recruitment | Yes | Card chip order, service derived from it |
-| `topics` | Topics | MULTISELECT | SEO and AEO, Content, Design, Strategy, Websites, HubSpot, Paid media, Branding, Transit, Higher ed | No, up to 2 | Related Insights posts |
-| `tactics` | Tech and tactics | MULTISELECT | Keyword research, Weekly optimization, Ad creative testing, A/B testing, Audience targeting, Landing page, Retargeting, Email automation, HubSpot workflows, Analytics and reporting, Video production, Photography, Copywriting, Media buying, Social listening, Influencer outreach, Community outreach, Print production | No, up to 6 | “Tech & Tactics Used” word pills under the solution (team template) |
-| `card_image` | Featured image | IMAGE | Set a focal point; crops to every tile size | Yes | Cards, homepage bento, share image |
-| `hero_image` | Hero image | IMAGE | At least 2400px wide | Yes | Case study hero |
-| `hero_video` | Hero video | VIDEO | Optional | No | Replaces the hero image when set |
-| `testimonial` | Testimonial | FOREIGN_ID | → testimonials (one) | No | Quote on the page and elsewhere; hidden when empty |
-| `awards` | Awards | FOREIGN_ID | → awards (many) | No | Award callout at the bottom of the page, never in the hero |
-| `team` | Team | FOREIGN_ID | → team_members (many) | No | “Who worked on this” faces; the person’s profile lists this case study |
-| `external_url` | Live link | URL | Optional | No | “Visit the site” link |
-| `featured` | Use in dynamic modules | BOOLEAN | The team decides per piece (user, Dec 29, 2026). Off keeps the page live but out of modules that update on their own | No | work-bento, case-study-rows filter mode, related work, results-bars links |
-| `launch_priority` | Launch priority | SELECT | Launch, After launch | Yes | Sitemap Priority column. Old URLs of After launch rows redirect to /case-studies/ until the row is Live with a page |
-| `legacy_url` | Old URL | URL | Current site address | No | 301 redirect map; not shown |
-| `show_on_home` | Show on homepage | BOOLEAN |  | No | work-bento |
-| `pin_home` | Pin to large slot | BOOLEAN | One row at a time | No | work-bento large tile |
-| `publish_date` | Publish date | DATE |  | Yes | Newest-first sorting |
-| `sort_order` | Sort order | NUMBER | Lower shows first | No | Manual order in lists |
-| `card_color` | Card color | SELECT | Deep teal, Teal, Aqua, Chartreuse, Mist, Teal tint, Purple | No | Tile hover panel |
-| `next_case` | Next case study | FOREIGN_ID | → case_studies (one) | No | next-case-link; falls back to the next newest |
+| `featured_image` | Featured image | IMAGE | Same image as the page hero; set a focal point, it crops to every card size | Yes | work-bento, case-study-rows, portfolio-cards, work-grid, next-case-link, share image |
+| `eyebrow` | Eyebrow (h1) | TEXT | Same as the page hero eyebrow; keyword line, up to 45 characters, no end punctuation | Yes | Card and row eyebrow (work-bento, case-study-rows) |
+| `heading` | Heading | TEXT | Same as the page hero heading; up to 70 characters, no end punctuation | Yes | Card and row heading (work-bento, case-study-rows) |
+| `blurb` | Blurb | TEXT | Up to 200 characters | Yes | work-bento, case-study-rows, portfolio-cards |
+| `type_of_work` | Type of work | SELECT | Marketing, Website, Brand | Yes | Matches the template the page was built from; work-grid filter |
+| `industry` | SEO tag: industry | SELECT | Transit, Higher ed, Business | Yes | work-grid and portfolio-cards filters (the word “Industry” never shows) |
+| `services` | SEO tag: services | MULTISELECT | Strategy, Creative, Technology | Yes, 1 to 3 | Service page rows (case-study-rows), portfolio-cards filter |
+| `capabilities` | SEO tag: capabilities | MULTISELECT | Campaigns, Branding, Websites, Video, Paid media, Social media, Email and newsletters, Content and SEO, HubSpot, Print and collateral, Vehicle wraps, Recruitment | Yes, 1 to 3 | work-grid chips, portfolio-cards |
+| `featured` | Use in dynamic modules | BOOLEAN | The team decides per piece (user, Dec 29, 2026). Off keeps the page live but out of modules that update on their own | No | work-bento and any module set to show featured pieces |
+| `page_url` | Case study page | URL | Technical: the published page, e.g. /case-studies/data-millage-campaign. Cards hide until it is set | When live | Every card link |
 
-## 08. Services (`services`)
+## 06. Services (`services`)
 
 Dynamic pages: off
 
@@ -179,7 +122,7 @@ Dynamic pages: off
 | `sort_order` | Sort order | NUMBER | Lower shows first | No | Order in rows and filters |
 | `status` | Status | SELECT | Draft, Live | Yes | Only Live rows render |
 
-## 09. Jobs (`jobs`)
+## 07. Jobs (`jobs`)
 
 Dynamic pages: /careers/
 

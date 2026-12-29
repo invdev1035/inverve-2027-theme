@@ -7,8 +7,9 @@ ORDER = spec.ORDER
 print('# HubDB tables\n')
 print('Generated from `hubdb/spec.py`. Edit the spec, then rerun `python3 hubdb/render_md.py > docs/hubdb-tables.md`.')
 print('Schema JSON for the HubDB API is in `hubdb/schemas/`, numbered in creation order; rebuild it with `python3 hubdb/build_schemas.py`.')
-print('Case studies are regular drag-and-drop pages (decided Dec 23, 2026). The Case Studies table is their index: modules on a case study page find their row by matching `page_url` to the page path.')
-print('Two foreign keys point forward or to their own table: Team `featured_case_study` and Case Studies `next_case`. Create those tables without the column, then add it once Case Studies exists.')
+print('Case study pages are built by the team in HubSpot from the three templates, with their content typed on the page (user, Dec 29, 2026). The Case Studies table does not build or fill pages: it holds only the hero-area content (featured image, eyebrow, heading, blurb), type of work, SEO tags and a feature switch, for cards in dynamic modules. `page_url` is the one technical extra, for card links. Launch priority and old addresses live in the sitemap and redirect log.')
+print('One foreign key points forward: Team `featured_case_study`. Create the Team table without it, then add it once Case Studies exists.')
+print("Retired Dec 29, 2026: the Case Media and Case Stats tables and every Case Studies column outside the user's list (stats, images, awards, testimonial and next case are typed on each page).")
 print('Every `foreignTableId` is `TODO: id of <table>` until the target table exists in the portal.\n')
 print('| # | Table | Publishes pages | Columns |\n|---|---|---|---|')
 for i,t in enumerate(ORDER,1):

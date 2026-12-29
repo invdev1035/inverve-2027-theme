@@ -6,7 +6,7 @@ Sources: module inventory doc ("Module inventory", "Page-by-page section map", "
 
 ## Shared conventions
 
-- **Case study facts from HubDB (Dec 23, 2026):** case study pages are regular drag-and-drop pages. Modules that show shared facts (hero, case-overview, progress-bars, award-callout, testimonial, next-case-link, team faces) find the page's Case Studies row by matching `page_url` to `request.path`, with an optional `row` (hubdbrow) override. Nothing shown in listings is typed twice.
+- **Case study pages are typed on the page (user, Dec 29, 2026; replaces the Dec 23 row-match plan):** the team builds each case study page in HubSpot from one of the three templates and fills every module on the page with its own fields (hero, case-overview, progress-bars, media-mosaic, award-callout, testimonial, next-case-link). No page module reads the Case Studies table. The table holds only the hero-area content (featured image, eyebrow, heading, blurb), type of work, SEO tags, the `featured` switch and `page_url`, and only listing and dynamic modules (work-bento, case-study-rows, portfolio-cards, work-grid, next-case-link when set to automatic) read it. The hero copy is typed twice by design: once on the page, once in the row for cards.
 
 See `docs/theme-architecture.md` for how theme settings, module style fields and prebuilt sections fit together.
 
@@ -19,7 +19,7 @@ See `docs/theme-architecture.md` for how theme settings, module style fields and
 - **SEO tab:** modules with structured content get an SEO tab with schema toggles and AEO fields, per `docs/seo-aeo-geo.md`. A new `iv-page-seo` module (no visible output) holds Open Graph, page schema type and freshness fields.
 - **Content defaults:** short neutral placeholders only. InVerve copy lives in prebuilt sections and pages, never in module defaults.
 - **Motion:** all animation sits behind `@media (prefers-reduced-motion: no-preference)`.
-- **HubDB:** table IDs come from a `hubdbtable` field (default `TODO: <table> table id`), never a hard-coded number. Every query filters `status=Live` (Jobs: `status=Open`) and guards empty results by hiding the section.
+- **HubDB:** table IDs come from a `hubdbtable` field (default `TODO: <table> table id`), never a hard-coded number. Every query filters live rows (Case Studies: `page_url` set; Testimonials: `approved`; Jobs: `status=Open`) and guards empty results by hiding the section.
 - **Tags:** filter fields use choice fields whose options match the HubDB option names in `hubdb/spec.py`.
 
 Field type names follow HubSpot module field types.
@@ -71,11 +71,11 @@ Fields: the standard heading group (`heading`, `heading_level`, `heading_size`, 
 | `ticker` | text repeater | Service marquee; pause button required |
 | `breadcrumb` | boolean | Uses the breadcrumbs partial |
 | `surface` | choice: light, muted, dark | Service variant |
-| `stat_source` | choice: none, manual, hubdb | Case variant: hubdb reads the Case Stats row marked Hero stat on this page's Case Studies row. No award badge in the case hero (team decision, Dec 23, 2026); awards go in `award-callout` at the bottom |
+| `stat_source` | choice: none, manual | Case variant: the one hero stat is typed on the page (the Case Stats table and the hubdb option are retired, user Dec 29, 2026). No award badge in the case hero (team decision, Dec 23, 2026); awards go in `award-callout` at the bottom |
 | `stats` | group repeater (max 3): `value`, `label` | Manual stat card |
 | `definition` | richtext | About "definition" block in the simple variant |
 
-On a case study page the case variant finds its Case Studies row by matching `page_url` to `request.path` and reads client, title, headline, hero image or video and the hero stat from it. The module's own fields are the fallback, and an optional `row` field (hubdbrow) overrides the match.
+On a case study page the case variant uses the module's own fields only (eyebrow as the h1, heading, image or video, optional stat). It does not read HubDB (user, Dec 29, 2026). The same eyebrow, heading and image go in the page's Case Studies row so cards match the hero.
 
 ### split-feature (new options)
 Adds `media_type` choice: image, video, stat_card, video_quote. Stat card: `stat_value`, `stat_label`, `stat_note`. Video quote: `video`, `quote` richtext, `name`, `title` (no rider names). Keeps `flip` and a `mobile_media_first` boolean.
@@ -104,8 +104,8 @@ Adds: topic filter chips (blog tags from the dictionary), search, `featured_post
 ## Part B. New custom modules
 
 **Dec 29, 2026 changes (user).** Portfolio pieces and case studies are one element. Every piece is a Case Studies row and a page at `/case-studies/{slug}`; the Portfolio table is retired (see `docs/hubdb-tables.md`). Where a module below still says Portfolio, read Case Studies. Rules for every module that lists work:
-- Show only rows with `status` Live and a `page_url`. Dynamic (filter or automatic) modules also need `featured` on, so the team decides which pieces rotate in. Hand-picked rows ignore `featured`.
-- At launch, featured spots use only the 23 launch pieces (`launch_priority` Launch): the 19 marked in the sitemap Priority column plus the four feature picks the user kept Dec 29, 2026 (Independent Bank, CATA Rydz, Cooley Law School website, Momentum Health).
+- Show only rows with a `page_url` (there is no status column; an empty `page_url` means the page isn't live). Dynamic (filter or automatic) modules also need `featured` on, so the team decides which pieces rotate in. Hand-picked rows ignore `featured`.
+- At launch, featured spots use only the 23 launch pieces (the Launch list in the sitemap and redirect log; `launch_priority` is no longer a HubDB column): the 19 marked in the sitemap Priority column plus the four feature picks the user kept Dec 29, 2026 (Independent Bank, CATA Rydz, Cooley Law School website, Momentum Health).
 - Links to a case study (results-bars, testimonial cards, case-study-rows, next-case-link) stay hidden until the row is Live with a page.
 - Cards read the row's featured image, eyebrow, heading, blurb, type of work and tags.
 - DECIDED by the user Dec 29, 2026: no pop-out for work cards. Every card links straight to its case study page. The team profile pop-out stays.
@@ -120,7 +120,7 @@ Launch rule: Live launch picks only. An empty slot takes the next Live pick; wit
 | `limit` | number | 7 tile slots |
 | `next_tile` | group: `title`, `text`, `link` | Dashed "What's next?" tile |
 
-Query: `show_on_home=true`, `status=Live`, order by `pin_home desc, publish_date desc`, limit 7. Tile hover panel uses `card_color`; on `hover: none` the panel text shows all the time. Each tile is one link.
+Query: `featured=true` and `page_url` set, newest row first (`hs_id` desc; TODO: confirm the built-in sort in the portal), limit 7, or hand-picked rows in the order the editor sets. The first row takes the large tile. Tile shows featured image, eyebrow and heading; the hover panel shows the blurb, in a module color field (`card_color` column retired Dec 29, 2026); on `hover: none` the panel text shows all the time. Each tile is one link.
 
 ### work-grid (Work hub)
 Fields: `table` (Portfolio), `heading`, capability chips (auto from options), `industry_filter` boolean, `page_size` number. Uses `partials/portfolio-card.html`. Layout per the foundations doc: 12-column wall, Large 8, Tall 4, Standard 4; JS two-column masonry at 1000px and below. Filters set URL params (`?capability=video`), results count in a live region. Cards link straight to the case study page (no pop-out, Dec 29, 2026).
@@ -142,10 +142,10 @@ Skips Hidden rows and the row being viewed. Hides the whole section when nothing
 ### case-study-rows (service pages)
 Fields: `source` choice (pick, filter), `picks` repeater (max 6) of `row` from either the Case Studies or the Portfolio table, `table`, `filter_facet` choice (services, capabilities, industry), `filter_value` choice, `show_chips` boolean, `limit`, heading group.
 
-Pick mode is the default for service pages, because the team chooses the featured work by hand (Dec 21, 2026) and several picks are portfolio pieces or are tagged to another service. A picked Portfolio row renders the same row layout without stats; a picked row that is not Live is skipped, so future work can be loaded early. Row: media collage (first 3 Case Media rows), client, title, summary, up to 3 stats, capability chips, read link. Optional `subcards` group repeater (title, text) for the research and plan cards in the Strategy draft. Each pick has an optional `media_override` choice (row images, compact timeline) so a row can show the compact rising timeline instead of photos (HubSpot page layout, Dec 23, 2026).
+Pick mode is the default for service pages, because the team chooses the featured work by hand (Dec 21, 2026) and several picks are portfolio pieces or are tagged to another service. A picked row with no `page_url` is skipped, so future work can be loaded early. Row (user, Dec 29, 2026: hero-area content only): featured image, eyebrow, heading, blurb, capability chips, read link. The Dec 23 media collage and up to 3 stats came from retired tables. TODO for the team: whether service page rows still need extra images or stats (they would need pick fields in this module or a HubDB column). Optional `subcards` group repeater (title, text) for the research and plan cards in the Strategy draft. Each pick has an optional `media_override` choice (row images, compact timeline) so a row can show the compact rising timeline instead of photos (HubSpot page layout, Dec 23, 2026).
 
 ### next-case-link
-Finds this page's Case Studies row by `page_url`, reads `next_case` and links to that row's `page_url`; falls back to the next newest Live row with a page. Output: thumbnail, "Next case study" label, title, arrow link. No fields beyond `label` (text, default "Next case study").
+Fields: `label` (text, default "Next case study"), `row` (hubdbrow on Case Studies; the editor picks the next piece). When `row` is empty it shows the newest featured row with a `page_url` that isn't this page. Output: featured image, label, heading, arrow link to that row's `page_url` (user, Dec 29, 2026: the `next_case` column is retired).
 
 ### results-bars (Home)
 | Field | Type | Notes |
@@ -209,7 +209,7 @@ Shows a set of pages as stops on colored lines, like a transit map. On /transit,
 Behavior: on desktop and tablet a preview card shows the hovered or focused stop and the vehicle moves to it. On touch the first tap previews and the card carries the link. On phones the route becomes a swipeable row. Reduced motion shows the stops and card with no movement. Fallback without JavaScript: a plain list of links grouped by line (the feature-grid look).
 
 ### media-mosaic
-Fields: `source` choice (manual, case_media), `section` choice (Case Media sections), `recipe` choice (TODO: name the grid recipes from the five case drafts), `items` group repeater (image, caption, chip) for manual, `lightbox` boolean, `link` (Visit the page). Lightbox is a `<dialog>` with prev and next and focus return. Every image needs alt text; empty alt only when marked decorative.
+Fields (manual only; the Case Media table is retired, user Dec 29, 2026): `recipe` choice (TODO: name the grid recipes from the five case drafts), `items` group repeater (image, caption, chip) for manual, `lightbox` boolean, `link` (Visit the page). Lightbox is a `<dialog>` with prev and next and focus return. Every image needs alt text; empty alt only when marked decorative.
 
 ### media-carousel
 **Scene picker option** (approved by the user Dec 29, 2026; the eight CATA Dear Rider interiors on /transit): `mode` choice adds Scene picker. Each item becomes a named button (the item `caption`); a click or Enter wipes that scene in over the big image, and the chosen button has `aria-pressed`. Reduced motion swaps with no wipe. TODO: the correct names of the bus interiors from the team.
@@ -243,13 +243,13 @@ Fields: `source` (manual; the Milestones table was dropped Dec 23, 2026 because 
 Fields: `source` (manual; the Deliverables table was dropped Dec 23, 2026), `groups` group repeater: `name`, `items` repeater (`item`, `count`). Three columns plus the dark "On the ground" card, which is the group named On the ground.
 
 ### case-overview (every case study)
-The main feature area that every case study shares (team decision, Dec 23, 2026). Reads `challenge`, `goal` and `solution` from this page's Case Studies row (matched by `page_url`); optional `row` override (hubdbrow). Labels default to "The challenge", "The goal" and "The solution" as the keyword h2 or h3 lines, per the heading group convention. Three columns at 900px and up, stacked below. Can be moved on the page but not removed from the starter layouts.
+The main feature area that every case study shares (team decision, Dec 23, 2026). Fields: `challenge`, `goal` and `solution` rich text, typed on the page (user, Dec 29, 2026; these columns are retired from HubDB). Labels default to "The challenge", "The goal" and "The solution" as the keyword h2 or h3 lines, per the heading group convention. Three columns at 900px and up, stacked below. Can be moved on the page but not removed from the starter layouts.
 
 ### progress-bars (case studies and elsewhere)
-Requested by the user Dec 23, 2026, to show progress through a project. Fields: `source` choice (manual, case_stats), `bars` group repeater: `label`, `value` (number, 0 to 100), `before_value` (optional), `display` (text, for example "46%"), `source_note`; heading group; `animate` boolean. HubDB source reads this page's Case Stats rows whose unit is %. Each bar is text first (label and value as visible text) with the bar as decoration (`aria-hidden`), so the number never depends on the graphic. Bars fill once when scrolled into view; reduced motion shows them filled. Cooley: percentages only. TODO: confirm the visual with the case study layouts mockup.
+Requested by the user Dec 23, 2026, to show progress through a project. Fields (manual only; the Case Stats table is retired, user Dec 29, 2026): `bars` group repeater: `label`, `value` (number, 0 to 100), `before_value` (optional), `display` (text, for example "46%"), `source_note`; heading group; `animate` boolean. Each bar is text first (label and value as visible text) with the bar as decoration (`aria-hidden`), so the number never depends on the graphic. Bars fill once when scrolled into view; reduced motion shows them filled. Cooley: percentages only. TODO: confirm the visual with the case study layouts mockup.
 
 ### award-callout (bottom of case study pages)
-Team decision, Dec 23, 2026: awards appear near the end of the story, never in the hero, so heroes stay consistent and the link off-site comes after the content. Reads the `awards` rows linked to this page's Case Studies row: award, given by, year, category, optional badge (only with permission). Each award links to its `url` on the issuer's site, with the issuer named in the link text and an external link indicator. Hidden when the row has no awards. The About page awards section reads the same table (`show_on_about`), and the logo-wall awards mode prints Organization `award` from it.
+Team decision, Dec 23, 2026: awards appear near the end of the story, never in the hero, so heroes stay consistent and the link off-site comes after the content. Fields (user, Dec 29, 2026: no link from Case Studies rows): `awards` (hubdbrow multi-pick from the Awards table, or a manual repeater). Shows award, given by, year, category, optional badge (only with permission). Each award links to its `url` on the issuer's site, with the issuer named in the link text and an external link indicator. Hidden when the row has no awards. The About page awards section reads the same table (`show_on_about`), and the logo-wall awards mode prints Organization `award` from it.
 
 ### team-grid (About)
 | Field | Type | Notes |
@@ -268,7 +268,7 @@ Fields: `authors` blog author picker repeater or "all authors with posts", `head
 Fields: `kicker` (default "The short answer"), `answer` richtext, `bullets` text repeater (max 3). Teal-tint panel. Rendered as `<aside aria-labelledby>`.
 
 ### related-insights
-Fields: `mode` (page tags, chosen tags), `tags` blog tag picker, `limit` (default 3), `heading`. Insights tile style. Hides when no post matches. On HubDB pages "page tags" reads the row's `topics` and `capabilities`.
+Fields: `mode` (page tags, chosen tags), `tags` blog tag picker, `limit` (default 3), `heading`. Insights tile style. Hides when no post matches. On case study pages "page tags" uses the tags the editor picks in the module (the HubDB `topics` column is retired).
 
 ### contact-details (Contact)
 Fields: `phone`, `email`, `hours` richtext, `address` richtext, `directions_url` url. TODO: hours and address from the client. Dark card; `<address>` element.

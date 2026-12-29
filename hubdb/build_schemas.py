@@ -27,7 +27,7 @@ for n, t in enumerate(spec.ORDER, 1):
     meta = {}
     if d['pages']:
         if 'meta_description' in ids: meta['DESCRIPTION'] = ids['meta_description']
-        img = next((k for k in ('card_image', 'photo') if k in ids), None)
+        img = next((k for k in ('featured_image', 'photo') if k in ids), None)
         if img: meta['FEATURED_IMAGE_URL'] = ids[img]
     table = {'name': t, 'label': d['label'], 'useForPages': bool(d['pages']),
              'allowPublicApiAccess': False, 'allowChildTables': False, 'enableChildTablePages': False,

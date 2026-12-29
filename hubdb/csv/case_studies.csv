@@ -1,31 +1,31 @@
-name,page_url,layout,client_name (link after import),status,industry,services,capabilities,main_capability,tactics,launch_plan
-D2A2 branding,,Marketing,D2A2,Draft,Transit,Creative,"Branding,Vehicle wraps",Branding,,Launch (Josh's Priority); Marketing layout decided by the user Dec 23
-Cooley Law School meet and greet campaigns,,Marketing,Cooley Law School,Draft,Higher ed,Strategy,"Campaigns,Paid media",Campaigns,,Launch (Josh's Priority); layout proposed
-DATA millage campaign,,Marketing,DATA,Draft,Transit,Strategy,Campaigns,Campaigns,,Launch (Josh's Priority); layout proposed
-Mr. Leslie’s Cheesecakes website,,Website,Mr. Leslie’s Cheesecakes,Draft,Business,Technology,"Websites,HubSpot",Websites,,Launch (Josh's Priority); layout proposed
-Wish You Were Here,,,Wish You Were Here,Draft,Business,Creative,"Branding,Print and collateral",Branding,,Not in the sitemap: question for Josh
-Indian Trails blog strategy,,,Indian Trails,Draft,Transit,Strategy,Content and SEO,Content and SEO,,After launch
-The Rapid HubSpot work,,,The Rapid,Draft,Transit,Technology,HubSpot,HubSpot,,Launch as a short portfolio page (proposed); case study later
-"Metro videos, community awareness and millage",,,Metro,Draft,Transit,"Strategy,Creative","Campaigns,Video",Campaigns,,After launch
-Wellness Institute of Michigan content creation,,,Wellness Institute of Michigan,Draft,Business,"Strategy,Technology","Content and SEO,Email and newsletters",Content and SEO,,After launch
-CATA Rosa Parks tribute,,,CATA,Draft,Transit,Strategy,Campaigns,Campaigns,,Launch as a short portfolio page (proposed); case study later
-Talsma recliner ad campaign,,,Talsma Furniture,Draft,Business,Strategy,"Campaigns,Paid media",Campaigns,,After launch
-Michigan Flyer social and search ads,,,Michigan Flyer,Draft,Transit,"Strategy,Creative","Paid media,Social media",Paid media,,After launch
-Indian Trails Let’s Go! Rewards branding and launch,,,Indian Trails,Draft,Transit,"Strategy,Creative","Branding,Campaigns",Branding,,After launch
-MSU nonprofit leadership program branding and ads,,Marketing,MSU,Draft,Higher ed,"Strategy,Creative","Paid media,Branding",Paid media,"Keyword research,Weekly optimization,Ad creative testing",Launch (Josh's Priority); layout proposed
-Indian Trails influencer campaigns,,,Indian Trails,Draft,Transit,"Strategy,Creative","Social media,Campaigns",Social media,,After launch
-Michigan Flyer newsletter redesign,,,Michigan Flyer,Draft,Transit,Technology,Email and newsletters,Email and newsletters,,After launch
-CATA CMAQ and EV,,,CATA,Draft,Transit,Strategy,Campaigns,Campaigns,,After launch
-CATA “Dear Rider” campaign,,Marketing,CATA,Draft,Transit,Strategy,Campaigns,Campaigns,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
-Hytch branding,,Brand,Hytch,Draft,Transit,Creative,Branding,Branding,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
-Michigan Flyer website,,Website,Michigan Flyer,Draft,Transit,Technology,Websites,Websites,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
-"Indian Trails “Come On, Let’s Go!”",,Marketing,Indian Trails,Draft,Transit,Strategy,Campaigns,Campaigns,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
-Imagine the Avenue branding,,Brand,Imagine the Avenue,Draft,Business,Creative,Branding,Branding,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
-Ladybug Communities branding,,Brand,Ladybug Communities,Draft,Business,Creative,Branding,Branding,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
-Ionia I-Go branding,,Brand,Ionia I-Go,Draft,Transit,Creative,Branding,Branding,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
-Buckeye Southeast Transit branding,,Brand,Buckeye Southeast Transit,Draft,Transit,Creative,Branding,Branding,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
-National Food Group website,,Website,National Food Group,Draft,Business,Technology,Websites,Websites,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
-Independent Bank account acquisition,,Marketing,Independent Bank,Draft,Business,Strategy,Campaigns,Campaigns,,"Launch (user Dec 29, 2026: one of the four feature picks kept); Marketing layout proposed; assets on the current site"
-Cooley Law School website,,Website,Cooley Law School,Draft,Higher ed,Technology,Websites,Websites,,"Launch (user Dec 29, 2026: one of the four feature picks kept); Website layout proposed; Cooley: percentages only"
-CATA RYDZ launch,,Brand,CATA,Draft,Transit,Strategy,Campaigns,Campaigns,,"Launch (user Dec 29, 2026: one of the four feature picks kept); Brand layout proposed"
-Momentum Health lead generation,,Marketing,Momentum Health Neuropathy Center,Draft,Business,Technology,HubSpot,HubSpot,,"Launch (user Dec 29, 2026: one of the four feature picks kept); Marketing layout proposed; placeholder: needed for launch (screens and copy)"
+working title (not imported),featured_image,eyebrow,heading,blurb,type_of_work,industry,services,capabilities,featured,page_url,launch plan (not imported; the sitemap and redirect log own this)
+D2A2 branding,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",Marketing,Transit,Creative,"Branding,Vehicle wraps",,,Launch (Josh's Priority); Marketing layout decided by the user Dec 23
+Cooley Law School meet and greet campaigns,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",Marketing,Higher ed,Strategy,"Campaigns,Paid media",,,Launch (Josh's Priority); layout proposed
+DATA millage campaign,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",Marketing,Transit,Strategy,Campaigns,,,Launch (Josh's Priority); layout proposed
+Mr. Leslie’s Cheesecakes website,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",Website,Business,Technology,"Websites,HubSpot",,,Launch (Josh's Priority); layout proposed
+Wish You Were Here,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",,Business,Creative,"Branding,Print and collateral",,,Not in the sitemap: question for Josh
+Indian Trails blog strategy,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",,Transit,Strategy,Content and SEO,,,After launch
+The Rapid HubSpot work,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",,Transit,Technology,HubSpot,,,Launch as a short portfolio page (proposed); case study later
+"Metro videos, community awareness and millage",,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",,Transit,"Strategy,Creative","Campaigns,Video",,,After launch
+Wellness Institute of Michigan content creation,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",,Business,"Strategy,Technology","Content and SEO,Email and newsletters",,,After launch
+CATA Rosa Parks tribute,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",,Transit,Strategy,Campaigns,,,Launch as a short portfolio page (proposed); case study later
+Talsma recliner ad campaign,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",,Business,Strategy,"Campaigns,Paid media",,,After launch
+Michigan Flyer social and search ads,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",,Transit,"Strategy,Creative","Paid media,Social media",,,After launch
+Indian Trails Let’s Go! Rewards branding and launch,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",,Transit,"Strategy,Creative","Branding,Campaigns",,,After launch
+MSU nonprofit leadership program branding and ads,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",Marketing,Higher ed,"Strategy,Creative","Paid media,Branding",,,Launch (Josh's Priority); layout proposed
+Indian Trails influencer campaigns,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",,Transit,"Strategy,Creative","Social media,Campaigns",,,After launch
+Michigan Flyer newsletter redesign,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",,Transit,Technology,Email and newsletters,,,After launch
+CATA CMAQ and EV,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",,Transit,Strategy,Campaigns,,,After launch
+CATA “Dear Rider” campaign,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",Marketing,Transit,Strategy,Campaigns,,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
+Hytch branding,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",Brand,Transit,Creative,Branding,,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
+Michigan Flyer website,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",Website,Transit,Technology,Websites,,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
+"Indian Trails “Come On, Let’s Go!”",,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",Marketing,Transit,Strategy,Campaigns,,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
+Imagine the Avenue branding,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",Brand,Business,Creative,Branding,,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
+Ladybug Communities branding,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",Brand,Business,Creative,Branding,,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
+Ionia I-Go branding,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",Brand,Transit,Creative,Branding,,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
+Buckeye Southeast Transit branding,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",Brand,Transit,Creative,Branding,,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
+National Food Group website,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",Website,Business,Technology,Websites,,,Launch (Josh's Priority); new case study from the portfolio piece; layout proposed
+Independent Bank account acquisition,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",Marketing,Business,Strategy,Campaigns,,,"Launch (user Dec 29, 2026: one of the four feature picks kept); Marketing layout proposed; assets on the current site"
+Cooley Law School website,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",Website,Higher ed,Technology,Websites,,,"Launch (user Dec 29, 2026: one of the four feature picks kept); Website layout proposed; Cooley: percentages only"
+CATA RYDZ launch,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",Brand,Transit,Strategy,Campaigns,,,"Launch (user Dec 29, 2026: one of the four feature picks kept); Brand layout proposed"
+Momentum Health lead generation,,TODO: eyebrow from the page hero,TODO: heading from the page hero,"TODO: blurb, up to 200 characters",Marketing,Business,Technology,HubSpot,,,"Launch (user Dec 29, 2026: one of the four feature picks kept); Marketing layout proposed; placeholder: needed for launch (screens and copy)"

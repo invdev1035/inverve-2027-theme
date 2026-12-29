@@ -1,0 +1,211 @@
+{
+  "name": "case_studies",
+  "label": "Case Studies",
+  "useForPages": false,
+  "allowPublicApiAccess": false,
+  "allowChildTables": false,
+  "enableChildTablePages": false,
+  "dynamicMetaTags": {},
+  "columns": [
+    {
+      "id": 1,
+      "name": "featured_image",
+      "label": "Featured image",
+      "type": "IMAGE",
+      "options": []
+    },
+    {
+      "id": 2,
+      "name": "eyebrow",
+      "label": "Eyebrow (h1)",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 3,
+      "name": "heading",
+      "label": "Heading",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 4,
+      "name": "blurb",
+      "label": "Blurb",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 5,
+      "name": "type_of_work",
+      "label": "Type of work",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Marketing",
+          "label": "Marketing",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Website",
+          "label": "Website",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Brand",
+          "label": "Brand",
+          "type": "option",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "industry",
+      "label": "SEO tag: industry",
+      "type": "SELECT",
+      "options": [
+        {
+          "name": "Transit",
+          "label": "Transit",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Higher ed",
+          "label": "Higher ed",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Business",
+          "label": "Business",
+          "type": "option",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "services",
+      "label": "SEO tag: services",
+      "type": "MULTISELECT",
+      "options": [
+        {
+          "name": "Strategy",
+          "label": "Strategy",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Creative",
+          "label": "Creative",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Technology",
+          "label": "Technology",
+          "type": "option",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "capabilities",
+      "label": "SEO tag: capabilities",
+      "type": "MULTISELECT",
+      "options": [
+        {
+          "name": "Campaigns",
+          "label": "Campaigns",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Branding",
+          "label": "Branding",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Websites",
+          "label": "Websites",
+          "type": "option",
+          "order": 2
+        },
+        {
+          "name": "Video",
+          "label": "Video",
+          "type": "option",
+          "order": 3
+        },
+        {
+          "name": "Paid media",
+          "label": "Paid media",
+          "type": "option",
+          "order": 4
+        },
+        {
+          "name": "Social media",
+          "label": "Social media",
+          "type": "option",
+          "order": 5
+        },
+        {
+          "name": "Email and newsletters",
+          "label": "Email and newsletters",
+          "type": "option",
+          "order": 6
+        },
+        {
+          "name": "Content and SEO",
+          "label": "Content and SEO",
+          "type": "option",
+          "order": 7
+        },
+        {
+          "name": "HubSpot",
+          "label": "HubSpot",
+          "type": "option",
+          "order": 8
+        },
+        {
+          "name": "Print and collateral",
+          "label": "Print and collateral",
+          "type": "option",
+          "order": 9
+        },
+        {
+          "name": "Vehicle wraps",
+          "label": "Vehicle wraps",
+          "type": "option",
+          "order": 10
+        },
+        {
+          "name": "Recruitment",
+          "label": "Recruitment",
+          "type": "option",
+          "order": 11
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "featured",
+      "label": "Use in dynamic modules",
+      "type": "BOOLEAN",
+      "options": []
+    },
+    {
+      "id": 10,
+      "name": "page_url",
+      "label": "Case study page",
+      "type": "URL",
+      "options": []
+    }
+  ]
+}
