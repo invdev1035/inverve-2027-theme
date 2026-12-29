@@ -88,6 +88,7 @@ Adds `media_type` choice: image, video, stat_card, video_quote. Stat card: `stat
 | `items` | group repeater: `eyebrow` text, `title` text, `body` richtext, `bullets` text repeater, `chips` text repeater, `link` link, `color` choice (palette names) | |
 | `current_page_highlight` | boolean | Cross-sell row: marks the card whose link matches the page with `aria-current` |
 | `source` | choice: manual, services_table | `services_table` builds the cross-sell row from the Services table |
+| `style` option `goal_finder` | choice value | Approved by the user Dec 29, 2026 for the homepage, removable. Four cards under the opening statement linking to Brand, Video, Website and HubSpot. Adds per-item fields `icon` (line icon choice or SVG), `photo` image and `proof` text. Line icons draw in on scroll; on hover or focus the card widens and the photo wipes in with the proof line. Two by two below 900px. Plays once, repeats on hover or focus, off with reduced motion. Copy is draft for Gina and Angie |
 
 ### testimonial-slider → testimonials
 No slider in the drafts. Plan: keep the slug `testimonial-slider` (no rename without approval) and add `layout` choice: mosaic (1 large + 2 small), pair (quote + case promo). Source choice: manual or Testimonials table (`approved` rows only; filters `services`, `show_on_home`). Pair layout's promo card picks a Case Studies row. No rider names; empty attribution renders no line.
@@ -104,10 +105,10 @@ Adds: topic filter chips (blog tags from the dictionary), search, `featured_post
 
 **Dec 29, 2026 changes (user).** Portfolio pieces and case studies are one element. Every piece is a Case Studies row and a page at `/case-studies/{slug}`; the Portfolio table is retired (see `docs/hubdb-tables.md`). Where a module below still says Portfolio, read Case Studies. Rules for every module that lists work:
 - Show only rows with `status` Live and a `page_url`. Dynamic (filter or automatic) modules also need `featured` on, so the team decides which pieces rotate in. Hand-picked rows ignore `featured`.
-- At launch, featured spots use only the 19 pieces marked Launch in the sitemap Priority column (`launch_priority`).
+- At launch, featured spots use only the 23 launch pieces (`launch_priority` Launch): the 19 marked in the sitemap Priority column plus the four feature picks the user kept Dec 29, 2026 (Independent Bank, CATA Rydz, Cooley Law School website, Momentum Health).
 - Links to a case study (results-bars, testimonial cards, case-study-rows, next-case-link) stay hidden until the row is Live with a page.
 - Cards read the row's featured image, eyebrow, heading, blurb, type of work and tags.
-- Open: the pop-out below was planned for portfolio pages that no longer exist. Recommendation: drop it and link cards straight to the case study page. Needs the user's call.
+- DECIDED by the user Dec 29, 2026: no pop-out for work cards. Every card links straight to its case study page. The team profile pop-out stays.
 
 ### work-bento (Home)
 Launch rule: Live launch picks only. An empty slot takes the next Live pick; with fewer than 7, the grid closes up and keeps the "What's next?" tile.
@@ -122,7 +123,7 @@ Launch rule: Live launch picks only. An empty slot takes the next Live pick; wit
 Query: `show_on_home=true`, `status=Live`, order by `pin_home desc, publish_date desc`, limit 7. Tile hover panel uses `card_color`; on `hover: none` the panel text shows all the time. Each tile is one link.
 
 ### work-grid (Work hub)
-Fields: `table` (Portfolio), `heading`, capability chips (auto from options), `industry_filter` boolean, `page_size` number. Uses `partials/portfolio-card.html`. Layout per the foundations doc: 12-column wall, Large 8, Tall 4, Standard 4; JS two-column masonry at 1000px and below. Filters set URL params (`?capability=video`), results count in a live region. Opens the shared pop-out.
+Fields: `table` (Portfolio), `heading`, capability chips (auto from options), `industry_filter` boolean, `page_size` number. Uses `partials/portfolio-card.html`. Layout per the foundations doc: 12-column wall, Large 8, Tall 4, Standard 4; JS two-column masonry at 1000px and below. Filters set URL params (`?capability=video`), results count in a live region. Cards link straight to the case study page (no pop-out, Dec 29, 2026).
 
 ### portfolio-cards
 | Field | Type | Notes |
@@ -132,11 +133,11 @@ Fields: `table` (Portfolio), `heading`, capability chips (auto from options), `i
 | `services`, `capabilities`, `industry` | choice (multiple) | Filter mode: match-any per facet, AND across facets |
 | `limit` | number 3 to 12 | |
 | `layout` | choice: 2, 3, 4, wall | |
-| `heading`, `intro`, `see_all` | text, richtext, boolean | See-all link carries the filter into /portfolio/ |
+| `heading`, `intro`, `see_all` | text, richtext, boolean | See-all link carries the filter into /case-studies/ |
 
 Skips Hidden rows and the row being viewed. Hides the whole section when nothing matches.
 
-**Pop-out script (shared by work-grid and portfolio-cards):** card is a real link; plain click fetches the item page, extracts `[data-portfolio-item]`, shows a native `<dialog aria-labelledby>`, `history.pushState`, logs `_hsq.push(['setPath', path]); _hsq.push(['trackPageView'])`. Esc, close button, backdrop and Back close it and return focus. Prev and next step through the visible cards. Full-screen sheet below 600px.
+**Pop-out script: dropped for work cards (user, Dec 29, 2026).** Kept here only as the pattern the team profile pop-out reuses: card is a real link; plain click fetches the item page, extracts `[data-portfolio-item]`, shows a native `<dialog aria-labelledby>`, `history.pushState`, logs `_hsq.push(['setPath', path]); _hsq.push(['trackPageView'])`. Esc, close button, backdrop and Back close it and return focus. Prev and next step through the visible cards. Full-screen sheet below 600px.
 
 ### case-study-rows (service pages)
 Fields: `source` choice (pick, filter), `picks` repeater (max 6) of `row` from either the Case Studies or the Portfolio table, `table`, `filter_facet` choice (services, capabilities, industry), `filter_value` choice, `show_chips` boolean, `limit`, heading group.
@@ -155,6 +156,8 @@ Finds this page's Case Studies row by `page_url`, reads `next_case` and links to
 Hover reveals the client; on touch and keyboard the client shows on focus or all the time (hover-only content is an open question). Mobile: bars plus a stat list.
 
 ### tabbed-showcase
+**Niches variant (homepage "What we know best", approved Dec 29, 2026, deep links removable):** each item `link` goes to /transit, /higher-ed or /business (Education renamed Higher ed). New per-item `deep_links` repeater (`label`, `link`, optional `case_study` hubdbrow; a case study link hides until that row is Live with a page). Hover or focus sweeps in the item's photo and draws a lime line. Below 600px the items become swipeable photo cards with their pills. Turning off `deep_links` returns the section to the original layout.
+
 Fields: heading group, `items` group repeater: `label`, `title`, `body` richtext, `specs` repeater (`term`, `detail`, rendered as a description list, not headings), `image`, `link`. `surface` (dark default). ARIA tabs pattern: `role=tablist`, arrow keys, `aria-selected`, panels `aria-labelledby`. Below 900px it becomes a stacked accordion with the same content (no `display:none` on content).
 
 ### process-cycle (Strategy)

@@ -14,19 +14,19 @@ Sources: module inventory doc (sections "Page-by-page section map", "System temp
 | `templates/partials/header.html` | Boilerplate | Global `site-header` module | Replaces the Boilerplate header markup with the global module. |
 | `templates/partials/header-no-navigation.html` | Boilerplate | Logo only | Used by landing-report and system templates that should not offer navigation. |
 | `templates/partials/footer.html` | Boilerplate | Global `site-footer` module | No LinkedIn link (client request). |
-| `templates/partials/breadcrumbs.html` | New | Breadcrumb trail plus BreadcrumbList JSON-LD | Global partial named in the foundations doc. Labels: "Work" for /portfolio/ and /case-studies/, "Insights" for /insights/. |
+| `templates/partials/breadcrumbs.html` | New | Breadcrumb trail plus BreadcrumbList JSON-LD | Global partial named in the foundations doc. Labels: "Work" for /case-studies/, "Insights" for /insights/. |
 | `templates/partials/seo-head.html` | New | All Open Graph, Twitter and robots tags, plus Organization JSON-LD | The one source for social metadata (see `seo-aeo-geo.md`). Included in base.html's head block. |
-| `templates/partials/portfolio-card.html` | New | One portfolio card | Shared by `work-grid` and `portfolio-cards` so both render the same card. |
-| `templates/partials/case-card.html` | New | The full dark case study card | Shared by `team-grid` pop-out, `team-profile.html`, `case-study-rows` promo and portfolio item promo. |
+| `templates/partials/portfolio-card.html` | New | One work card (featured image, eyebrow, heading, blurb, type of work, tags), linking straight to the case study page | Shared by `work-grid` and `portfolio-cards` so both render the same card. Reads the Case Studies table (Dec 29, 2026: portfolio and case studies are one element; no pop-out). |
+| `templates/partials/case-card.html` | New | The full dark case study card | Shared by `team-grid` pop-out, `team-profile.html`, `case-study-rows` promo. |
 
 ## Page templates
 
 | File | Status | Type | Used by (launch pages) | Locked sections | Mockup |
 |---|---|---|---|---|---|
 | `templates/home.html` | Boilerplate | Page, drag and drop | / | hero-banner (home) | Draft_Home |
-| `templates/page.html` | New (Boilerplate has none by this name; start from `about.html`) | Page, drag and drop | /strategy, /creative, /technology, /about, /contact, /portfolio/, /careers, /privacy-policy, /terms-of-use, /cookie-policy, /accessibility | none | Draft_Strategy, Creative, Technology, About, Contact, Work |
+| `templates/page.html` | New (Boilerplate has none by this name; start from `about.html`) | Page, drag and drop | /strategy, /creative, /technology, /about, /contact, /case-studies/ (Work page), /careers, /privacy-policy, /terms-of-use, /cookie-policy, /accessibility | none | Draft_Strategy, Creative, Technology, About, Contact, Work |
 | `templates/case-study.html` | New | Page, drag and drop (decided Dec 23, 2026; replaces the Dec 18 HubDB dynamic page plan) | /case-studies/{slug}, one page per case study | Editors add, remove and move modules per page. The fixed parts (hero with the hero stat, challenge, goal and solution) read the Case Studies row whose `page_url` matches the page, so those facts are typed once in HubDB. The template prints CreativeWork and Review schema from the same row. New pages start from one of three sections below | Five case study drafts; final section order from the case study layouts mockup (TODO) |
-| `templates/portfolio-item.html` | New | HubDB dynamic page, Portfolio table | /portfolio/{slug} (20 at launch, 67 total) | Content inside `[data-portfolio-item]` is what the pop-out loads | None; layout in the inventory doc |
+| ~~`templates/portfolio-item.html`~~ | Retired Dec 29, 2026 | Not built. Portfolio pieces are case study pages at /case-studies/{slug}; old /portfolio/ addresses redirect (see the redirect log under team review) | | | |
 | `templates/team-profile.html` | New | HubDB dynamic page, Team table | /about/team/{slug} | Content inside `[data-team-profile]` is what the pop-out loads | Team profiles mockup |
 | `templates/job-posting.html` | New | HubDB dynamic page, Jobs table | /careers/{slug} | Sticky apply card, application form | Careers mockup |
 | `templates/blog/blog-index.html` | Boilerplate (`templates/blog-index.html`, moved into `blog/` only if the team agrees; see question 1) | Blog listing, also renders tag and author views | /insights, /insights/tag/{tag}, /insights/author/{slug} | Listing modules | Draft_Insights; author view has no mockup (see `pages-without-mockups.md`) |
