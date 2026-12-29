@@ -271,6 +271,20 @@ Fields: `authors` blog author picker repeater or "all authors with posts", `head
 ### key-takeaways (Insights post)
 Fields: `kicker` (default "The short answer"), `answer` richtext, `bullets` text repeater (max 3). Teal-tint panel. Rendered as `<aside aria-labelledby>`.
 
+### page-contents (table of contents, sidebar-page.html)
+
+Requested by the user Dec 29, 2026: a clickable table of contents for legal pages and long content, collapsing on top of the content on small screens. Mockup: Figma page 5, "Sidebar page with table of contents" (desktop, tablet and phone, open and closed).
+
+Fields: `label` (text, default "On this page"), `source` choice (auto, manual). Auto lists every h2 inside the page's content area (`[data-iv-contents-scope]`), using the heading text and its `id` (the module adds a slug id when a heading has none, made unique per page). Manual: `items` group repeater (`text`, `anchor`). `include_h3` boolean (default off). `back_to_top` boolean (default on). `sticky` boolean (default on).
+
+Markup: `<nav class="iv-page-contents" aria-labelledby="iv-page-contents-{{ name }}-label">` with the label as a visible heading-styled `<p id>` (not an h2, so the page outline stays h1 then section h2s) and an `<ol>` of links. IDs derive from `{{ name }}` so two instances never collide.
+
+Desktop (1001px and up): sticky sidebar column (300px), the page h1 sits above it at full width. Scroll spy marks the current section with `aria-current="location"` plus a bold weight and a teal bar, so state is never shown by color alone. Uses `IntersectionObserver`; no library.
+
+Tablet and phone (1000px and down): the nav collapses to a sticky bar under the h1. The bar is a `<button aria-expanded aria-controls>` showing "On this page" and the current section name; at least 56px tall. Opening it shows the full list on top of the content (two columns on tablet). Choosing a link closes the list, scrolls to the heading (`scroll-margin-top` clears the sticky header and bar) and moves focus to it (`tabindex="-1"`). `Escape` closes the list and returns focus to the button. Without JS the list renders open and static, so every link still works.
+
+Legal pages: this bar replaces the phone accordions from the earlier legal mockups (Dec 29, 2026). Sections stay open on every screen, so in-page search, shared links to a section and printing keep working. `prefers-reduced-motion` turns smooth scrolling off. Print styles hide the bar and print the list once.
+
 ### related-insights
 Fields: `mode` (page tags, chosen tags), `tags` blog tag picker, `limit` (default 3), `heading`. Insights tile style. Hides when no post matches. On case study pages "page tags" uses the tags the editor picks in the module (the HubDB `topics` column is retired).
 

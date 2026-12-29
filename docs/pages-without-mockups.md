@@ -4,16 +4,16 @@ Launch pages the full-site drafts do not show. Each spec uses only modules and s
 
 ## Privacy policy (/privacy-policy)
 
-- Template: `page.html`.
-- Sections: hero-banner (simple: kicker "Legal", h1 "Privacy policy", "Last updated" line) → rich-text-block (long-form style, max 72 characters per line) → no cta-banner.
+- Template: `sidebar-page.html` (Dec 29, 2026; mockup on Figma page 5).
+- Sections: page header (h1 "Privacy policy", "Last updated" line) → page-contents in the sidebar → rich-text-block (long-form style, max 72 characters per line) → no cta-banner.
 - Content: TODO: current policy text from the live /privacy-policy page, reviewed by the client. The page keeps its existing URL.
 - Headings: h1 in the hero, h2 per policy section, h3 for subsections.
-- A sticky table of contents (as on the Insights post) is optional when the policy has more than 6 sections.
+- The table of contents is the `page-contents` module: sticky sidebar on desktop, a collapsible "On this page" bar on tablet and phone. No accordions.
 
 ## Accessibility statement (/accessibility)
 
 - Linked from the footer's legal bar in the drafts, but not in the December sitemap. TODO: confirm the page and its URL.
-- Template: `page.html`. Sections: hero-banner (simple) → rich-text-block.
+- Template: `sidebar-page.html`. Sections: page header → page-contents → rich-text-block.
 - Content outline (copy TODO, nothing invented): commitment and standard (WCAG 2.1 AA), measures taken, known limitations, feedback contact (phone and email), date of last review.
 
 ## Insights author page (/insights/author/{slug})
