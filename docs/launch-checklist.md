@@ -4,8 +4,8 @@ Work through it in order. Every HubSpot change happens in the Demo portal (26601
 
 ## 1. Before the build
 
-- [ ] Confirm the main portal has Content Hub Professional or Enterprise: HubDB on pages (case study cards, team, careers) needs it per HubSpot's docs. InVerve has Marketing Hub Pro; the Demo portal has Content Hub Pro (open, Dec 29, 2026)
-- [ ] Blog move to /insights: check whether the "Blog slug" field is editable; if locked, create a second blog called Insights and move posts one at a time (Marketing Hub Pro, not Enterprise)
+- [x] Main portal has Content Hub Professional, so HubDB on pages works (user confirmed Dec 29, 2026)
+- [ ] Blog move to /insights (decided Dec 29, 2026): at launch, not before, rename the existing blog by changing its Blog slug to `insights`. Order: unpublish merged posts, change the slug, export HubSpot's redirect list, then add only the missing redirects (steps on the first tab of the case study sitemap and redirect log). A second Insights blog is only the backup
 - [ ] Decisions in the gaps doc answered (nav label, footer scope, hover-only behavior, contrast fixes, tag dictionary and owner)
 - [ ] Theme settings map approved (`docs/theme-settings.md`)
 - [ ] Module field specs approved, module by module (`docs/module-specs.md`)
