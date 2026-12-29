@@ -192,6 +192,21 @@ Plus the standard Styles tab. Behavior: plays once at about 20% in view; hover o
 
 Placements in the Figma mockups: HubSpot hero (Orbit) and HubSpot process (Rising bars), both sample copy. Suggested, not placed: Creative process (Timeline across), Website build (Timeline down). Strategy keeps process-cycle.
 
+### route-map ("Pick your stop", Transit)
+Planned. The user loved it on Dec 29, 2026 ("I LOVE THE PICK YOUR STOP MODULE"). Not coded. Mockup: Transit page in Figma (proposed section) and https://claude.ai/artifact/2onTY8gYWZ1bQ9ne3vrZt3; source in `/mnt/project-files/service-pages/transit-and-video/`. Slug is a suggestion.
+
+Shows a set of pages as stops on colored lines, like a transit map. On /transit, the 10 subpages sit on Strategy, Creative and Technology lines, so every subpage is one click from /transit.
+
+| Field | Type | Notes |
+|---|---|---|
+| heading group | per `docs/heading-structure.md` | |
+| `lines` | group repeater: `name` text, `color` color (theme palette) | |
+| `lines.stops` | group repeater inside each line: `name` text, `text` short text, `image` image, `alt` text, `link` link | Every stop is a real link |
+| `vehicle` | choice: Bus, Van, None | So client sites can reuse it |
+| `intro_ride` | boolean | The vehicle rides the line once when the module appears |
+
+Behavior: on desktop and tablet a preview card shows the hovered or focused stop and the vehicle moves to it. On touch the first tap previews and the card carries the link. On phones the route becomes a swipeable row. Reduced motion shows the stops and card with no movement. Fallback without JavaScript: a plain list of links grouped by line (the feature-grid look).
+
 ### media-mosaic
 Fields: `source` choice (manual, case_media), `section` choice (Case Media sections), `recipe` choice (TODO: name the grid recipes from the five case drafts), `items` group repeater (image, caption, chip) for manual, `lightbox` boolean, `link` (Visit the page). Lightbox is a `<dialog>` with prev and next and focus return. Every image needs alt text; empty alt only when marked decorative.
 
