@@ -6,7 +6,7 @@ Sources: module inventory doc ("Module inventory", "Page-by-page section map", "
 
 ## Shared conventions
 
-- **Case study pages are typed on the page (user, Dec 29, 2026; replaces the Dec 23 row-match plan):** the team builds each case study page in HubSpot from one of the three templates and fills every module on the page with its own fields (hero, case-overview, progress-bars, media-mosaic, award-callout, testimonial, next-case-link). No page module reads the Case Studies table. The table holds only the hero-area content (featured image, eyebrow, heading, blurb, big stat and its label), type of work, SEO tags, the `featured` switch, the `hide_from` module list and `page_url` (link to the full page), and only listing and dynamic modules (work-bento, case-study-rows, portfolio-cards, work-grid, next-case-link when set to automatic) read it. The hero copy is typed twice by design: once on the page, once in the row for cards.
+- **Case study pages are typed on the page (user, Dec 29, 2026; replaces the Dec 23 row-match plan):** the team builds each case study page in HubSpot from one of the three templates and fills every module on the page with its own fields (hero, case-overview, progress-bars, media-mosaic, award-callout, testimonial, next-case-link). No page module reads the Case Studies table, with one exception: the case hero's optional tag labels (`show_tags`) read the piece's row, so tags are entered once. The table holds only the hero-area content (featured image, eyebrow, heading, blurb, big stat and its label), type of work, SEO tags, the `featured` switch, the `hide_from` module list and `page_url` (link to the full page), and only listing and dynamic modules (work-bento, case-study-rows, portfolio-cards, work-grid, next-case-link when set to automatic) read it. The hero copy is typed twice by design: once on the page, once in the row for cards.
 
 See `docs/theme-architecture.md` for how theme settings, module style fields and prebuilt sections fit together.
 
@@ -72,7 +72,8 @@ Fields: the standard heading group (`heading`, `heading_level`, `heading_size`, 
 | `breadcrumb` | boolean | Uses the breadcrumbs partial |
 | `surface` | choice: light, muted, dark | Service variant |
 | `show_tags` | boolean, default off | Case variant (user, Dec 29, 2026): shows tags as visible labels in the hero, for SEO or visual value. Off keeps them hidden. Labels are plain text in a `<ul class="iv-case-hero__tags">`, not links |
-| `tags` | text repeater (max 6) | Case variant, used when `show_tags` is on. Typed on the page (the page does not read HubDB); TODO: confirm with the team whether these should match the row's tag values |
+| `tags_row` | hubdbrow (Case Studies), optional | Case variant, used when `show_tags` is on. Labels come from this piece's HubDB row (industry, services, capabilities), so the team enters tags once and labels match the filters (coordinator's plan, Dec 29, 2026). Empty = the module finds the row whose `page_url` matches `request.path`. TODO portal check: confirm the path match is reliable (trailing slash, language prefix); if not, the editor picks the row here |
+| `tags` | text repeater (max 6) | Fallback only: shown when no row is found |
 | `stat_source` | choice: none, manual | Case variant: the one hero stat is typed on the page (the Case Stats table and the hubdb option are retired, user Dec 29, 2026). No award badge in the case hero (team decision, Dec 23, 2026); awards go in `award-callout` at the bottom |
 | `stats` | group repeater (max 3): `value`, `label` | Manual stat card |
 | `definition` | richtext | About "definition" block in the simple variant |
