@@ -14,10 +14,9 @@ Every `foreignTableId` is `TODO: id of <table>` until the target table exists in
 | 04 | Case Media (`case_media`) | No | 10 |
 | 05 | Case Stats (`case_stats`) | No | 8 |
 | 06 | Awards (`awards`) | No | 9 |
-| 07 | Case Studies (`case_studies`) | No | 30 |
-| 08 | Portfolio (`portfolio`) | /portfolio/ | 27 |
-| 09 | Services (`services`) | No | 9 |
-| 10 | Jobs (`jobs`) | /careers/ | 17 |
+| 07 | Case Studies (`case_studies`) | No | 34 |
+| 08 | Services (`services`) | No | 9 |
+| 09 | Jobs (`jobs`) | /careers/ | 17 |
 
 ## 01. Clients (`clients`)
 
@@ -131,10 +130,11 @@ Dynamic pages: off
 |---|---|---|---|---|---|
 | `name` | Title | TEXT | Client name first, e.g. “Michigan Flyer social and search ads” | Yes | Cards, breadcrumbs, schema name |
 | `page_url` | Case study page | URL | The published page, e.g. /case-studies/data-millage-campaign | When Live | Card links; modules on that page find this row by matching it |
-| `layout` | Layout | SELECT | Marketing, Website, Brand | Yes | Which starter layout the page was built from; Work page filter |
+| `layout` | Type of work | SELECT | Marketing, Website, Brand | Yes | The three case study types (team, Dec 23, 2026); picks the starter layout; Work page filter; type label on cards |
+| `eyebrow` | Eyebrow (h1) | TEXT | Keyword line, up to 45 characters, no end punctuation (user, Dec 29, 2026) | Yes | The case study page h1 in the hero; card and row eyebrow |
 | `client` | Client | FOREIGN_ID | → clients | Yes | Hero kicker (the word “Client” never shows), client filter |
-| `headline` | Headline | TEXT | Up to 70 characters; no end punctuation, the module adds the period. Not in the team template: write one per case study | Yes | Hero statement under the keyword line; falls back to Title |
-| `summary` | Summary | TEXT | Up to 200 characters | Yes | Cards, homepage tile hover, service page rows |
+| `headline` | Heading | TEXT | Up to 70 characters; no end punctuation, the module adds the period. Not in the team template: write one per case study | Yes | Hero statement under the keyword line; falls back to Title |
+| `summary` | Blurb | TEXT | Up to 200 characters | Yes | Cards, homepage tile hover, service page rows |
 | `challenge` | The challenge | RICHTEXT | 2 to 4 sentences | Yes | Main feature area on the page; same on every case study |
 | `goal` | The goal | RICHTEXT | 1 to 2 sentences | Yes | Main feature area on the page |
 | `solution` | The solution | RICHTEXT | 1 to 3 sentences | Yes | Main feature area on the page |
@@ -146,13 +146,16 @@ Dynamic pages: off
 | `main_capability` | Main capability | SELECT | Campaigns, Branding, Websites, Video, Paid media, Social media, Email and newsletters, Content and SEO, HubSpot, Print and collateral, Vehicle wraps, Recruitment | Yes | Card chip order, service derived from it |
 | `topics` | Topics | MULTISELECT | SEO and AEO, Content, Design, Strategy, Websites, HubSpot, Paid media, Branding, Transit, Higher ed | No, up to 2 | Related Insights posts |
 | `tactics` | Tech and tactics | MULTISELECT | Keyword research, Weekly optimization, Ad creative testing, A/B testing, Audience targeting, Landing page, Retargeting, Email automation, HubSpot workflows, Analytics and reporting, Video production, Photography, Copywriting, Media buying, Social listening, Influencer outreach, Community outreach, Print production | No, up to 6 | “Tech & Tactics Used” word pills under the solution (team template) |
-| `card_image` | Card image | IMAGE | Set a focal point; crops to every tile size | Yes | Cards, homepage bento, share image |
+| `card_image` | Featured image | IMAGE | Set a focal point; crops to every tile size | Yes | Cards, homepage bento, share image |
 | `hero_image` | Hero image | IMAGE | At least 2400px wide | Yes | Case study hero |
 | `hero_video` | Hero video | VIDEO | Optional | No | Replaces the hero image when set |
 | `testimonial` | Testimonial | FOREIGN_ID | → testimonials (one) | No | Quote on the page and elsewhere; hidden when empty |
 | `awards` | Awards | FOREIGN_ID | → awards (many) | No | Award callout at the bottom of the page, never in the hero |
 | `team` | Team | FOREIGN_ID | → team_members (many) | No | “Who worked on this” faces; the person’s profile lists this case study |
 | `external_url` | Live link | URL | Optional | No | “Visit the site” link |
+| `featured` | Use in dynamic modules | BOOLEAN | The team decides per piece (user, Dec 29, 2026). Off keeps the page live but out of modules that update on their own | No | work-bento, case-study-rows filter mode, related work, results-bars links |
+| `launch_priority` | Launch priority | SELECT | Launch, After launch | Yes | Sitemap Priority column. Old URLs of After launch rows redirect to /case-studies/ until the row is Live with a page |
+| `legacy_url` | Old URL | URL | Current site address | No | 301 redirect map; not shown |
 | `show_on_home` | Show on homepage | BOOLEAN |  | No | work-bento |
 | `pin_home` | Pin to large slot | BOOLEAN | One row at a time | No | work-bento large tile |
 | `publish_date` | Publish date | DATE |  | Yes | Newest-first sorting |
@@ -160,41 +163,7 @@ Dynamic pages: off
 | `card_color` | Card color | SELECT | Deep teal, Teal, Aqua, Chartreuse, Mist, Teal tint, Purple | No | Tile hover panel |
 | `next_case` | Next case study | FOREIGN_ID | → case_studies (one) | No | next-case-link; falls back to the next newest |
 
-## 08. Portfolio (`portfolio`)
-
-Dynamic pages: /portfolio/
-
-| Column | Label | Type | Options or rules | Required | Feeds |
-|---|---|---|---|---|---|
-| `hs_name` | Title | built-in | Client name first, e.g. “Cooley Law School video” | Yes | Browser title, cards, pop-out |
-| `hs_path` | Slug | built-in | Match the sitemap slug. Empty when the piece has a case study | When Live | URL /portfolio/{slug} |
-| `client` | Client | FOREIGN_ID | → clients | Yes | Card kicker, client filter |
-| `summary` | Summary | RICHTEXT | 40 to 80 words | Yes | Card hover, pop-out body |
-| `status` | Status | SELECT | Draft, In review, Live | Yes | Modules list Live rows only |
-| `launch_wave` | Launch wave | SELECT | Launch, After launch | Yes | Build tracking from the sitemap |
-| `industry` | Industry | SELECT | Transit, Higher ed, Business | Yes | Industry filters |
-| `services` | Services | MULTISELECT | Strategy, Creative, Technology | Yes, 1 to 3 | Service page filters |
-| `capabilities` | Capabilities | MULTISELECT | Campaigns, Branding, Websites, Video, Paid media, Social media, Email and newsletters, Content and SEO, HubSpot, Print and collateral, Vehicle wraps, Recruitment | Yes, 1 to 3 | Wall chips, capability filters |
-| `main_capability` | Main capability | SELECT | Campaigns, Branding, Websites, Video, Paid media, Social media, Email and newsletters, Content and SEO, HubSpot, Print and collateral, Vehicle wraps, Recruitment | Yes | Card chip order, service derived from it |
-| `topics` | Topics | MULTISELECT | SEO and AEO, Content, Design, Strategy, Websites, HubSpot, Paid media, Branding, Transit, Higher ed | No, up to 2 | Related Insights posts |
-| `case_study` | Case study | FOREIGN_ID | → case_studies (one) | No | Card opens the case study page (its page_url) instead of the pop-out |
-| `team` | Team | FOREIGN_ID | → team_members (many) | No | The person’s profile lists this piece |
-| `card_image` | Card image | IMAGE | Set a focal point | Yes | Cards, wall tiles, share image |
-| `hero_image` | Hero image | IMAGE | Optional; falls back to card image | No | Pop-out and item page top |
-| `media` | Gallery | FOREIGN_ID | → case_media (many) | No | Pop-out and item page gallery |
-| `video` | Video | VIDEO | Optional | No | Play badge, video in pop-out |
-| `external_url` | Live link | URL | Optional | No | “Visit the site” |
-| `result_value` | Result value | TEXT | Approved numbers only, e.g. “46%” | No | Stat overlay on the card |
-| `result_line` | Result line | TEXT | Up to 60 characters | No | Stat caption |
-| `year` | Year | NUMBER | Four digits | No | Card meta, sorting fallback |
-| `publish_date` | Publish date | DATE |  | Yes | Newest-first sorting |
-| `sort_order` | Sort order | NUMBER | Lower shows first | No | Manual order on the wall |
-| `wall_size` | Wall size | SELECT | Large, Tall, Standard | No | Tile size on the work wall |
-| `card_color` | Card color | SELECT | Deep teal, Teal, Aqua, Chartreuse, Mist, Teal tint, Purple | No | Hover panel color |
-| `legacy_url` | Old URL | URL | Current site address | No | 301 redirect map; not shown |
-| `meta_description` | Meta description | TEXT | Up to 155 characters | Yes | Search snippet (dynamic meta tag) |
-
-## 09. Services (`services`)
+## 08. Services (`services`)
 
 Dynamic pages: off
 
@@ -210,7 +179,7 @@ Dynamic pages: off
 | `sort_order` | Sort order | NUMBER | Lower shows first | No | Order in rows and filters |
 | `status` | Status | SELECT | Draft, Live | Yes | Only Live rows render |
 
-## 10. Jobs (`jobs`)
+## 09. Jobs (`jobs`)
 
 Dynamic pages: /careers/
 

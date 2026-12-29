@@ -102,7 +102,16 @@ Adds: topic filter chips (blog tags from the dictionary), search, `featured_post
 
 ## Part B. New custom modules
 
+**Dec 29, 2026 changes (user).** Portfolio pieces and case studies are one element. Every piece is a Case Studies row and a page at `/case-studies/{slug}`; the Portfolio table is retired (see `docs/hubdb-tables.md`). Where a module below still says Portfolio, read Case Studies. Rules for every module that lists work:
+- Show only rows with `status` Live and a `page_url`. Dynamic (filter or automatic) modules also need `featured` on, so the team decides which pieces rotate in. Hand-picked rows ignore `featured`.
+- At launch, featured spots use only the 19 pieces marked Launch in the sitemap Priority column (`launch_priority`).
+- Links to a case study (results-bars, testimonial cards, case-study-rows, next-case-link) stay hidden until the row is Live with a page.
+- Cards read the row's featured image, eyebrow, heading, blurb, type of work and tags.
+- Open: the pop-out below was planned for portfolio pages that no longer exist. Recommendation: drop it and link cards straight to the case study page. Needs the user's call.
+
 ### work-bento (Home)
+Launch rule: Live launch picks only. An empty slot takes the next Live pick; with fewer than 7, the grid closes up and keeps the "What's next?" tile.
+
 | Field | Type | Notes |
 |---|---|---|
 | `table` | hubdbtable | Case Studies |
@@ -149,7 +158,36 @@ Hover reveals the client; on touch and keyboard the client shows on focus or all
 Fields: heading group, `items` group repeater: `label`, `title`, `body` richtext, `specs` repeater (`term`, `detail`, rendered as a description list, not headings), `image`, `link`. `surface` (dark default). ARIA tabs pattern: `role=tablist`, arrow keys, `aria-selected`, panels `aria-labelledby`. Below 900px it becomes a stacked accordion with the same content (no `display:none` on content).
 
 ### process-cycle (Strategy)
+Kept (user, Dec 29, 2026: "both the basic process module the team wanted and my improved one"). This is the team's original diagram from the Strategy draft. `iv-process-steps` below is the second, improved module, not a replacement.
+
 Fields: `steps` group repeater (4): `label`, `title`, `body`. Buttons in a loop diagram swap the detail panel; same tabs pattern as tabbed-showcase. Diagram is decorative SVG with `aria-hidden`; the buttons carry the names.
+
+### process-steps (improved process module)
+Approved by the user Dec 29, 2026. Not coded: it gets built with everything else after the user signs off on adding the theme to the repo. Slug `process-steps` is a suggestion. Prototype and full spec: `/mnt/project-files/service-pages/process-module/` (playground https://claude.ai/artifact/Ls1jmUQJiNuCQQQtzVHnAa).
+
+Shows a process, or a set of connected features, in one of four looks.
+
+| Field | Type | Default | Shown when |
+|---|---|---|---|
+| `look` | choice: Orbit, Rising bars, Timeline across, Timeline down | Timeline across | Always |
+| heading group | per `docs/heading-structure.md` | H2 | Always |
+| `steps` | group repeater, 3 to 8: `name`, `description`, `result` (optional), `color` (optional) | 3 neutral placeholders | Always |
+| `result_label` | text | "You get" | Always |
+| `core_text` | text | "Core" | Orbit |
+| `goal` | text, optional | empty | Rising bars |
+| `bubble_shape` | choice: Circle, Rounded, Square, Hexagon, Diamond | Circle | Always |
+| `bubble_fill` | choice: Solid, Outline | Solid | Always |
+| `bubble_mark` | choice: Number, Check, Nothing | Number | Not Orbit |
+| `background_color`, `bubble_color`, `accent_color`, `core_color` | color, from theme settings | ink, deep teal, chartreuse, chartreuse | core only on Orbit |
+| `show_text` | choice: Show, Hide | Show | Always |
+| `orbit_motion` | choice: Light up in order, Rotate, Both | Light up in order | Orbit |
+| `play` | choice: When it appears, As you scroll | When it appears | Timelines |
+| `speed` | choice: Slow, Normal, Fast | Normal | Always |
+| `loop` | choice: On, Off | Off | Not Orbit set to Rotate |
+
+Plus the standard Styles tab. Behavior: plays once at about 20% in view; hover or tap highlights a step after it plays; Repeat and Rotate always show a Pause motion button (WCAG 2.2.2); reduced motion shows the finished state. Steps print in HubL in their finished state, so everything reads without JavaScript. Layout follows the module's own width: Orbit puts the ring above the list under 760px; Rising bars turn horizontal under 700px; Timeline across stacks into Timeline down under 700px; Timeline down puts the line on the left under 760px.
+
+Placements in the Figma mockups: HubSpot hero (Orbit) and HubSpot process (Rising bars), both sample copy. Suggested, not placed: Creative process (Timeline across), Website build (Timeline down). Strategy keeps process-cycle.
 
 ### media-mosaic
 Fields: `source` choice (manual, case_media), `section` choice (Case Media sections), `recipe` choice (TODO: name the grid recipes from the five case drafts), `items` group repeater (image, caption, chip) for manual, `lightbox` boolean, `link` (Visit the page). Lightbox is a `<dialog>` with prev and next and focus return. Every image needs alt text; empty alt only when marked decorative.
@@ -163,7 +201,7 @@ Requested by the user Dec 23, 2026. Fields: `pairs` group repeater: `label` (for
 ### timeline (Mr. Leslie's)
 Fields: `source` (manual; the Milestones table was dropped Dec 23, 2026 because case study pages hold their own content), `variant` choice (dated, rising), `items` group repeater: `date_label`, `title`, `body`, `you_get` (rising only). Ordered list (`<ol>`), horizontal at 900px and up, vertical below.
 
-**Rising variant** (process timeline on the service subpages, approved for now Dec 23, 2026): 3 to 5 steps, each with a title, body and "You get" line. Plays once when scrolled into view, then responds to hover or tap. At 1000px and below it becomes a vertical line that fills on scroll. All text is visible at all times; reduced motion shows the finished state. A `size` choice (full, compact) gives the smaller version used as a case study visual in case-study-rows.
+**Rising variant** (kept alongside `process-steps`, user Dec 29, 2026; process timeline on the service subpages, approved for now Dec 23, 2026): 3 to 5 steps, each with a title, body and "You get" line. Plays once when scrolled into view, then responds to hover or tap. At 1000px and below it becomes a vertical line that fills on scroll. All text is visible at all times; reduced motion shows the finished state. A `size` choice (full, compact) gives the smaller version used as a case study visual in case-study-rows.
 
 ### deliverables-summary
 Fields: `source` (manual; the Deliverables table was dropped Dec 23, 2026), `groups` group repeater: `name`, `items` repeater (`item`, `count`). Three columns plus the dark "On the ground" card, which is the group named On the ground.
