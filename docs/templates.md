@@ -16,7 +16,7 @@ Sources: module inventory doc (sections "Page-by-page section map", "System temp
 | `templates/partials/footer.html` | Boilerplate | Global `site-footer` module | No LinkedIn link (client request). |
 | `templates/partials/breadcrumbs.html` | New | Breadcrumb trail plus BreadcrumbList JSON-LD | Global partial named in the foundations doc. Labels: "Work" for /case-studies/, "Insights" for /insights/. |
 | `templates/partials/seo-head.html` | New | All Open Graph, Twitter and robots tags, plus Organization JSON-LD | The one source for social metadata (see `seo-aeo-geo.md`). Included in base.html's head block. |
-| `templates/partials/portfolio-card.html` | New | One work card (featured image, eyebrow, heading, blurb, type of work, tags), linking straight to the case study page | Shared by `work-grid` and `portfolio-cards` so both render the same card. Reads the Case Studies table (Dec 29, 2026: portfolio and case studies are one element; no pop-out). |
+| `templates/partials/portfolio-card.html` | New | One work card (featured image, eyebrow, heading, blurb, big stat); the whole card is one accessible link to the case study page, and tags and the address are never printed (user, Dec 29, 2026; pattern in module-specs.md Part B) | Shared by `work-grid` and `portfolio-cards` so both render the same card. Reads the Case Studies table (Dec 29, 2026: portfolio and case studies are one element; no pop-out). |
 | `templates/partials/case-card.html` | New | The full dark case study card | Shared by `team-grid` pop-out, `team-profile.html`, `case-study-rows` promo. |
 
 ## Page templates
