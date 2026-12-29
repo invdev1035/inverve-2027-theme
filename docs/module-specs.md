@@ -43,7 +43,7 @@ Field type names follow HubSpot module field types.
 
 Behavior: active page bold with lime underline (`aria-current="page"`). Below 900px a full-screen drawer: `button[aria-expanded][aria-controls="{{ name }}-drawer"]`, focus trap, Esc closes and returns focus. Open question: desktop "Insights" vs mobile "Blog". Plan uses one menu so both say the same thing.
 
-**Optional mega menu (concept, NOT approved; off by default).** Proposed Dec 29, 2026; awaiting the user's and team's review. Figma page 5, section "Mega menu concept"; demo https://claude.ai/artifact/GTfPdgrrE22xb61mdmsqAv; full handoff notes in the project files at mega-menu/concept-spec.md. If approved, `site-header` gains:
+**Optional mega menu (approved by the user Dec 29, 2026 as an optional module for the build; off by default).** Built with everything else once the theme goes into Git; no code yet. Figma page 5, section "Mega menu"; demo https://claude.ai/artifact/GTfPdgrrE22xb61mdmsqAv; full handoff notes in the project files at mega-menu/concept-spec.md. If approved, `site-header` gains:
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Behavior: active page bold with lime underline (`aria-current="page"`). Below 90
 | `panels.picks` | hubdbrow repeater (max 3) | empty | When source is pick |
 | `case_table` | hubdbtable | TODO: Case Studies table id | |
 
-Behavior: W3C disclosure navigation (link plus separate `aria-expanded` button, no `role="menu"`); opens on hover after 160ms, click, tap or keyboard; Esc closes and returns focus; arrow cue flips when open. 900px and below: full-screen drawer, one screen per item with a back button, focus trapped, page behind inert. One HubDB query for the whole header. If approved, add "Main menu" to the Case Studies `hide_from` options. Open for the team: turn it on or not; industries under Case studies or their own item; Strategy has no subpages (the demo jumps to page sections, which need anchors). Portal checks: three menu levels, `menu()` children and active state, `hubdbrow` inside a repeater.
+Behavior: W3C disclosure navigation (link plus separate `aria-expanded` button, no `role="menu"`); opens on hover after 160ms, click, tap or keyboard; Esc closes and returns focus; arrow cue flips when open. 900px and below: full-screen drawer, one screen per item with a back button, focus trapped, page behind inert. Phone case study cards in the drawer swipe by finger with scroll snap, one card at a time, the next card peeking in; every card is a plain link in DOM order, no auto-advance. One HubDB query for the whole header; rows with "Main menu" in `hide_from` are skipped. Open for the team: turn it on for InVerve or not; industries under Case studies or their own item; Strategy has no subpages (the demo jumps to page sections, which need anchors). Portal checks: three menu levels, `menu()` children and active state, `hubdbrow` inside a repeater.
 
 ### site-footer (global)
 | Field | Type | Notes |

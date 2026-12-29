@@ -255,6 +255,12 @@
           "label": "Next case study",
           "type": "option",
           "order": 4
+        },
+        {
+          "name": "Main menu",
+          "label": "Main menu",
+          "type": "option",
+          "order": 5
         }
       ]
     },
