@@ -19,12 +19,15 @@ T['case_studies']=dict(label='Case Studies',pages=None,cols=[
 ('eyebrow','Eyebrow (h1)','TEXT','Same as the page hero eyebrow; keyword line, up to 45 characters, no end punctuation','Yes','Card and row eyebrow (work-bento, case-study-rows)'),
 ('heading','Heading','TEXT','Same as the page hero heading; up to 70 characters, no end punctuation','Yes','Card and row heading (work-bento, case-study-rows)'),
 ('blurb','Blurb','TEXT','Up to 200 characters','Yes','work-bento, case-study-rows, portfolio-cards'),
+('hero_stat','Big stat','TEXT','Same as the page hero stat, e.g. “46%”. Cooley: percentages only. Kept by the user Dec 29, 2026','No','Big number on work-bento tiles, case-study-rows and portfolio-cards; the card hides the stat when empty'),
+('hero_stat_label','Big stat label','TEXT','Up to 40 characters, e.g. “above the fall enrollment goal”','If stat set','Line under the big stat'),
 ('type_of_work','Type of work','SELECT',['Marketing','Website','Brand'],'Yes','Matches the template the page was built from; work-grid filter'),
 ('industry','SEO tag: industry','SELECT',IND,'Yes','work-grid and portfolio-cards filters (the word “Industry” never shows)'),
 ('services','SEO tag: services','MULTISELECT',SERV,'Yes, 1 to 3','Service page rows (case-study-rows), portfolio-cards filter'),
 ('capabilities','SEO tag: capabilities','MULTISELECT',CAPS,'Yes, 1 to 3','work-grid chips, portfolio-cards'),
 ('featured','Use in dynamic modules','BOOLEAN','The team decides per piece (user, Dec 29, 2026). Off keeps the page live but out of modules that update on their own','No','work-bento and any module set to show featured pieces'),
-('page_url','Case study page','URL','Technical: the published page, e.g. /case-studies/data-millage-campaign. Cards hide until it is set','When live','Every card link'),
+('hide_from','Hide from these modules','MULTISELECT',['Homepage tiles','Service page rows','Related work','Work listing','Next case study'],'No','Empty = can show everywhere. A checked module type never shows the piece, even when hand-picked (user, Dec 29, 2026). Homepage tiles = work-bento, Service page rows = case-study-rows, Related work = portfolio-cards, Work listing = work-grid, Next case study = next-case-link'),
+('page_url','Full case study page','URL','Technical: the published page, e.g. /case-studies/data-millage-campaign. Cards hide until it is set','When live','Every card link'),
 ])
 # The Portfolio table was retired Dec 29, 2026 (user): portfolio pieces and case studies are one element in case_studies.
 # hubdb/csv/portfolio.csv stays as the list of all existing pieces, their old URLs and launch priority, for the sitemap and redirect log.

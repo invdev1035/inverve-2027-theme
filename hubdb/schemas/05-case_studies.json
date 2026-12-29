@@ -37,6 +37,20 @@
     },
     {
       "id": 5,
+      "name": "hero_stat",
+      "label": "Big stat",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 6,
+      "name": "hero_stat_label",
+      "label": "Big stat label",
+      "type": "TEXT",
+      "options": []
+    },
+    {
+      "id": 7,
       "name": "type_of_work",
       "label": "Type of work",
       "type": "SELECT",
@@ -62,7 +76,7 @@
       ]
     },
     {
-      "id": 6,
+      "id": 8,
       "name": "industry",
       "label": "SEO tag: industry",
       "type": "SELECT",
@@ -88,7 +102,7 @@
       ]
     },
     {
-      "id": 7,
+      "id": 9,
       "name": "services",
       "label": "SEO tag: services",
       "type": "MULTISELECT",
@@ -114,7 +128,7 @@
       ]
     },
     {
-      "id": 8,
+      "id": 10,
       "name": "capabilities",
       "label": "SEO tag: capabilities",
       "type": "MULTISELECT",
@@ -194,16 +208,54 @@
       ]
     },
     {
-      "id": 9,
+      "id": 11,
       "name": "featured",
       "label": "Use in dynamic modules",
       "type": "BOOLEAN",
       "options": []
     },
     {
-      "id": 10,
+      "id": 12,
+      "name": "hide_from",
+      "label": "Hide from these modules",
+      "type": "MULTISELECT",
+      "options": [
+        {
+          "name": "Homepage tiles",
+          "label": "Homepage tiles",
+          "type": "option",
+          "order": 0
+        },
+        {
+          "name": "Service page rows",
+          "label": "Service page rows",
+          "type": "option",
+          "order": 1
+        },
+        {
+          "name": "Related work",
+          "label": "Related work",
+          "type": "option",
+          "order": 2
+        },
+        {
+          "name": "Work listing",
+          "label": "Work listing",
+          "type": "option",
+          "order": 3
+        },
+        {
+          "name": "Next case study",
+          "label": "Next case study",
+          "type": "option",
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": 13,
       "name": "page_url",
-      "label": "Case study page",
+      "label": "Full case study page",
       "type": "URL",
       "options": []
     }

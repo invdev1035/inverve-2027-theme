@@ -2,7 +2,7 @@
 
 Generated from `hubdb/spec.py`. Edit the spec, then rerun `python3 hubdb/render_md.py > docs/hubdb-tables.md`.
 Schema JSON for the HubDB API is in `hubdb/schemas/`, numbered in creation order; rebuild it with `python3 hubdb/build_schemas.py`.
-Case study pages are built by the team in HubSpot from the three templates, with their content typed on the page (user, Dec 29, 2026). The Case Studies table does not build or fill pages: it holds only the hero-area content (featured image, eyebrow, heading, blurb), type of work, SEO tags and a feature switch, for cards in dynamic modules. `page_url` is the one technical extra, for card links. Launch priority and old addresses live in the sitemap and redirect log.
+Case study pages are built by the team in HubSpot from the three templates, with their content typed on the page (user, Dec 29, 2026). The Case Studies table does not build or fill pages: it holds only the hero-area content (featured image, eyebrow, heading, blurb, big stat and its label), type of work, SEO tags, a feature switch and a per-module hide list, for cards in dynamic modules. `page_url` is the one technical extra, for card links. Launch priority and old addresses live in the sitemap and redirect log.
 One foreign key points forward: Team `featured_case_study`. Create the Team table without it, then add it once Case Studies exists.
 Retired Dec 29, 2026: the Case Media and Case Stats tables and every Case Studies column outside the user's list (stats, images, awards, testimonial and next case are typed on each page).
 Every `foreignTableId` is `TODO: id of <table>` until the target table exists in the portal.
@@ -13,7 +13,7 @@ Every `foreignTableId` is `TODO: id of <table>` until the target table exists in
 | 02 | Team (`team_members`) | /about/team/ | 20 |
 | 03 | Testimonials (`testimonials`) | No | 8 |
 | 04 | Awards (`awards`) | No | 9 |
-| 05 | Case Studies (`case_studies`) | No | 10 |
+| 05 | Case Studies (`case_studies`) | No | 13 |
 | 06 | Services (`services`) | No | 9 |
 | 07 | Jobs (`jobs`) | /careers/ | 17 |
 
@@ -99,12 +99,15 @@ Dynamic pages: off
 | `eyebrow` | Eyebrow (h1) | TEXT | Same as the page hero eyebrow; keyword line, up to 45 characters, no end punctuation | Yes | Card and row eyebrow (work-bento, case-study-rows) |
 | `heading` | Heading | TEXT | Same as the page hero heading; up to 70 characters, no end punctuation | Yes | Card and row heading (work-bento, case-study-rows) |
 | `blurb` | Blurb | TEXT | Up to 200 characters | Yes | work-bento, case-study-rows, portfolio-cards |
+| `hero_stat` | Big stat | TEXT | Same as the page hero stat, e.g. “46%”. Cooley: percentages only. Kept by the user Dec 29, 2026 | No | Big number on work-bento tiles, case-study-rows and portfolio-cards; the card hides the stat when empty |
+| `hero_stat_label` | Big stat label | TEXT | Up to 40 characters, e.g. “above the fall enrollment goal” | If stat set | Line under the big stat |
 | `type_of_work` | Type of work | SELECT | Marketing, Website, Brand | Yes | Matches the template the page was built from; work-grid filter |
 | `industry` | SEO tag: industry | SELECT | Transit, Higher ed, Business | Yes | work-grid and portfolio-cards filters (the word “Industry” never shows) |
 | `services` | SEO tag: services | MULTISELECT | Strategy, Creative, Technology | Yes, 1 to 3 | Service page rows (case-study-rows), portfolio-cards filter |
 | `capabilities` | SEO tag: capabilities | MULTISELECT | Campaigns, Branding, Websites, Video, Paid media, Social media, Email and newsletters, Content and SEO, HubSpot, Print and collateral, Vehicle wraps, Recruitment | Yes, 1 to 3 | work-grid chips, portfolio-cards |
 | `featured` | Use in dynamic modules | BOOLEAN | The team decides per piece (user, Dec 29, 2026). Off keeps the page live but out of modules that update on their own | No | work-bento and any module set to show featured pieces |
-| `page_url` | Case study page | URL | Technical: the published page, e.g. /case-studies/data-millage-campaign. Cards hide until it is set | When live | Every card link |
+| `hide_from` | Hide from these modules | MULTISELECT | Homepage tiles, Service page rows, Related work, Work listing, Next case study | No | Empty = can show everywhere. A checked module type never shows the piece, even when hand-picked (user, Dec 29, 2026). Homepage tiles = work-bento, Service page rows = case-study-rows, Related work = portfolio-cards, Work listing = work-grid, Next case study = next-case-link |
+| `page_url` | Full case study page | URL | Technical: the published page, e.g. /case-studies/data-millage-campaign. Cards hide until it is set | When live | Every card link |
 
 ## 06. Services (`services`)
 

@@ -72,7 +72,7 @@ A merged import file and table schema were drafted on Dec 23 and kept outside th
 
 ## The team's content template (Case Study Template 2027, received Dec 23, 2026)
 
-**Update, Dec 29, 2026 (user):** the team builds each case study page in HubSpot from one of the three templates and types every section on the page. The Case Studies HubDB table only repeats the hero-area content (featured image, eyebrow, heading, blurb), type of work, SEO tags and a feature switch, plus `page_url` for card links, so dynamic modules can show the piece. The Case Stats and Case Media tables are retired. The table below shows where each section lives now. The Dec 23 comparison above is kept as history.
+**Update, Dec 29, 2026 (user):** the team builds each case study page in HubSpot from one of the three templates and types every section on the page. The Case Studies HubDB table only repeats the hero-area content (featured image, eyebrow, heading, blurb, big stat and its label), type of work, SEO tags, a feature switch and a per-module hide list, plus `page_url` for card links, so dynamic modules can show the piece. The Case Stats and Case Media tables are retired. The table below shows where each section lives now. The Dec 23 comparison above is kept as history.
 
 Section names and where each lives:
 
@@ -94,7 +94,7 @@ Order on the page, per the template notes: most copy at the top, the creative in
 
 Not in the template, but every case study needs them:
 - **Heading:** the large statement at the top of the page (typed on the page, repeated in HubDB `heading`, up to 70 characters).
-- **Hero stat:** one stat typed in the hero (not in HubDB, so cards show no stat unless a column is added).
+- **Hero stat:** one stat typed in the hero and repeated in HubDB `hero_stat` and `hero_stat_label` for cards (user, Dec 29, 2026).
 - **Layout:** Marketing, Website or Brand.
 - **Featured image (hero image, repeated in HubDB for cards) or hero video.**
 
