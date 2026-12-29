@@ -149,8 +149,8 @@
           "order": 10
         },
         {
-          "name": "Social media",
-          "label": "Social media",
+          "name": "Social",
+          "label": "Social",
           "type": "option",
           "order": 11
         },

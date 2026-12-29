@@ -2,7 +2,7 @@
 CAPS=['Campaigns','Branding','Websites','Video','Paid media','Social media','Email and newsletters','Content and SEO','HubSpot','Print and collateral','Vehicle wraps','Recruitment','Millage campaigns']
 SERV=['Strategy','Creative','Technology']
 IND=['Transit','Higher ed','Business']
-TOP=['SEO and AEO','Content','Design','Strategy','Websites','HubSpot','Paid media','Branding','Transit','Higher ed','Millage','Social media','Email','Culture','Video']  # last four kept from the old blog topics (user, Dec 29, 2026)
+TOP=['SEO and AEO','Content','Design','Strategy','Websites','HubSpot','Paid media','Branding','Transit','Higher ed','Millage','Social','Email','Culture','Video']  # last four kept from the old blog topics (user, Dec 29, 2026)
 TAC=['Keyword research','Weekly optimization','Ad creative testing','A/B testing','Audience targeting','Landing page','Retargeting','Email automation','HubSpot workflows','Analytics and reporting','Video production','Photography','Copywriting','Media buying','Social listening','Influencer outreach','Community outreach','Print production']
 STATUS=['Draft','In review','Live']
 WALL=['Large','Tall','Standard']

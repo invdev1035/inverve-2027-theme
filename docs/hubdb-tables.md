@@ -44,7 +44,7 @@ Dynamic pages: /about/team/
 | `photo` | Photo | IMAGE | Square crop, alt text = name | Yes | Card, profile, author box |
 | `short_bio` | Card line | TEXT | Up to 120 characters | Yes | Card text and meta description |
 | `bio` | Full bio | RICHTEXT | 80 to 150 words, third person | Yes | Profile and pop-out |
-| `expertise` | Expertise | MULTISELECT | SEO and AEO, Content, Design, Strategy, Websites, HubSpot, Paid media, Branding, Transit, Higher ed, Millage, Social media, Email, Culture, Video | No, up to 4 | “Writes about” chips, Person knowsAbout |
+| `expertise` | Expertise | MULTISELECT | SEO and AEO, Content, Design, Strategy, Websites, HubSpot, Paid media, Branding, Transit, Higher ed, Millage, Social, Email, Culture, Video | No, up to 4 | “Writes about” chips, Person knowsAbout |
 | `industries` | Industries | MULTISELECT | Transit, Higher ed, Business | No | Industry chips, filters |
 | `certifications` | Certifications | TEXT | e.g. HubSpot certifications, comma separated | No | Profile credentials line |
 | `linkedin_url` | LinkedIn | URL | Profile URL | No | Social link, Person sameAs |
