@@ -204,6 +204,7 @@ Shows a set of pages as stops on colored lines, like a transit map. On /transit,
 | `lines.stops` | group repeater inside each line: `name` text, `text` short text, `image` image, `alt` text, `link` link | Every stop is a real link |
 | `vehicle` | choice: Bus, Van, None | So client sites can reuse it |
 | `intro_ride` | boolean | The vehicle rides the line once when the module appears |
+| `style` | choice: Full, Slim line, Next stop | PROPOSED (awaiting the user's review): Slim line is a "you are here" strip under a subpage hero with the bus parked at the current page; Next stop is a band before the closing CTA linking to the next page on the line. Used only on /transit and its subpages so it keeps its impact (user, Dec 29: reuse it without overuse) |
 
 Behavior: on desktop and tablet a preview card shows the hovered or focused stop and the vehicle moves to it. On touch the first tap previews and the card carries the link. On phones the route becomes a swipeable row. Reduced motion shows the stops and card with no movement. Fallback without JavaScript: a plain list of links grouped by line (the feature-grid look).
 
